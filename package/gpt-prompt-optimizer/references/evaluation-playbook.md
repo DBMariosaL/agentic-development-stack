@@ -18,7 +18,13 @@ For each material failure, propose the smallest plausible correction. Keep instr
 
 Compare actual outputs for quality, regression severity, completeness, tool correctness, and evidence. Measure latency and consumption when available; fewer tokens do not compensate for a failed result.
 
-## Astra-focused probes
+## Compare skill editions and targets
+
+When testing an optimizer, save the prompt each edition produces. Give those prompts to fresh workers on the intended model with held-out inputs. An assessment of prompt wording answers a different question from whether the worker completed the task.
+
+For Astra and Sol, compare old and revised prompts **within each model** at the same requested effort, with the same context, tool access and scoring contract. Record the edition and model used for authorship as well as execution. Blind workers to the condition and expected answer. Grade machine-readable contracts directly and adjudicate prose against named facts. Retain paired wins, losses, ties and critical failures by model and task. Repeated fixtures in one session are correlated; use independent repetitions and representative traffic before drawing broader conclusions.
+
+If the editions tie, report the tie. If only one model regresses, isolate the failing boundary and test a targeted variant before duplicating the skill. Compare a shared and a specialized prompt on the same cases when deciding whether the extra specialization pays for itself.
 
 Use relevant cases in [validation-cases.md](validation-cases.md). Watch both premature stopping and overrun after completion. Include a simple request to ensure the optimizer itself does not generate a large agent framework by default.
 

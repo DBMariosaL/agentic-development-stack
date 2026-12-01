@@ -17,4 +17,4 @@ Fast mode, pro mode, reasoning effort, and product intelligence labels are disti
 
 For long tasks, document the scope ceiling and acceptance evidence. Add a numeric call, time, or cost budget when it is known or genuinely needed. Do not invent an available subscription balance or force an arbitrary three-cycle cap.
 
-Current reference to recheck: [Managing Astra usage](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex).
+For Astra 6.2 and Sol 6.2, check current model selection, plan-specific modes and accounting in [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex).

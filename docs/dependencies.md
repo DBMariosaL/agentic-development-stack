@@ -11,10 +11,10 @@ Les skills RC routent leurs livrables vers des filtres (section « Filtres » du
 
 ## Origine
 
-- Source de `gpt-prompt-optimizer`, `claude-opus-prompt-optimizer` et `unslop` : profil Codex de l'utilisateur (`%USERPROFILE%\.codex\skills`), instantané du 9 novembre 2026 à 09:29 UTC, copié octet pour octet, sauf `scripts/prompt_lint.py` des optimiseurs GPT et Opus, dont les détecteurs de rubrique manquante reconnaissent depuis le 17 novembre 2026 les rubriques d'un mandat français. `provenance.json` donne pour chaque fichier la source, l'empreinte source et l'empreinte de la copie.
+- Les optimiseurs GPT et Opus et le skill Unslop proviennent du profil Codex du propriétaire, relevé le 9 novembre 2026 à 09:29 UTC. Leurs deux scripts de lint de prompts reconnaissent les rubriques françaises depuis le 17 novembre. Le 1er décembre, le dépôt a mis à jour l’optimiseur GPT pour Astra 6.2 et Sol 6.2. Les [sources OpenAI](../package/gpt-prompt-optimizer/references/official-sources.md) et les [essais comparatifs](qualification.md#gpt-62-astra-et-sol) accompagnent cette révision.
 - `claude-fable-prompt-optimizer` : repris du profil Claude du propriétaire (`%USERPROFILE%\.claude\skills`, version du 3 septembre 2026 écrite pour Fable 5.1), puis mis à jour dans ce dépôt le 16 novembre 2026 pour Fable 5.2 et Mythos 5.2, d'après la documentation d'Anthropic lue ce jour-là. Ce n'est donc pas une copie octet pour octet : ce dépôt en est la source, et `provenance.json` garde l'empreinte de chaque fichier d'origine.
 - Exclus : `gpt-prompt-optimizer/scripts/__pycache__/` (cache), archives `.zip` du profil, tout autre skill.
-- Droits et origine déclarés : les optimiseurs GPT et Opus (12 novembre 2026) et l'optimiseur Fable (16 novembre 2026) ont été créés par le propriétaire du dépôt ; Unslop est une adaptation de pstack de Lauren Tan (Poteto), sous MIT. Voir [la notice tierce](../THIRD_PARTY_NOTICES.md). La révision initialement reprise d’Unslop n’est pas connue ; le rapprochement et la licence amont vérifiée sont consignés dans `provenance.json`. Les fichiers des trois premières dépendances restent identiques à la v9.1.1, sauf ces deux scripts : une copie installée intacte est mise à jour par `rc_update.py`, une copie retouchée reste en conflit.
+- Droits et origine déclarés : les optimiseurs GPT et Opus (12 novembre 2026) et l'optimiseur Fable (16 novembre 2026) ont été créés par le propriétaire du dépôt ; Unslop est une adaptation de pstack de Lauren Tan (Poteto), sous MIT. Voir [la notice tierce](../THIRD_PARTY_NOTICES.md). La révision initialement reprise d’Unslop n’est pas connue ; le rapprochement et la licence amont vérifiée sont consignés dans `provenance.json`. Une copie installée intacte est mise à jour par `rc_update.py`, une copie retouchée reste en conflit.
 
 ## Ce qui est contrôlé
 
@@ -24,7 +24,7 @@ Les skills RC routent leurs livrables vers des filtres (section « Filtres » du
 
 ## Renvois externes et limites
 
-- Les optimiseurs portent des faits fournisseurs datés : par exemple, la cible maintenue de `gpt-prompt-optimizer` est celle de sa référence `current-model.md` à la date de la copie, distincte du modèle du pilote. Le contrat demande de nommer le modèle réellement visé ; la copie n'est pas corrigée sur place.
+- Pour GPT, la [fiche des modèles](../package/gpt-prompt-optimizer/references/current-model.md) distingue le modèle qui rédigera le prompt de celui qui l’exécutera. Un choix explicite de l’utilisateur prévaut, y compris pour un modèle plus ancien.
 - Une consigne générale d'une dépendance ne prime ni le mandat ni les règles RC : un filtre ne remplace pas l'action demandée, ne change pas de modèle et ne supprime pas une revue exigée.
 
 ## Rafraîchir une dépendance

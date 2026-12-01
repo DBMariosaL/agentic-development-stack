@@ -179,8 +179,8 @@
     },
     {
       "path": "gpt-prompt-optimizer/SKILL.md",
-      "sha256": "43562b6e6d68affa26082766fd376a1e80dc432597e4187997b9c7533762217a",
-      "bytes": 5269
+      "sha256": "e524bb791bff41709c0cc845fa8b74ce8c28a534c2dbb3c12e487f517e8c65c2",
+      "bytes": 5483
     },
     {
       "path": "gpt-prompt-optimizer/agents/openai.yaml",
@@ -194,18 +194,18 @@
     },
     {
       "path": "gpt-prompt-optimizer/references/codex-usage-efficiency.md",
-      "sha256": "87739790f881f0e71650fb122a0b84bedacd6aa9002478ea3a63ba46abcbfa83",
-      "bytes": 1740
+      "sha256": "a6aab8af89ec68da7dad06edf0a3c5cf433a4a271963ea790435000ec9b281f2",
+      "bytes": 1782
     },
     {
       "path": "gpt-prompt-optimizer/references/current-model.md",
-      "sha256": "8d11d5103ba599cdc1bedfb031ece8f8a0905bc6bd87d8a00c5c03aa85c18d8c",
-      "bytes": 3281
+      "sha256": "f2def608b16441e047a2088eeb419f72279abc108e3141b011618d170b7c7a93",
+      "bytes": 2872
     },
     {
       "path": "gpt-prompt-optimizer/references/evaluation-playbook.md",
-      "sha256": "dbb3508b37e508541a8805b4e110d15851f047b989c7ca1b49f54ea53d0a8de6",
-      "bytes": 3540
+      "sha256": "752704ffcaa893fdcce50106e2263b77a61f817539f23dcbb3746d17fc92d423",
+      "bytes": 4667
     },
     {
       "path": "gpt-prompt-optimizer/references/execution-orchestration.md",
@@ -224,13 +224,13 @@
     },
     {
       "path": "gpt-prompt-optimizer/references/model-configuration.md",
-      "sha256": "f94a478aa8b709fd48e65ff30b4be9c99126246785be938bae3e7c47a122f553",
-      "bytes": 4810
+      "sha256": "68de73227a2ef6441bc783ecbab3b0a008ddfade787bd8d2190f0d8bdc216b33",
+      "bytes": 4624
     },
     {
       "path": "gpt-prompt-optimizer/references/official-sources.md",
-      "sha256": "eb9fb67a9afe71903108dcfc27745c66306410aebc91e474db63a61f8a8f7241",
-      "bytes": 3691
+      "sha256": "60f7844349e7b3b5c28f4a90139749a885e706829c37aeb5a07088008388dda0",
+      "bytes": 2420
     },
     {
       "path": "gpt-prompt-optimizer/references/prompt-patterns.md",
@@ -239,8 +239,8 @@
     },
     {
       "path": "gpt-prompt-optimizer/references/validation-cases.md",
-      "sha256": "c02ffedc5c2e7c89e49569f9b845fff3749ff3372703df27b1da14269394aaf8",
-      "bytes": 3124
+      "sha256": "a146636a17f8eaf60b33cbe2edc7cf5593bb893a9df81ee97bfaa53789c5ad68",
+      "bytes": 4113
     },
     {
       "path": "gpt-prompt-optimizer/scripts/profile_eval_dataset.py",
@@ -363,5 +363,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "a344732eb94b778f72025854e9c9bc89d1330ee25303710f7a924232963fffbb"
+  "digest": "b9933f8fe78d045f8803504e12930c680df16a8fc8bb33f50a760fdd4b28ae1e"
 }

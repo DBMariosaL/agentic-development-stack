@@ -1,5 +1,24 @@
 # Qualification
 
+## GPT 6.2 Astra et Sol
+
+Le 1er décembre 2026, l’optimiseur GPT du commit `fd973fee` a été comparé à une entrée commune révisée et à deux entrées expérimentales spécialisées. Le dépôt conserve le nom `gpt-prompt-optimizer`. Les deux modèles partagent le [guide de prompting d’OpenAI](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) et les mêmes règles de migration pour les appels testés.
+
+| Cas réussis sur les mêmes huit entrées | Skill précédent | Deux entrées spécialisées | Skill commun livré |
+| --- | ---: | ---: | ---: |
+| GPT-6.2 Astra | 8/8 | 8/8 | 8/8 |
+| GPT-6.2 Sol | 4/8 | 8/8 | 8/8 |
+
+Chaque modèle a rédigé trois prompts réutilisables avec chaque édition, hors ligne et sans voir les cas de test. Un autre sous-agent du même modèle a exécuté ces prompts sur quatre migrations de requête, deux files de routage et deux passations en français. Les agents recevaient des contextes neufs, un effort demandé de `medium` et des données synthétiques. Les exécutants ignoraient l’édition et le barème. Les cas d’une même cellule étaient regroupés dans un seul contexte. Les identifiants des modèles et l’effort sont ceux demandés à l’hôte, sans attestation indépendante du backend.
+
+Avec le skill précédent, le prompt rédigé par Sol inversait la politique stable et l’instruction ponctuelle. Sur les quatre requêtes, le worker a aussi omis l’effort demandé. Avec le skill livré, il a placé les deux instructions correctement, conservé `medium`, `high` et `max`, et converti `none` en `low`. Les quatre gains correspondent à quatre entrées d’un **même prompt de migration**. Le routage et les passations étaient déjà réussis. Aucun gain supplémentaire n’a été observé sur Astra.
+
+Pour tester la séparation, chaque entrée expérimentale avait un nom et une description propres, une consigne ciblée pour son modèle et les mêmes références API que le candidat commun de ce tour. La variante spécialisée a obtenu un cas de plus sur Astra à ce stade (8 contre 7). La passation commune rattachait le contrôle à un équipement sans que le journal l’établisse. Une consigne partagée sur les liens entre faits a corrigé cette erreur dans la version livrée. Elle a également passé deux nouveaux cas par modèle, dont un où le journal désignait explicitement l’équipement. La revue documentaire a aussi fait rétablir la migration du réglage de rétention de GPT-5.5. Un prompt distinct a produit la requête attendue sur chaque modèle. Ces essais supplémentaires sont hors dénominateur du tableau.
+
+Le choix d’une entrée conserve le routage des appelants et un seul contrat API à maintenir. Les essais comparent les sorties après sélection explicite du skill. Ils ne mesurent ni sa découverte automatique parmi plusieurs skills, ni le coût, la latence, la consommation de tokens ou les performances en production. Aucun appel HTTP généré n’a été envoyé à OpenAI.
+
+Les [consignes, entrées, prompts générés, réponses et verdicts](../tests/qualification/gpt62-trial.json) sont conservés avec les empreintes des éditions. La commande `python -B tests/qualification/score_gpt62.py` recalcule les résultats de migration et de routage et relit les jugements de prose par empreinte. Sur deux formulations « reste à confirmer », les deux lectures en aveugle ont divergé. L’arbitrage les accepte puisque le critère fixé distinguait un contrôle soumis d’un succès acquis. Avec le seuil plus strict du second correcteur, Astra obtient 7/8 au départ et conserve 8/8 sur la version livrée.
+
 ## Version v10 « pertinence » (16 novembre 2026)
 
 Statut : **candidate**. Installée le 17 novembre 2026 dans les deux profils du propriétaire par `rc_update.py` ; deux essais comparatifs de pilotes et deux campagnes sur de petits programmes, trente agents GPT-6.1 Sol puis vingt-cinq agents Fable 5.2 dans la configuration retenue à cette date.

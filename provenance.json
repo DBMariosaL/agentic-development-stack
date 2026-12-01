@@ -18,7 +18,7 @@
     "commit": "22b05e22c4ab9001d4d8bb14cbce8ddbf8dddeeb",
     "manifest_sha256": "3fdb7da3c7a44f50b7d878b7e4df8ea333798ca26669d8f1f7b8b6aa0965df43",
     "fixture": "tests/fixtures/v8",
-    "fixture_scope": "manifest.json and the v8 RC files absent from tests/fixtures/v7; the other v8 files are composed at test time from tests/fixtures/v7/package and package/ only when their sha256 matches the v8 manifest",
+    "fixture_scope": "manifest.json and the v8 RC files absent from tests/fixtures/v7; the other v8 files are composed at test time from tests/fixtures/v7/package and package/ only when their sha256 matches the v8 manifest; the v8 fixture also preserves dependency files subsequently revised in the package",
     "private_lineage_manifest_sha256": "574cc3376f29be59d77fc2b56f9fa63c3fbf1a3804d254a39905047190c1cfa8",
     "fixture_note": "origin project name replaced by RC in the fixture files, manifest realigned; the private lineage manifest is not in this tree"
   },
@@ -225,18 +225,27 @@
     },
     {
       "path": "manifest.json",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "manifest.json (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
-      "sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
-      "adaptation": "v10 edit",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+      "sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
+      "bytes": 12945,
+      "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
         "path": "manifest.json",
-        "source_group": "rc-stack-generic-v9.1.2-20261112",
-        "source": "manifest.json (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-        "source_sha256": "b57501e9de8c7d236375e77af76c1a954c918b8a8a9145f6f92d766150b8aeb7",
-        "sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
-        "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "manifest.json (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
+        "sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "manifest.json",
+          "source_group": "rc-stack-generic-v9.1.2-20261112",
+          "source": "manifest.json (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+          "source_sha256": "b57501e9de8c7d236375e77af76c1a954c918b8a8a9145f6f92d766150b8aeb7",
+          "sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
+          "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        }
       }
     },
     {
@@ -847,36 +856,63 @@
     },
     {
       "path": "package/gpt-prompt-optimizer/references/codex-usage-efficiency.md",
-      "source_group": "upstream-snapshot-20261109",
-      "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\codex-usage-efficiency.md",
-      "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/codex-usage-efficiency.md",
-      "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 1740,
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/codex-usage-efficiency.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "87739790f881f0e71650fb122a0b84bedacd6aa9002478ea3a63ba46abcbfa83",
-      "sha256": "87739790f881f0e71650fb122a0b84bedacd6aa9002478ea3a63ba46abcbfa83",
-      "adaptation": "byte-identical"
+      "sha256": "a6aab8af89ec68da7dad06edf0a3c5cf433a4a271963ea790435000ec9b281f2",
+      "bytes": 1782,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "package/gpt-prompt-optimizer/references/codex-usage-efficiency.md",
+        "source_group": "upstream-snapshot-20261109",
+        "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\codex-usage-efficiency.md",
+        "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/codex-usage-efficiency.md",
+        "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
+        "bytes": 1740,
+        "source_sha256": "87739790f881f0e71650fb122a0b84bedacd6aa9002478ea3a63ba46abcbfa83",
+        "sha256": "87739790f881f0e71650fb122a0b84bedacd6aa9002478ea3a63ba46abcbfa83",
+        "adaptation": "byte-identical"
+      }
     },
     {
       "path": "package/gpt-prompt-optimizer/references/current-model.md",
-      "source_group": "upstream-snapshot-20261109",
-      "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\current-model.md",
-      "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/current-model.md",
-      "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 3281,
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/current-model.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "8d11d5103ba599cdc1bedfb031ece8f8a0905bc6bd87d8a00c5c03aa85c18d8c",
-      "sha256": "8d11d5103ba599cdc1bedfb031ece8f8a0905bc6bd87d8a00c5c03aa85c18d8c",
-      "adaptation": "byte-identical"
+      "sha256": "f2def608b16441e047a2088eeb419f72279abc108e3141b011618d170b7c7a93",
+      "bytes": 2872,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "package/gpt-prompt-optimizer/references/current-model.md",
+        "source_group": "upstream-snapshot-20261109",
+        "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\current-model.md",
+        "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/current-model.md",
+        "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
+        "bytes": 3281,
+        "source_sha256": "8d11d5103ba599cdc1bedfb031ece8f8a0905bc6bd87d8a00c5c03aa85c18d8c",
+        "sha256": "8d11d5103ba599cdc1bedfb031ece8f8a0905bc6bd87d8a00c5c03aa85c18d8c",
+        "adaptation": "byte-identical"
+      }
     },
     {
       "path": "package/gpt-prompt-optimizer/references/evaluation-playbook.md",
-      "source_group": "upstream-snapshot-20261109",
-      "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\evaluation-playbook.md",
-      "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/evaluation-playbook.md",
-      "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 3540,
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/evaluation-playbook.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "dbb3508b37e508541a8805b4e110d15851f047b989c7ca1b49f54ea53d0a8de6",
-      "sha256": "dbb3508b37e508541a8805b4e110d15851f047b989c7ca1b49f54ea53d0a8de6",
-      "adaptation": "byte-identical"
+      "sha256": "752704ffcaa893fdcce50106e2263b77a61f817539f23dcbb3746d17fc92d423",
+      "bytes": 4667,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "package/gpt-prompt-optimizer/references/evaluation-playbook.md",
+        "source_group": "upstream-snapshot-20261109",
+        "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\evaluation-playbook.md",
+        "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/evaluation-playbook.md",
+        "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
+        "bytes": 3540,
+        "source_sha256": "dbb3508b37e508541a8805b4e110d15851f047b989c7ca1b49f54ea53d0a8de6",
+        "sha256": "dbb3508b37e508541a8805b4e110d15851f047b989c7ca1b49f54ea53d0a8de6",
+        "adaptation": "byte-identical"
+      }
     },
     {
       "path": "package/gpt-prompt-optimizer/references/execution-orchestration.md",
@@ -913,25 +949,43 @@
     },
     {
       "path": "package/gpt-prompt-optimizer/references/model-configuration.md",
-      "source_group": "upstream-snapshot-20261109",
-      "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\model-configuration.md",
-      "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/model-configuration.md",
-      "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 4810,
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/model-configuration.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "f94a478aa8b709fd48e65ff30b4be9c99126246785be938bae3e7c47a122f553",
-      "sha256": "f94a478aa8b709fd48e65ff30b4be9c99126246785be938bae3e7c47a122f553",
-      "adaptation": "byte-identical"
+      "sha256": "68de73227a2ef6441bc783ecbab3b0a008ddfade787bd8d2190f0d8bdc216b33",
+      "bytes": 4624,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "package/gpt-prompt-optimizer/references/model-configuration.md",
+        "source_group": "upstream-snapshot-20261109",
+        "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\model-configuration.md",
+        "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/model-configuration.md",
+        "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
+        "bytes": 4810,
+        "source_sha256": "f94a478aa8b709fd48e65ff30b4be9c99126246785be938bae3e7c47a122f553",
+        "sha256": "f94a478aa8b709fd48e65ff30b4be9c99126246785be938bae3e7c47a122f553",
+        "adaptation": "byte-identical"
+      }
     },
     {
       "path": "package/gpt-prompt-optimizer/references/official-sources.md",
-      "source_group": "upstream-snapshot-20261109",
-      "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\official-sources.md",
-      "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/official-sources.md",
-      "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 3691,
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/official-sources.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "eb9fb67a9afe71903108dcfc27745c66306410aebc91e474db63a61f8a8f7241",
-      "sha256": "eb9fb67a9afe71903108dcfc27745c66306410aebc91e474db63a61f8a8f7241",
-      "adaptation": "byte-identical"
+      "sha256": "60f7844349e7b3b5c28f4a90139749a885e706829c37aeb5a07088008388dda0",
+      "bytes": 2420,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "package/gpt-prompt-optimizer/references/official-sources.md",
+        "source_group": "upstream-snapshot-20261109",
+        "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\official-sources.md",
+        "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/official-sources.md",
+        "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
+        "bytes": 3691,
+        "source_sha256": "eb9fb67a9afe71903108dcfc27745c66306410aebc91e474db63a61f8a8f7241",
+        "sha256": "eb9fb67a9afe71903108dcfc27745c66306410aebc91e474db63a61f8a8f7241",
+        "adaptation": "byte-identical"
+      }
     },
     {
       "path": "package/gpt-prompt-optimizer/references/prompt-patterns.md",
@@ -946,14 +1000,23 @@
     },
     {
       "path": "package/gpt-prompt-optimizer/references/validation-cases.md",
-      "source_group": "upstream-snapshot-20261109",
-      "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\validation-cases.md",
-      "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/validation-cases.md",
-      "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 3124,
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/validation-cases.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "c02ffedc5c2e7c89e49569f9b845fff3749ff3372703df27b1da14269394aaf8",
-      "sha256": "c02ffedc5c2e7c89e49569f9b845fff3749ff3372703df27b1da14269394aaf8",
-      "adaptation": "byte-identical"
+      "sha256": "a146636a17f8eaf60b33cbe2edc7cf5593bb893a9df81ee97bfaa53789c5ad68",
+      "bytes": 4113,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "package/gpt-prompt-optimizer/references/validation-cases.md",
+        "source_group": "upstream-snapshot-20261109",
+        "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\references\\validation-cases.md",
+        "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/references/validation-cases.md",
+        "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
+        "bytes": 3124,
+        "source_sha256": "c02ffedc5c2e7c89e49569f9b845fff3749ff3372703df27b1da14269394aaf8",
+        "sha256": "c02ffedc5c2e7c89e49569f9b845fff3749ff3372703df27b1da14269394aaf8",
+        "adaptation": "byte-identical"
+      }
     },
     {
       "path": "package/gpt-prompt-optimizer/scripts/profile_eval_dataset.py",
@@ -988,14 +1051,23 @@
     },
     {
       "path": "package/gpt-prompt-optimizer/SKILL.md",
-      "source_group": "upstream-snapshot-20261109",
-      "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\SKILL.md",
-      "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/SKILL.md",
-      "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 5269,
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/SKILL.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "43562b6e6d68affa26082766fd376a1e80dc432597e4187997b9c7533762217a",
-      "sha256": "43562b6e6d68affa26082766fd376a1e80dc432597e4187997b9c7533762217a",
-      "adaptation": "byte-identical"
+      "sha256": "e524bb791bff41709c0cc845fa8b74ce8c28a534c2dbb3c12e487f517e8c65c2",
+      "bytes": 5483,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "package/gpt-prompt-optimizer/SKILL.md",
+        "source_group": "upstream-snapshot-20261109",
+        "source": "%USERPROFILE%\\.codex\\skills\\gpt-prompt-optimizer\\SKILL.md",
+        "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/gpt-prompt-optimizer/SKILL.md",
+        "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
+        "bytes": 5269,
+        "source_sha256": "43562b6e6d68affa26082766fd376a1e80dc432597e4187997b9c7533762217a",
+        "sha256": "43562b6e6d68affa26082766fd376a1e80dc432597e4187997b9c7533762217a",
+        "adaptation": "byte-identical"
+      }
     },
     {
       "path": "package/claude-opus-prompt-optimizer/agents/openai.yaml",
@@ -1713,18 +1785,27 @@
     },
     {
       "path": "docs/dependencies.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "docs/dependencies.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "d48c1c4bc2c60b9615085bbd9ccb0c5d3cc67954ae9693e94228ce1fbced4c3b",
-      "sha256": "31e966ec36fcb87f78c3c4c9d691f40ff8abb5a16c69b02e2b592112f6e7d4c1",
-      "adaptation": "v10 edit",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "docs/dependencies.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "31e966ec36fcb87f78c3c4c9d691f40ff8abb5a16c69b02e2b592112f6e7d4c1",
+      "sha256": "db04210a96d0c2df8a431a92ec8e4a316c766cba11c4d02dffcc0d53a37da24e",
+      "bytes": 4794,
+      "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
         "path": "docs/dependencies.md",
-        "source_group": "rc-stack-generic-v9.1.2-20261112",
-        "source": "prepared for generic v9.1.2",
-        "source_sha256": "530fa2f99b51263b92e0c48c5fc6b875aff7550df698a82a5e54c4758137cbfc",
-        "sha256": "d48c1c4bc2c60b9615085bbd9ccb0c5d3cc67954ae9693e94228ce1fbced4c3b",
-        "adaptation": "generic release preparation"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "docs/dependencies.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "d48c1c4bc2c60b9615085bbd9ccb0c5d3cc67954ae9693e94228ce1fbced4c3b",
+        "sha256": "31e966ec36fcb87f78c3c4c9d691f40ff8abb5a16c69b02e2b592112f6e7d4c1",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "docs/dependencies.md",
+          "source_group": "rc-stack-generic-v9.1.2-20261112",
+          "source": "prepared for generic v9.1.2",
+          "source_sha256": "530fa2f99b51263b92e0c48c5fc6b875aff7550df698a82a5e54c4758137cbfc",
+          "sha256": "d48c1c4bc2c60b9615085bbd9ccb0c5d3cc67954ae9693e94228ce1fbced4c3b",
+          "adaptation": "generic release preparation"
+        }
       }
     },
     {
@@ -1785,11 +1866,20 @@
     },
     {
       "path": "tests/updater/test_update_from_previous.py",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "created for v10",
-      "source_sha256": null,
-      "sha256": "e54645c57e9b771be4eda9069122cfa6614a7096383da2cd171a99d06874a3fd",
-      "adaptation": "v10 creation"
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "tests/updater/test_update_from_previous.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "e54645c57e9b771be4eda9069122cfa6614a7096383da2cd171a99d06874a3fd",
+      "sha256": "cca7a0ba0f16c419a58c39c5da3f60a02efb987e10a307ec5904d3f1119c36e9",
+      "bytes": 13371,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "tests/updater/test_update_from_previous.py",
+        "source_group": "rc-stack-v10-20261116",
+        "source": "created for v10",
+        "source_sha256": null,
+        "sha256": "e54645c57e9b771be4eda9069122cfa6614a7096383da2cd171a99d06874a3fd",
+        "adaptation": "v10 creation"
+      }
     },
     {
       "path": "tests/state/test_rc_state_retex.py",
@@ -1809,11 +1899,20 @@
     },
     {
       "path": "docs/qualification.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "docs/qualification.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": null,
-      "sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
-      "adaptation": "v10 edit"
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "docs/qualification.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
+      "sha256": "5fd62e3dac02625ae30074d5be56b4c74776aca907f9e6e37d27042b0137679a",
+      "bytes": 64574,
+      "adaptation": "GPT-6.2 optimizer update",
+      "previous_record": {
+        "path": "docs/qualification.md",
+        "source_group": "rc-stack-v10-20261116",
+        "source": "docs/qualification.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": null,
+        "sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
+        "adaptation": "v10 edit"
+      }
     },
     {
       "path": "package/claude-fable-prompt-optimizer/agents/openai.yaml",
@@ -1988,6 +2087,87 @@
       "source_sha256": null,
       "sha256": "4ddc3e6e25ec274215711885c63b00298a95534f6cdd635e42fe72dacc121158",
       "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/gpt-prompt-optimizer/references/codex-usage-efficiency.md",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/codex-usage-efficiency.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "87739790f881f0e71650fb122a0b84bedacd6aa9002478ea3a63ba46abcbfa83",
+      "sha256": "87739790f881f0e71650fb122a0b84bedacd6aa9002478ea3a63ba46abcbfa83",
+      "bytes": 1740,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/gpt-prompt-optimizer/references/current-model.md",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/current-model.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "8d11d5103ba599cdc1bedfb031ece8f8a0905bc6bd87d8a00c5c03aa85c18d8c",
+      "sha256": "8d11d5103ba599cdc1bedfb031ece8f8a0905bc6bd87d8a00c5c03aa85c18d8c",
+      "bytes": 3281,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/gpt-prompt-optimizer/references/evaluation-playbook.md",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/evaluation-playbook.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "dbb3508b37e508541a8805b4e110d15851f047b989c7ca1b49f54ea53d0a8de6",
+      "sha256": "dbb3508b37e508541a8805b4e110d15851f047b989c7ca1b49f54ea53d0a8de6",
+      "bytes": 3540,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/gpt-prompt-optimizer/references/model-configuration.md",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/model-configuration.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "f94a478aa8b709fd48e65ff30b4be9c99126246785be938bae3e7c47a122f553",
+      "sha256": "f94a478aa8b709fd48e65ff30b4be9c99126246785be938bae3e7c47a122f553",
+      "bytes": 4810,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/gpt-prompt-optimizer/references/official-sources.md",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/official-sources.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "eb9fb67a9afe71903108dcfc27745c66306410aebc91e474db63a61f8a8f7241",
+      "sha256": "eb9fb67a9afe71903108dcfc27745c66306410aebc91e474db63a61f8a8f7241",
+      "bytes": 3691,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/gpt-prompt-optimizer/references/validation-cases.md",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/references/validation-cases.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "c02ffedc5c2e7c89e49569f9b845fff3749ff3372703df27b1da14269394aaf8",
+      "sha256": "c02ffedc5c2e7c89e49569f9b845fff3749ff3372703df27b1da14269394aaf8",
+      "bytes": 3124,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/gpt-prompt-optimizer/SKILL.md",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "package/gpt-prompt-optimizer/SKILL.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "43562b6e6d68affa26082766fd376a1e80dc432597e4187997b9c7533762217a",
+      "sha256": "43562b6e6d68affa26082766fd376a1e80dc432597e4187997b9c7533762217a",
+      "bytes": 5269,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/qualification/score_gpt62.py",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "Synthetic optimizer evaluation, created in this repository",
+      "source_sha256": "60590e28f6aae8e8c5777b08f37a0512fcbcada8af9c2465b889153e5b32d9af",
+      "sha256": "60590e28f6aae8e8c5777b08f37a0512fcbcada8af9c2465b889153e5b32d9af",
+      "bytes": 4909,
+      "adaptation": "original"
+    },
+    {
+      "path": "tests/qualification/gpt62-trial.json",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "Synthetic optimizer evaluation, created in this repository",
+      "source_sha256": "75ec39c3845d652ca705be8d6a980aac41853208a8d8c48bc4b5c11a4d71b094",
+      "sha256": "75ec39c3845d652ca705be8d6a980aac41853208a8d8c48bc4b5c11a4d71b094",
+      "bytes": 117978,
+      "adaptation": "original"
     }
   ],
   "v9_reference": {

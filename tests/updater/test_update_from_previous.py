@@ -35,7 +35,7 @@ rc_update, sha, read_manifest = shared.rc_update, shared.sha, shared.read_manife
 RC, DEPS, ALL = shared.RC, shared.DEPS, shared.ALL
 NEW_PKG = shared.NEW_PKG
 # Dépendances dont le paquet courant change des octets livrés par les versions antérieures
-# (détecteurs de prompt_lint.py rendus bilingues) : une copie précédente intacte est mise à jour.
+# (lint bilingue et profil GPT-6.2) : une copie précédente intacte est mise à jour.
 UPDATED = {'gpt-prompt-optimizer', 'claude-opus-prompt-optimizer'}
 
 FROZEN = shared.ROOT / 'tests' / 'fixtures'
@@ -172,7 +172,8 @@ class UpdateFromPreviousCases:
         self.assertEqual(code, 2, out)
         self.assertEqual(out['targets'][0]['skills'][skill], 'update')
         self.assertEqual(out['targets'][1]['skills'][skill], 'conflict')
-        self.assertEqual(out['targets'][1]['conflicts'], [rel])
+        expected_conflicts = sorted(path for path in self.changes if path.startswith(skill + '/'))
+        self.assertEqual(out['targets'][1]['conflicts'], expected_conflicts)
         kept = self.sub(self.targets[1], skill)
         self.assertEqual(self.apply('--allow-blocked')[0], 0)
         self.assertEqual(self.sub(self.targets[1], skill), kept)

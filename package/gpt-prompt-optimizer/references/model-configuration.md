@@ -1,46 +1,26 @@
-# Configuration and migration
+# Configuring GPT-6.2 requests
 
-Scope: API configuration unless explicitly labeled otherwise. Maintained target and verification date: [current-model.md](current-model.md). Recheck model-specific details before presenting them as current.
+Applies to the OpenAI API for `gpt-6.2-astra` and `gpt-6.2-sol`, checked 2026-12-01. For Codex or Work, inspect the model selector and host settings. A UI effort label, service tier and API reasoning value belong to different controls. [Model guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) · [Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
 
-## Compatibility gates
+## Starting or migrating a request
 
-| Item | GPT-6 Astra |
-| --- | --- |
-| Model | `gpt-6-astra` |
-| Effort values | `low`, `medium`, `high`, `xhigh`, `max` |
-| Context / maximum output | 1,050,000 / 128,000 tokens |
-| Input / output modalities | Text and images / text |
+- Preserve the requested model and compatible effort. The API supports `low`, `medium`, `high`, `xhigh` and `max` on both models. OpenAI suggests starting new integrations at `medium` and migrating legacy `none` or `minimal` to `low`. Use `reasoning.effort` in Responses or `reasoning_effort` in Chat Completions. Tune effort separately from wording. [Deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist)
+- Use `POST /v1/responses` for function calling. Chat Completions supports text workflows on these models. Omit `temperature`, `top_p` and `top_logprobs`. Remove Chat Completions `logprobs` and Responses `message.output_text.logprobs` from `include`. Neither 6.2 model supports `service_tier: "flex"`. Preserve the requested latency, retention and residency constraints when choosing a supported mode. [Migration quickstart](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra#migration-quickstart)
+- When Standard processing is required, set `service_tier` to `default`. Omitting it inherits the project's processing setting. [Responses request](https://developers.openai.com/api/reference/resources/responses/methods/create/)
+- Design parsed responses with Structured Outputs and tool arguments with function schemas. Validate the meaning of returned values. Handle unavailable evidence, refusal and incomplete output in the application. [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 
-Source: [model card](https://developers.openai.com/api/docs/models/gpt-6-astra). Context capacity is not a recommendation to load everything.
+## Assemble instructions at the right lifetime
 
-Tool calling requires Responses; Chat Completions remains usable for supported text workflows. Remove `temperature`, `top_p`, `top_logprobs`, Chat Completions `logprobs`, and Responses `message.output_text.logprobs` from `include`. Migrate `none` or `minimal` effort to a tested `low` candidate; otherwise preserve effective effort initially. EU data residency excludes Astra `fast` and `priority` service tiers. [Migration guidance](https://developers.openai.com/api/docs/guides/latest-model)
+For a reusable policy, place a developer message first in `input`. Put the task data in a user message. Starting with 6.2 the service appends top-level `instructions` after `input`; use it for developer guidance specific to this request. For example, the support policy can stay fixed across tickets while a requested reply language changes per turn. Caching depends on the actual matching prefix. Measure usage before claiming a saving. [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
 
-Do not infer API `ultra` from a Codex UI label or invent a `gpt-6-astra-pro` slug. The Astra guide lists pro-mode support, but the linked reasoning-mode section still describes GPT-5.6 specifically at verification. Reverify Astra syntax and access before recommending a runnable pro configuration.
+When migrating a client from GPT-5.5 or earlier that sets `prompt_cache_retention`, replace the legacy field with `prompt_cache_options` containing `{"ttl":"30m"}`. Apply the change to the request builder. [Migration quickstart](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra#migration-quickstart)
 
-## Choose effort through evidence
+Keep earlier messages and tool records immutable when continuing a conversation. Append corrections or authorized changes. Editing the prefix, some model changes (including downgrades), or switching end-user or organization can discard reasoning items. For stateless replay preserve output items in order, including required encrypted reasoning items. A replacement prose summary cannot recreate that state. For a model handoff, pass the decision, evidence, unresolved work and action boundaries explicitly. [Family guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra)
 
-For an existing workflow, preserve its effective effort while establishing the migration baseline. For a new workload, use `low` for simple bounded transformations; compare `medium` and `high` for substantive work. Higher efforts are candidates when difficult failures justify their extra resources. These are workload recommendations, not a claimed Astra default. Do not silently change an explicitly selected model or budget.
+## Tools, steering and changes of effort
 
-Keep prose length separate from reasoning. Where supported, `text.verbosity` controls response detail; a short final answer does not require shallow reasoning. Verify the current request schema before emitting SDK code.
+For async functions the host must run the job, track it and deliver its result using the original `call_id`. A pending handle establishes submission only. Mid-turn steering through Responses WebSockets can change subsequent work; account for in-flight effects before retrying an action. [Async tools](https://developers.openai.com/api/docs/guides/async-tool-calling) · [Steering](https://developers.openai.com/api/docs/guides/steering)
 
-## Async tools and steering
+Where supported, a `configuration_update` between responses can change effort in standard single-agent mode. Keep request-level effort stable. Check current restrictions on update order, compaction and truncation before suggesting this feature. A requested change to prompt wording alone does not implement it. [Reasoning updates](https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation)
 
-Async functions/custom tools use `async: true`. The application runs the job and returns its output with the original `call_id`. A prompt alone does not implement a scheduler. Allow independent work while results are pending; require dependent conclusions to wait. Track completion, errors, and cancellation in the harness. [Async tools](https://developers.openai.com/api/docs/guides/async-tool-calling)
-
-Astra steering uses Responses WebSockets. It does not undo actions or cancel already-started tools. A queued update is not proof it has been applied. Preserve completed work and feed results into the current continuation; avoid duplicate side effects. [Mid-turn steering](https://developers.openai.com/api/docs/guides/steering)
-
-## Reasoning changes and history
-
-`configuration_update` changes effort between responses in Astra standard, single-agent mode. Keep request-level effort stable for caching. Preserve update order; adjacent updates are invalid. Do not combine with automatic compaction/truncation or the standalone compact endpoint. An explicit `compaction_trigger` is supported; reapply the desired update afterward. Response effort metadata still reports request-level effort. [Reasoning updates](https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation)
-
-Preserve tool calls, results, and required opaque reasoning items when replaying history. Do not reconstruct them from a prose summary or request private reasoning. Validate state handling separately from prompt wording.
-
-## Caching and output contracts
-
-For GPT-5.6 and later, use `prompt_cache_options.ttl: "30m"` instead of legacy `prompt_cache_retention`. Stable prefixes aid reuse; cache writes and reads have different billing. Verify actual usage rather than promising savings. [Caching](https://developers.openai.com/api/docs/guides/prompt-caching)
-
-Use Structured Outputs for parsed responses and function schemas for tool inputs. Validate semantics as well as JSON shape; refusal and incomplete responses need application handling. Missing source data must have an allowed representation. [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
-
-## Migration experiment
-
-Save the old prompt, effective configuration, tools, and expected behavior. First make required compatibility changes. Compare that runnable baseline with a candidate prompt on identical cases; tune effort separately. Record errors and regressions, not just successful examples. If endpoint or handler changes are outside the requested scope, identify that implementation dependency rather than claiming a prompt-only migration is complete.
+Check a migrated prompt on an otherwise equivalent runnable configuration. Report host changes independently. Verify billing, model limits, region or service-tier availability from the relevant live source when the user needs them.

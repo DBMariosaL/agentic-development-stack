@@ -5,7 +5,7 @@ description: "Create, audit, migrate, and evaluate GPT prompts and agent instruc
 
 # GPT Prompt Optimizer
 
-Produce a usable prompt that preserves the user's task and improves observable results. Keep the name stable across model releases. The maintained target is in [current-model.md](references/current-model.md); an explicitly requested model always takes precedence.
+Produce a usable prompt for the requested GPT model. GPT-6.2 Astra and Sol share this entry point. Keep the model fixed when the user names it. If model choice affects the task, use [current-model.md](references/current-model.md) to choose or compare targets against the user's quality, latency and cost constraints.
 
 ## Work at the right scale
 
@@ -17,7 +17,7 @@ Separate prompt defects from runtime defects: wording cannot create tools, enfor
 
 ## Choose the references needed
 
-- When design depends on model behavior or capabilities, read [current-model.md](references/current-model.md); use its target only if the user did not specify one. Skip this route for a stable, model-independent rewrite.
+- When design depends on model behavior or capabilities, read [current-model.md](references/current-model.md). Skip this route for a model-independent rewrite.
 - API settings or migration: read [model-configuration.md](references/model-configuration.md).
 - Conflicting skills, AGENTS.md, oversized instruction stacks, or premature stopping: read [instruction-audit.md](references/instruction-audit.md).
 - Tool-using or long-running agents: read [execution-orchestration.md](references/execution-orchestration.md).
@@ -31,7 +31,7 @@ Do not load all references for every request.
 
 ## Construct the prompt
 
-State the result and acceptance criteria; add only context and constraints that change decisions. Keep a useful existing instruction until there is a reason to remove it. Prefer domain invariants and observable checks to a prescribed sequence of hidden reasoning.
+State the result and acceptance criteria; add only context and constraints that change decisions. Put facts the eventual worker needs inside the prompt when it cannot read your sources. Keep reusable policy separate from per-case data and per-turn changes. Prefer domain invariants and observable checks to a prescribed sequence of hidden reasoning.
 
 Use examples to clarify difficult boundaries or demonstrated failures. Delimit reference material as data. Ask for supporting evidence or a concise rationale, never private chain-of-thought.
 
@@ -39,7 +39,7 @@ For action requests, make completion include the authorized implementation, rele
 
 Define unavailable-input behavior and tool recovery when relevant. Select stopping rules proportionate to the task: completed acceptance criteria, a real dependency, an exhausted user budget, or lack of a viable authorized approach. Do not impose arbitrary cycle limits on every task.
 
-For strict outputs, keep the payload contract exact and handle missing data without invented values. For ordinary prose, specify the audience and useful degree of detail instead of imposing universal headings.
+For strict outputs, keep the payload contract exact and handle missing data without invented values. For a prose handoff, give the audience the context they need. Preserve which claims refer to which entities; two facts appearing together do not establish a relationship. Add this boundary to the worker's prompt when the source can be misread.
 
 ## Deliver and verify
 

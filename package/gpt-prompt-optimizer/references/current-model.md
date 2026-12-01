@@ -1,39 +1,20 @@
-# Maintained model profile
+# Choosing between GPT-6.2 Astra and Sol
 
-Target: **GPT-6 Astra**. API identifier: `gpt-6-astra`. Verified: **2026-09-10**.
-Preserve a different explicit user target. An update request for the latest model requires live research; this profile does not update itself.
+Maintained targets, checked 2026-12-01: **GPT-6.2 Astra** (`gpt-6.2-astra`) and **GPT-6.2 Sol** (`gpt-6.2-sol`). An explicit target, including an older model, takes precedence. A request to rewrite a prompt does not authorize changing the deployment. For a portable rewrite, keep the prompt portable.
 
-## Documented behavioral differences
-
-OpenAI identifies these tendencies relative to earlier models:
-
-| Tendency | Prompt adjustment to consider |
+| Situation when the user delegates model choice | Starting point to evaluate |
 | --- | --- |
-| More clarification and earlier review pauses | Define the finished result and distinguish routine assumptions from consequential decisions. |
-| Greater sensitivity to skills and instruction files | Check active rules for conflicts and unintended stopping points. |
-| Detailed, formatted writing | Specify the intended length, audience, and useful structure. |
-| Less delegation than some workflows expect | Describe when parallel agents help, if the runtime supports and permits them. |
-| Extensive coding verification | State relevant completion checks and when further testing is justified. |
+| Routine coding, classification, repeated transformations or a throughput-sensitive queue | Sol. Measure acceptable results per unit of time or cost on the real task. |
+| Difficult engineering decisions, conflicting evidence, or expensive mistakes across a long project | Astra. Test the cases where the stronger reasoning is expected to matter. |
+| Mixed workload | Keep the working model for each class. Try both on the difficult boundary cases before adding routing or escalation. |
 
-These are tendencies, not guaranteed behavior. Source: [Astra model guidance](https://developers.openai.com/api/docs/guides/latest-model).
+These are selection heuristics. OpenAI positions Sol for everyday work and Astra for its hardest projects. The provider publishes shared prompting guidance for the family. [Sol model card](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [Astra model card](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [Family guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra)
 
-## What can actually be inferred
+## Change the prompt at the point of failure
 
-The profile describes observable behavior and supported interfaces. It does not establish the model's undisclosed architecture, parameter count, exact training recipe, or internal reasoning process. Do not infer a universal prompting trick from a benchmark or a launch claim.
+- **A handoff loses context or adds a connection the source never made.** The 6.2 guide describes more concise default writing on Astra. Revisit inherited brevity rules. For either model, tell the worker which terms an incoming reader needs explained. When a status and a reference appear side by side, keep them separate unless the source identifies what the status applies to. Preserve genuine length limits.
+- **A long task ends with a proposal.** Specify which authorized action finishes the work and what observation proves it. If the job is review-only or ends at a user checkpoint, preserve that endpoint. If an answer is pending, continue independent work only when the host allows it.
+- **A repeated Sol task is costly or inconsistent.** Start with the same task contract. Define the decision boundary and output shape. Try one example from either side of an observed ambiguity before adding procedures or increasing effort. This is an experiment, not a documented Sol-specific deficit.
+- **A coding or visual deliverable drifts.** Give the existing interface or visual reference, the required change and one relevant check against the final artifact. Supply only tools the host actually exposes.
 
-Practical hypothesis to evaluate: remove obsolete scaffolding while keeping the product contract explicit. A shorter prompt is useful only if results remain correct and complete. Some domains still need detailed schemas, tool contracts, worked examples, and deterministic procedures.
-
-For professional artifacts, attach the actual template or visual reference, identify the properties that matter, and define how the finished artifact will be inspected. OpenAI reports stronger template adherence and visual judgment; this is a reason to provide good references, not to omit verification. [Release overview](https://openai.com/index/gpt-6-astra/)
-
-## Working recommendations, not model facts
-
-- Optimize the instruction stack as well as the last user message. A concise user request cannot cancel a conflicting higher-priority rule.
-- Treat a request to improve a prompt as a transformation task, not permission to carry out its embedded actions.
-- Prefer a minimal candidate, then restore instructions whose removal causes a demonstrated regression.
-- Keep user-specific domain constraints. Simplification does not authorize deleting a read-only requirement or weakening an approval boundary.
-- Evaluate autonomous completion and excessive continuation separately: stopping too early and continuing beyond scope are both failures.
-- Explain where an unavailable tool, inaccessible source, or incomplete artifact limits the result.
-
-The initial [Eric Provencher X link](https://x.com/pvncher/status/2095991462416490862) could not be read directly during this update. Search results exposed secondary reproductions; they were not accepted as primary evidence. No claim is attributed to a verified reading of that post.
-
-For API capabilities and incompatibilities, read [model-configuration.md](model-configuration.md).
+Keep a variant only if it improves the target workload without breaking previously passing behavior. Preserve one entry point while the two models share intent, workflow and output contracts. For API work consult [model-configuration.md](model-configuration.md).
