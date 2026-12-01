@@ -618,18 +618,27 @@
     },
     {
       "path": "tests/package/test_package_v8.py",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "tests/package/test_package_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
-      "sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-      "adaptation": "v10 edit",
+      "source_group": "gpt62-optimizer-20261201",
+      "source": "tests/package/test_package_v8.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
+      "sha256": "7aac22280639615f798db6eece88ddb4bbad7e33950277c682eaa8edc33d795a",
+      "bytes": 48934,
+      "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
         "path": "tests/package/test_package_v8.py",
-        "source_group": "rc-stack-v8-20261109",
-        "source": "authored for v8",
-        "source_sha256": null,
-        "sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
-        "adaptation": "v8 new; R1 regression cases"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "tests/package/test_package_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
+        "sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "tests/package/test_package_v8.py",
+          "source_group": "rc-stack-v8-20261109",
+          "source": "authored for v8",
+          "source_sha256": null,
+          "sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
+          "adaptation": "v8 new; R1 regression cases"
+        }
       }
     },
     {

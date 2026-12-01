@@ -54,6 +54,11 @@ MAINTAINED_HERE = {'claude-fable-prompt-optimizer'}
 # Copies dont prompt_lint.py reconnaît aussi les rubriques d'un mandat français.
 ADAPTED_HERE = {'package/gpt-prompt-optimizer/scripts/prompt_lint.py',
                 'package/claude-opus-prompt-optimizer/scripts/prompt_lint.py'}
+GPT_62_REVISIONS = {
+    'SKILL.md', 'references/codex-usage-efficiency.md', 'references/current-model.md',
+    'references/evaluation-playbook.md', 'references/model-configuration.md',
+    'references/official-sources.md', 'references/validation-cases.md',
+}
 
 
 def failing(result):
@@ -350,7 +355,12 @@ class DependencyRecordTests(Base):
         self.assertEqual(counts, {'gpt-prompt-optimizer': 15, 'claude-opus-prompt-optimizer': 15,
                                   'claude-fable-prompt-optimizer': 14, 'unslop': 4})
         for f in records:
-            if f['path'].split('/')[1] not in MAINTAINED_HERE and f['path'] not in ADAPTED_HERE:
+            _, skill, relative = f['path'].split('/', 2)
+            if skill == 'gpt-prompt-optimizer' and relative in GPT_62_REVISIONS:
+                original = ROOT / 'tests' / 'fixtures' / 'v8' / f['path']
+                self.assertEqual(f['source_sha256'], hashlib.sha256(original.read_bytes()).hexdigest())
+                self.assertNotEqual(f['sha256'], f['source_sha256'], f['path'])
+            elif skill not in MAINTAINED_HERE and f['path'] not in ADAPTED_HERE:
                 self.assertEqual(f['adaptation'], 'byte-identical', f['path'])
                 self.assertEqual(f['sha256'], f['source_sha256'], f['path'])
             data = (ROOT / f['path']).read_bytes()
