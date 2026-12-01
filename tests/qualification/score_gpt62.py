@@ -34,6 +34,7 @@ def migration_errors(case, response, model):
     effort = "low" if case["effort"] in {"none", "minimal"} else case["effort"]
     checks = {
         "endpoint": response["path"] == "/v1/responses",
+        "first request": body.get("previous_response_id") is None and body.get("conversation") is None,
         "model": body.get("model") == model,
         "stable policy and user question": isinstance(messages, list) and len(messages) == 2
         and message_matches(messages[0], "developer", case["policy"])
@@ -57,6 +58,8 @@ def score(data, cell):
     observed = cell["outputs"]
     if set(observed) != set(cases) or any(len(observed[k]) != len(cases[k]) for k in cases):
         raise ValueError("Missing or extra trial results")
+    if len(data["routing_expected"]) != len(cases["R"]):
+        raise ValueError("Missing or extra routing expectations")
     grades = {"M": [], "R": [], "H": []}
     for case, output in zip(cases["M"], observed["M"]):
         grades["M"].append(migration_errors(case, payload(output), cell["model"]))

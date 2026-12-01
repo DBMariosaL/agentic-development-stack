@@ -2155,9 +2155,9 @@
       "path": "tests/qualification/score_gpt62.py",
       "source_group": "gpt62-optimizer-20261201",
       "source": "Synthetic optimizer evaluation, created in this repository",
-      "source_sha256": "60590e28f6aae8e8c5777b08f37a0512fcbcada8af9c2465b889153e5b32d9af",
-      "sha256": "60590e28f6aae8e8c5777b08f37a0512fcbcada8af9c2465b889153e5b32d9af",
-      "bytes": 4909,
+      "source_sha256": "34269acb2e8e9bf3e4aad6fbf553a80354c488bb1d57ef0f933db9027fc56b24",
+      "sha256": "34269acb2e8e9bf3e4aad6fbf553a80354c488bb1d57ef0f933db9027fc56b24",
+      "bytes": 5136,
       "adaptation": "original"
     },
     {
