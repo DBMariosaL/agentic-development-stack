@@ -40,13 +40,14 @@ Le statut dit ce qui a été essayé avec le paquet, pas ce qui fonctionnerait a
 
 | Configuration | Statut | Ce qui l'étaye |
 |---|---|---|
-| Pilote Fable 5.2, champions Opus 5.5, réviseurs GPT-6.1 Sol | Retenue | Deux essais comparatifs sur de petits programmes, puis la campagne du 17 novembre 2026 (vingt-cinq agents Fable 5.2). |
+| Pilote Fable 5.2, champions Opus 5.5, réviseurs GPT-6.2 Astra | Retenue depuis le 17 novembre 2026 | Un projet réel de cinq vagues sur trois jours, et les revues de ce dépôt depuis cette date. Aucune campagne ni essai comparatif. |
+| Pilote Fable 5.2, champions Opus 5.5, réviseurs GPT-6.1 Sol | Retenue jusqu'au 17 novembre 2026, réviseur remplacé | Deux essais comparatifs sur de petits programmes, puis la campagne du 17 novembre 2026 (vingt-cinq agents Fable 5.2). |
 | Pilote Opus 5.5 consultant un senior Fable 5.2 | Essayée, non retenue | Les deux mêmes essais comparatifs ; le rôle de senior est retiré du paquet. |
 | Pilotes et sous-agents GPT-6.1 Sol | Essayée, non retenue | Campagne v9.1 du 11 novembre 2026 sur dix petits programmes, puis campagne v10 de trente agents. |
-| GPT-6.2 Astra ou Sol | Optimiseur seul | `gpt-prompt-optimizer` qualifié le 1er décembre 2026 sur huit entrées ; aucun programme conduit avec ces modèles. |
+| GPT-6.2 Sol | Optimiseur seul | `gpt-prompt-optimizer` qualifié le 1er décembre 2026 pour Astra et Sol sur huit entrées ; aucun programme conduit avec GPT-6.2 Sol. |
 | Autre modèle, ou autre runtime que T3 Code | Non qualifiée | Aucun essai. |
 
-Tous les essais portent sur de petits programmes. Aucun ne mesure la tenue du paquet sur plusieurs semaines de production.
+Hors le projet réel de trois jours, les essais portent sur de petits programmes. Aucun ne mesure la tenue du paquet sur plusieurs semaines de production.
 
 ## Vérifier le dépôt
 
