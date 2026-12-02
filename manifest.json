@@ -264,8 +264,8 @@
     },
     {
       "path": "rc-coordinate-development/references/engine.md",
-      "sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
-      "bytes": 24875
+      "sha256": "020015f7549a79b76c468779c42250ae2e45f44038ff8233a714d7770ec6abbd",
+      "bytes": 24906
     },
     {
       "path": "rc-coordinate-development/references/garden.md",
@@ -274,8 +274,8 @@
     },
     {
       "path": "rc-coordinate-development/references/host-t3.md",
-      "sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
-      "bytes": 5120
+      "sha256": "e270e558075a6c633b643a27a9e98f0920577ad88470d989ceb27960ea840311",
+      "bytes": 6881
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
@@ -311,6 +311,11 @@
       "path": "rc-coordinate-development/scripts/rc_footprint.py",
       "sha256": "94826165f16541f7b8a7277ba1034adee7cac0537ca9d44f5844a6b8b179d4ef",
       "bytes": 17668
+    },
+    {
+      "path": "rc-coordinate-development/scripts/rc_launch_guard.py",
+      "sha256": "f8c86bd364685b9812a4c448586a2e0cf128a7079dfc4fd851130d423687c6db",
+      "bytes": 4558
     },
     {
       "path": "rc-coordinate-development/scripts/rc_state.py",
@@ -363,5 +368,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "b9933f8fe78d045f8803504e12930c680df16a8fc8bb33f50a760fdd4b28ae1e"
+  "digest": "0c4e6e1b39cba0dac360bc9d672845625cad99514b87f51696c3bbe1ab691abc"
 }

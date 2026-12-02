@@ -1,5 +1,39 @@
 # Qualification
 
+## Garde de lancement (2 décembre 2026)
+
+Un retour de terrain reçu le 2 décembre décrit, selon son auteur, un chantier de quinze jours mené hors de la configuration retenue (pilote Claude Sonnet 5.5, auteurs GPT-6.2 Sol surtout). Le registre s'y arrête après deux jours et neuf vagues : dans le même fil, sans changement de pilote, sans coupure de quota relevée et après un dernier appel au moteur réussi, le pilote délègue les lots de la vague suivante depuis leurs mandats, sans vague ni intention inscrites. Quarante-cinq vagues suivent hors registre, et `rc_state.py check` répond toujours `valid: true`. Le motif n'est pas établi ; le dernier chargement du skill datait de sept heures et de plus de cent tours. Ce dépôt ne reproduit ni le rapport ni les fils : ce paragraphe ne vaut que comme récit de l'auteur du candidat.
+
+`rc_launch_guard.py` répond à ce cas sans dépendre du contexte du pilote : c'est un hook `PreToolUse` que l'hôte exécute, une fois le réglage installé, avant `delegate_task` et avant le sous-agent natif d'un pilote Claude. Sur un programme `active` au registre lisible, il refuse le lancement quand aucune vague admise et ouverte ne porte d'intention `launch` en attente ; si l'appel fournit `clientRequestId`, cette valeur doit être la corrélation d'une telle intention. Sans vague ouverte, il laisse passer le relais de pilote annoncé dans l'index. Il n'écrit rien, se tait pour un programme en attente ou clos et pour l'appel d'un sous-agent, et laisse passer tout ce qu'il ne peut pas lire. Son installation est décrite dans l'annexe de l'hôte T3 Code, hors de la lecture obligatoire du pilote, dont le budget ne change pas.
+
+Auteur : la racine (Claude Fable 5.2). Revue : un réviseur GPT-6.2 Astra (effort `high`) sur l'arbre de travail posé sur `258f9f2`, en lecture seule, avec sondes exécutées dans une copie. Il confirme le cas visé (refus, passage, refus après résolution) et rend huit constats bloquants et trois non bloquants, tous repris par la racine. Ce que la racine a alors corrigé, le second tour montrant plus bas que trois de ces corrections étaient incomplètes :
+
+- le garde refusait sur une vague admise illisible ou absente, sortait en erreur sur un champ du registre de type inattendu, et confondait un identifiant vide avec un identifiant absent : une lecture impossible mène au silence, et la présence d'un identifiant se juge sur sa valeur non nulle ;
+- il refusait le [relais de pilote](../package/rc-coordinate-development/references/engine.md#relais-de-pilote), que le moteur fait inscrire dans `last_milestone` d'un index sans vague active. Décision de la racine : ce relais passe, quand `last_milestone` porte « relais en cours » et, si l'appel en fournit un, son identifiant ;
+- le filtre d'installation ne nommait que `mcp__t3-code__delegate_task` alors que le script accepte tout nom fini par `__delegate_task` : le filtre publié est élargi à `mcp__.*__delegate_task` ;
+- il refusait aussi les programmes en attente (`waiting_human`, `waiting_quota`, `waiting_runtime`) : il se limite au statut `active` ;
+- le guide d'utilisation répétait l'installation, promettait plus que le garde ne tient et présentait trois habitudes comme ce qui aurait évité l'incident : il renvoie à l'annexe, borne ses affirmations et parle de conseils ; le README est borné de même ;
+- les tests reprennent les fixtures de `test_rc_state.py` au lieu de les recopier, et la notice du script est réduite.
+
+Second tour : un nouveau réviseur GPT-6.2 Astra (effort `high`), mêmes conditions, sur le candidat ainsi corrigé. Il tient huit des onze constats pour levés, confirme le lancement ordinaire et le relais consigné, et rend six constats bloquants, repris par la racine :
+
+- un champ de mauvaise forme était lu comme une collection vide et menait à un refus (`outcomes` ou `intents` en objet, phase nulle, `tool_input` en liste) : le garde vérifie la forme des champs dont dépend son verdict et se tait sinon ;
+- le relais passait sur une simple sous-chaîne : un jalon « Aucun relais en cours » ouvrait le passage, et la corrélation `relay/1` passait pour `relay/10`. Le relais n'est reconnu que si `summary` commence par « relais en cours », et une corrélation fournie doit y figurer comme mot entier ; la référence du moteur le dit ;
+- le filtre exigeait encore le préfixe `mcp__` : il devient `Agent|Task|.*__delegate_task` ;
+- le garde sortait avec le code 120 sous Windows quand le lecteur de sa sortie était fermé : il écrit sans tampon et sort toujours avec le code 0 ;
+- le guide proposait, pour reconnaître le garde, un essai où un relais légitime le laisse muet, et le README taisait le statut actif et l'exception : l'essai se fait sur une vague ouverte et les deux textes nomment l'exception ;
+- cette section déclarait le filtre aligné et le silence acquis sur toute lecture impossible.
+
+Il n'y a pas eu de troisième tour : les corrections du second tour sont vérifiées par la racine seule.
+
+Preuves, toutes de la racine :
+
+- sept tests dans `tests/state/test_rc_launch_guard.py`, où les intentions sont inscrites et résolues par `rc_state.py` ; la collecte d'état passe de 242 à 249 ;
+- dans Claude Code 2.1.334 en ligne de commande, sur un projet factice, avec le script et le filtre livrés : le lancement d'un sous-agent natif est refusé sans intention en attente, puis passe une fois l'intention en attente ;
+- dans un fil T3 Code (pilote Claude Fable 5.2, Agent SDK 0.3.321), le réglage étant écrit dans les réglages locaux du projet avant l'ouverture du fil : avec le script et le filtre du premier tour, une délégation dont `clientRequestId` ne figure pas au registre est refusée sans fil enfant, et celle qui porte la corrélation inscrite crée son fil et rend son résultat. Le même essai avait été fait avant la revue avec un prototype.
+
+Ce que ces essais ne disent pas : aucun programme n'a été conduit avec le garde ; l'installation par un pilote, telle que l'annexe la décrit, n'a pas été jouée ; le comportement d'un réglage écrit pendant la vie d'un fil n'a pas été observé ; le relais de pilote n'est couvert que par un test ; un pilote d'un autre fournisseur n'exécute pas ce hook ; un appel sans identifiant de requête passe dès qu'une intention est en attente. Le garde ne dit rien non plus d'un registre que le pilote cesse d'alimenter entre deux lancements. Le [guide d'utilisation](utilisation.md), écrit le même jour d'après le même retour, n'a été éprouvé par aucun utilisateur.
+
 ## GPT 6.2 Astra et Sol
 
 Le 1er décembre 2026, l’optimiseur GPT du commit `fd973fee` a été comparé à une entrée commune révisée et à deux entrées expérimentales spécialisées. Le dépôt conserve le nom `gpt-prompt-optimizer`. Les deux modèles partagent le [guide de prompting d’OpenAI](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) et les mêmes règles de migration pour les appels testés.

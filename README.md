@@ -12,7 +12,7 @@ Sept skills pour préparer et piloter le développement d’un projet dans T3 Co
 | `claude-fable-prompt-optimizer` | Dépendance : passe unique sur un prompt destiné à Fable, ou sur la remise d'un enfant à un parent Fable. |
 | `unslop` | Dépendance : passe finale sur un livrable destiné à un humain, invocation explicite seulement. |
 
-Le même pilote coordonne et supervise par défaut. Le paquet fournit aussi `rc_state.py` pour l'état durable du programme, les événements et la reprise, et `rc_footprint.py` pour mesurer ce qu'un candidat ajoute ; `tools/rc_update.py` met à jour les skills de façon contrôlée.
+Le même pilote coordonne et supervise par défaut. Le paquet fournit aussi `rc_state.py` pour l'état durable du programme, les événements et la reprise, `rc_footprint.py` pour mesurer ce qu'un candidat ajoute, et `rc_launch_guard.py`, un garde qui, une fois installé dans les réglages du projet, fait refuser par l'hôte le lancement d'un agent par un pilote Claude quand le registre lisible d'un programme actif ne porte aucune intention de lancement en attente ([exception et limites](docs/utilisation.md#le-garde-de-lancement)) ; `tools/rc_update.py` met à jour les skills de façon contrôlée.
 
 ## Version
 

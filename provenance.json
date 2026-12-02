@@ -228,8 +228,8 @@
       "source_group": "gpt62-optimizer-20261201",
       "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
-      "sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "bytes": 12945,
+      "sha256": "ad33e862927f13c16ededeeeb4deee0f76a38ef463f8c1df5b762bbd281f5d73",
+      "bytes": 13132,
       "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
         "path": "manifest.json",
@@ -589,7 +589,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "tools/check.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
-      "sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
+      "sha256": "ec62d22973dd51c1c16467a897e110ddc34644a2e49a877a09c39d5e92f1f859",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "tools/check.py",
@@ -1405,7 +1405,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "package/rc-coordinate-development/references/engine.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
-      "sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
+      "sha256": "020015f7549a79b76c468779c42250ae2e45f44038ff8233a714d7770ec6abbd",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/engine.md",
@@ -1765,7 +1765,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "README.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
-      "sha256": "ebc1ad5a2c4bac835f87bb0ba2a87348bbeb82400d73d9ab307958459ddb0163",
+      "sha256": "673b7733593615f6cb5f485ba30996c96cd5fafc5e823043d69a9ef4ef0be517",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "README.md",
@@ -1793,11 +1793,27 @@
       }
     },
     {
+      "path": "package/rc-coordinate-development/scripts/rc_launch_guard.py",
+      "source_group": "launch-guard-20261202",
+      "source": "created for the launch guard",
+      "source_sha256": null,
+      "sha256": "f8c86bd364685b9812a4c448586a2e0cf128a7079dfc4fd851130d423687c6db",
+      "adaptation": "new"
+    },
+    {
+      "path": "tests/state/test_rc_launch_guard.py",
+      "source_group": "launch-guard-20261202",
+      "source": "created for the launch guard",
+      "source_sha256": null,
+      "sha256": "737e058b2aea0208ce18213e8f3b14ae8dc966789f3ce40d6c979bcdc01a158c",
+      "adaptation": "new"
+    },
+    {
       "path": "docs/utilisation.md",
       "source_group": "usage-guide-20261202",
       "source": "authored on 2026-12-02 from a field report on a fifteen-day project",
       "source_sha256": null,
-      "sha256": "a5a18314bf14d08ff0a3ebecd19d7ba39d5fbda555171e63f4f403d765927d4a",
+      "sha256": "473a0cf53177eae8c676d5472dceb44bd5f753998db23cf6aba3a52ec6f49360",
       "adaptation": "new"
     },
     {
@@ -1838,7 +1854,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "created for v10",
       "source_sha256": null,
-      "sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
+      "sha256": "e270e558075a6c633b643a27a9e98f0920577ad88470d989ceb27960ea840311",
       "adaptation": "v10 creation"
     },
     {
@@ -1919,8 +1935,8 @@
       "source_group": "gpt62-optimizer-20261201",
       "source": "docs/qualification.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
-      "sha256": "5fd62e3dac02625ae30074d5be56b4c74776aca907f9e6e37d27042b0137679a",
-      "bytes": 64574,
+      "sha256": "b41e33a935edb4a206f679f3f3a8ac9dfd76b959ccb1490f424b6fd3ff6e041f",
+      "bytes": 71161,
       "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
         "path": "docs/qualification.md",

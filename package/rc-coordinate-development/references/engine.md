@@ -68,7 +68,7 @@ Journaux participants d'un fichier : son journal courant, son journal local et t
 
 ## Relais de pilote
 
-Relais à un pilote successeur (index sans vague active) : avant l'appel, écris dans l'index `last_milestone` « relais en cours », avec la corrélation passée au lancement (`clientRequestId`) et le chemin du brief ; après le reçu, réécris-le avec la référence retournée ; quand l'outil ne rend rien avant la fin du successeur (sous-agent au premier plan), écris avant l'appel la référence convenue dans le brief. Le successeur reprend par `claim --takeover --evidence`. Un « relais en cours » sans référence se rapproche par la liste des fils et tâches avant tout nouveau lancement.
+Relais à un pilote successeur (index sans vague active) : avant l'appel, écris dans l'index un `last_milestone` dont `summary` commence par « relais en cours », avec la corrélation passée au lancement (`clientRequestId`) et le chemin du brief ; après le reçu, réécris-le avec la référence retournée ; quand l'outil ne rend rien avant la fin du successeur (sous-agent au premier plan), écris avant l'appel la référence convenue dans le brief. Le successeur reprend par `claim --takeover --evidence`. Un « relais en cours » sans référence se rapproche par la liste des fils et tâches avant tout nouveau lancement.
 
 ## Adoption et migrations
 

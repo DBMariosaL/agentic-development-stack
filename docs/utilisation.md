@@ -2,7 +2,7 @@
 
 Ce guide dit comment lancer et tenir un chantier avec RC. Il complète l'[installation](installation.md) et s'adresse à la personne qui commande le travail, pas au pilote : le pilote lit les skills.
 
-Il est tiré d'un retour de terrain du 2 décembre 2026. Sur ce chantier de quinze jours, RC a piloté les deux premiers. Le pilote a ensuite cessé d'appeler le moteur d'état sans incident ni message, et quarante-cinq vagues ont suivi avec l'état du projet tenu dans la conversation. Trois habitudes l'auraient évité :
+Il est tiré d'un retour de terrain du 2 décembre 2026. Sur ce chantier de quinze jours, RC a piloté les deux premiers. Le pilote a ensuite cessé d'appeler le moteur d'état sans incident ni message, et quarante-cinq vagues ont suivi avec l'état du projet tenu dans la conversation. Trois conseils en sont tirés. La cause du décrochage n'est pas établie et aucun de ces conseils n'a été éprouvé sur un autre chantier :
 
 1. prendre un pilote de la configuration conseillée ;
 2. ouvrir un fil pilote neuf régulièrement ;
@@ -65,7 +65,7 @@ Si l'un de ces modèles est indisponible, dis-le et attends ma réponse au lieu 
 
 ## Ce que tu fais sans me demander
 
-Lire, chercher, écrire dans le dépôt du projet et dans le dossier du registre, lancer les tests et les builds locaux, déléguer des lots et des revues dans les limites ci-dessus, corriger après une revue.
+Lire, chercher, écrire dans le dépôt du projet et dans le dossier du registre, lancer les tests et les builds locaux, déléguer des lots et des revues dans les limites ci-dessus, corriger après une revue. Tu peux aussi écrire dans les réglages du dépôt pour y installer le garde de lancement que décrit l'annexe de l'hôte T3 Code ; dis-moi quand c'est fait.
 
 ## Ce qui demande mon accord
 
@@ -92,7 +92,7 @@ Les modèles, les ressources et les autorisations sont ceux du mandat inscrit da
 
 ### Vérifie le registre
 
-Demande au pilote : « Lance `rc_state.py resume` et dis-moi la date du dernier jalon. » Une date de plusieurs heures alors que des agents travaillent veut dire que le registre a décroché. `rc_state.py check` ne le voit pas : il vérifie la cohérence du registre, pas son âge, et répond `valid: true` sur un registre arrêté depuis des jours.
+Demande au pilote : « Lance `rc_state.py resume` et dis-moi la date du dernier jalon. » Une date vieille de plusieurs heures alors que des agents travaillent est un signal à recouper, pas une preuve : un jalon s'inscrit après une acceptation, et une vague longue peut ne pas en avoir de récent. Demande alors quelles intentions de lancement figurent au registre. `rc_state.py check` ne le voit pas : il vérifie la cohérence du registre, pas son âge, et répond `valid: true` sur un registre arrêté depuis des jours.
 
 ### Ne fais pas sonder les agents
 
@@ -110,6 +110,18 @@ Après un second échec identique au lancement, demande au pilote de changer de 
 
 Chaque fin de commande de fond réveille l'agent qui l'a lancée. Un testeur qui lance une commande par vérification se réveille vingt fois en une heure. Demande dans son brief un build, puis un seul lot de contrôles.
 
+## Le garde de lancement
+
+Le paquet fournit un garde, `rc_launch_guard.py`. Une fois dans les réglages du projet, l'hôte l'exécute avant chaque lancement d'agent d'un pilote Claude. Sur un programme actif dont le registre est lisible, il refuse le lancement quand aucune vague n'est ouverte ou qu'aucune intention de lancement n'est en attente, et son message dit au pilote quoi inscrire. Seule exception : sans vague ouverte, il laisse passer le relais vers un pilote successeur que le pilote a annoncé dans le registre. Il ne dépend pas de ce que le pilote a encore en tête, et c'est son intérêt.
+
+Le message de lancement ci-dessus autorise le pilote à l'installer ; l'[annexe de l'hôte T3 Code](../package/rc-coordinate-development/references/host-t3.md) dit comment, et ses limites. Les trois qui comptent pour toi :
+
+- il ne vaut que pour un pilote Claude ;
+- un lancement qui ne porte pas d'identifiant de requête passe dès qu'une intention est en attente, ou un relais annoncé, même s'ils en concernent un autre ;
+- il se tait quand il ne peut pas lire le registre, et il ne dit rien d'un registre mal tenu entre deux lancements : les vérifications de ce guide restent utiles.
+
+Pour voir s'il est en place, pendant qu'une vague est ouverte et qu'aucune intention de lancement n'est en attente, demande au pilote de lancer un agent sans rien inscrire : l'appel doit revenir avec un message qui commence par « RC launch guard ».
+
 ## Signaux d'alerte
 
 - Le pilote annonce une livraison dans la conversation sans citer le registre.
@@ -124,4 +136,4 @@ Ne fais pas reconstituer les vagues manquantes : ce serait de la prose écrite a
 
 ## Ce que le paquet ne fait pas
 
-Rien n'empêche aujourd'hui un pilote de déléguer hors registre : la tenue du registre repose sur le pilote, et les habitudes de ce guide sont la seule protection. Les skills ne créent pas non plus de service de réveil ni d'ordonnanceur ; ils utilisent ceux que l'hôte expose.
+Sans le garde de lancement, ou avec un pilote qui n'est pas un modèle Claude, rien n'empêche de déléguer hors registre : la tenue du registre repose alors sur le pilote, et les habitudes de ce guide sont la seule protection. `rc_state.py check` ne signale pas un registre arrêté. Les skills ne créent pas non plus de service de réveil ni d'ordonnanceur ; ils utilisent ceux que l'hôte expose.

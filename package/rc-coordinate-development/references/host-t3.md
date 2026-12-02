@@ -29,6 +29,21 @@ Lu par le pilote quand sa session tourne dans T3 Code. Ce fichier dit quel outil
 | Commande de fond dont tu attends la fin (tests, build) | `t3_background_wait` avec son identifiant, avant de finir le tour |
 | PR sous mandat GitHub | `link_pull_request` dès que tu crées ou pousses, puis `watch_pull_request` : contrôles, revues et conflits te réveillent. Un réveil n'est pas une décision de fusion. |
 
+## Garde de lancement
+
+`scripts/rc_launch_guard.py` est un hook `PreToolUse` : une fois dans les réglages du dépôt produit, l'hôte l'exécute avant chaque lancement d'acteur d'un pilote Claude, quoi que ce pilote ait encore en contexte. Sur un programme `active` au registre lisible, il refuse l'appel quand aucune vague admise et ouverte ne porte d'intention `launch` en attente ; si l'appel fournit `clientRequestId`, cette valeur doit être la corrélation d'une telle intention. Sans vague ouverte, il laisse passer le [relais de pilote](engine.md#relais-de-pilote) quand `summary` de `last_milestone` commence par « relais en cours » et que la corrélation fournie y figure en entier. Il se tait pour un programme en attente ou clos, quand un sous-agent fait l'appel, et quand il ne peut pas lire le registre.
+
+- Installation, si le mandat couvre l'écriture des réglages du dépôt produit : à la création du programme, ajoute ce hook à son `.claude/settings.json`, avec les deux chemins absolus. Il a été éprouvé écrit avant l'ouverture du fil qu'il protège : il vaut pour les fils ouverts ensuite.
+
+```json
+{"hooks": {"PreToolUse": [{"matcher": "Agent|Task|.*__delegate_task",
+  "hooks": [{"type": "command", "timeout": 10,
+    "command": "python \"<scripts>/rc_launch_guard.py\" \"<registre>/program.json\""}]}]}}
+```
+
+- Un refus n'est pas une panne : fais ce que son message nomme, puis refais le même appel. Si le travail est hors programme, dis-le à l'humain ; ne retire ni ne contourne le garde.
+- Limites : un pilote d'un autre fournisseur n'exécute pas ce hook ; un appel sans `clientRequestId` (sous-agent natif, délégation qui l'omet) passe dès qu'une intention est en attente, ou un relais annoncé, sans lien avec lui.
+
 ## Humain près de la boucle
 
 - Une décision humaine s'inscrit d'abord dans `decisions_pending` (boucle, section 7) ; l'outil de question de l'hôte la présente ensuite, groupée avec les autres, avec ce que l'humain doit lire pour répondre.
