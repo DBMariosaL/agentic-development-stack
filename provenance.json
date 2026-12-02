@@ -1765,7 +1765,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "README.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
-      "sha256": "eb7b90eaeba209439bad09bb1b5bbb0c291d136e5b5e53a9e594ba9b70b72b09",
+      "sha256": "6b0041bc58e3cb65c5ea2fbb28c3372de35a098bbcf1cb52a766239f4b9b8a4e",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "README.md",

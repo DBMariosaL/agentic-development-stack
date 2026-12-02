@@ -1,6 +1,6 @@
 # RC — stack de pilotage agentique
 
-Sept skills pour préparer et piloter le développement d’un projet dans T3 Code, avec un pilote GPT et des champions Opus : trois skills RC et les quatre skills de filtre qu'ils appellent.
+Sept skills pour préparer et piloter le développement d’un projet dans T3 Code : trois skills RC et les quatre skills de filtre qu'ils appellent. Le paquet est écrit par rôle (pilote, champions, réviseurs) et c'est le mandat qui nomme les modèles ; la configuration retenue est un pilote Fable, des champions Opus et des réviseurs GPT ([configurations](#configurations)).
 
 | Skill | Rôle |
 |---|---|
@@ -33,6 +33,20 @@ La **v9.1.1** est le correctif de la v9.1 issu de ses essais de contrôle : la r
 La v9 fait de l'environnement du projet un livrable : `AGENTS.md` court et boucle de feedback rapide. Elle ajoute aux vagues des cycles de jardinage (simplifier, harmoniser, optimiser) déclenchés par des signaux et bornés par une règle d'arrêt. Elle fixe des règles de valeur et d'élagage des tests, sans cliquet ni affaiblissement d'invariant. Elle renforce la continuité autonome et allège la lecture du pilote : 5 321 mots avant d'agir en v8, environ 3 500 en v9, la mécanique du moteur passant dans `engine.md`, lu sur erreur ou reprise. Les choix et leurs sources sont dans [sources v9](docs/sources-v9.md). En v9.1, les formats programme/vague (`rc-program/1`, vague v2), `check_wave.py` et les dépendances ne changent pas ; `rc_state.py` gagne `init` et des messages par champ, et tout état v9 valide le reste.
 
 Une épreuve exploratoire v8/v9 a été menée sur 21 scénarios figés, avec une exécution par version et deux correcteurs aveugles ; ses effectifs bruts et ses limites sont dans la qualification. Aucun gain général de conduite, de temps ou d'autonomie n'est revendiqué.
+
+## Configurations
+
+Le statut dit ce qui a été essayé avec le paquet, pas ce qui fonctionnerait ailleurs. Détail et limites de chaque essai dans la [qualification](docs/qualification.md).
+
+| Configuration | Statut | Ce qui l'étaye |
+|---|---|---|
+| Pilote Fable 5.2, champions Opus 5.5, réviseurs GPT-6.1 Sol | Retenue | Deux essais comparatifs sur de petits programmes, puis la campagne du 17 novembre 2026 (vingt-cinq agents Fable 5.2). |
+| Pilote Opus 5.5 consultant un senior Fable 5.2 | Essayée, non retenue | Les deux mêmes essais comparatifs ; le rôle de senior est retiré du paquet. |
+| Pilotes et sous-agents GPT-6.1 Sol | Essayée, non retenue | Campagne v9.1 du 11 novembre 2026 sur dix petits programmes, puis campagne v10 de trente agents. |
+| GPT-6.2 Astra ou Sol | Optimiseur seul | `gpt-prompt-optimizer` qualifié le 1er décembre 2026 sur huit entrées ; aucun programme conduit avec ces modèles. |
+| Autre modèle, ou autre runtime que T3 Code | Non qualifiée | Aucun essai. |
+
+Tous les essais portent sur de petits programmes. Aucun ne mesure la tenue du paquet sur plusieurs semaines de production.
 
 ## Vérifier le dépôt
 
