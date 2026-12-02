@@ -44,7 +44,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "package/rc-coordinate-development/SKILL.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "4a0f29578d45965f812896c59aedc7604f747d9002a1f49327fe5443bbe3da7b",
-      "sha256": "c6b0f02c7863ed84450d50dee4c15a3eca1a905690d0d10a82839c93776efbd1",
+      "sha256": "f0a7eb5db38ba2d74bdf9b737bfd024f318ab95b1f078709a46a7c3eb56a94d1",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "package/rc-coordinate-development/SKILL.md",
@@ -92,7 +92,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "package/rc-coordinate-development/references/program-contract.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
-      "sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
+      "sha256": "161a2f37d4e8ac33388f0e2ee5a5c9c9779cc602df3ab22ceab9d4569e6c4080",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/program-contract.md",
@@ -228,8 +228,8 @@
       "source_group": "gpt62-optimizer-20261201",
       "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
-      "sha256": "ad33e862927f13c16ededeeeb4deee0f76a38ef463f8c1df5b762bbd281f5d73",
-      "bytes": 13132,
+      "sha256": "0a4003c3beb2c11914b1a1ff161cf88e7a5c8e42caf39db4c38cf853a01f2631",
+      "bytes": 14061,
       "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
         "path": "manifest.json",
@@ -253,7 +253,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "tools/rc_update.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "13dd94554eca8a3bd2737c712b472e0b0e380fd9c476a43d483f3c88d1060e26",
-      "sha256": "a8351a0652cd431f01291d137dd45277e2efcd067011867a5b2ff52c8001ae00",
+      "sha256": "155b0ecbf51836dad45987689e0392cee89ea795b6a651c0a7f6f7a8e208d825",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "tools/rc_update.py",
@@ -589,7 +589,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "tools/check.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
-      "sha256": "ec62d22973dd51c1c16467a897e110ddc34644a2e49a877a09c39d5e92f1f859",
+      "sha256": "8fd7079c453170c1ef098babc52c5c69f95429de5d742638654c8e1401f7a3d2",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "tools/check.py",
@@ -605,7 +605,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "tests/updater/test_rc_update_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
-      "sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
+      "sha256": "9b3c54fd9979cd6c2b23c245f08a7fbcc48e1dcc42e0df7fa5aaeaa5c1eb9b37",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "tests/updater/test_rc_update_v8.py",
@@ -621,7 +621,7 @@
       "source_group": "gpt62-optimizer-20261201",
       "source": "tests/package/test_package_v8.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-      "sha256": "7aac22280639615f798db6eece88ddb4bbad7e33950277c682eaa8edc33d795a",
+      "sha256": "917ae37db2c4c7bb562d28c209cc1783b307cab8ade0dea8204f9dcedcfee1d5",
       "bytes": 48934,
       "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
@@ -1757,7 +1757,7 @@
       "source_group": "rc-stack-generic-v9.1.2-20261112",
       "source": "prepared for generic v9.1.2",
       "source_sha256": null,
-      "sha256": "be595f8bbe82b56af12f143cad2d63abd1ffb7e420cb3176c4f048a9dadcfb0a",
+      "sha256": "25004fe873517530278d194fc6fb002c69aa454d8f140e32d6061e4b2c7b79b5",
       "adaptation": "generic release preparation"
     },
     {
@@ -1765,7 +1765,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "README.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
-      "sha256": "673b7733593615f6cb5f485ba30996c96cd5fafc5e823043d69a9ef4ef0be517",
+      "sha256": "41731be9b67a6d701119ba9019a7d3f3cbabf8cba5377e16f3118b7f97fb283c",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "README.md",
@@ -1781,7 +1781,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "docs/installation.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "023bceaa61651e05d34471840fe1b7b4e934bd25524b24997e401a3f5df8810c",
-      "sha256": "9434a3145098f7e8ec785a19f76451403144b889434d9b389b50a7f0d5a4edcf",
+      "sha256": "d7fb801c6e21265f8c39100a5682bc0fdfb5a8fed04c25fc59c757b3dbcbe899",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "docs/installation.md",
@@ -1809,11 +1809,51 @@
       "adaptation": "new"
     },
     {
+      "path": "package/rc-start-project/SKILL.md",
+      "source_group": "start-project-20261202",
+      "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "1fd00a86db4d7e2b2be5b2843a0767b857219129a09cc7dbd56b04cd37e0f713",
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-start-project/agents/openai.yaml",
+      "source_group": "start-project-20261202",
+      "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "c39061a506799fa55f3860d942af520736d72ad313b40ae3071478c15532f8a5",
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-start-project/references/decisions.md",
+      "source_group": "start-project-20261202",
+      "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "2332e15046b4cba75d11cb2b0bc7250972b8525c77c3497e7efdfb37f4cf1b6f",
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-start-project/references/domain-docs.md",
+      "source_group": "start-project-20261202",
+      "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "0c539d20295a46fe9148a0df5969805e7741baa61b8ca2dca4ffdedef2c0aee9",
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-start-project/references/mandate-template.md",
+      "source_group": "start-project-20261202",
+      "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "8ad0fc1eaf59859ff9f02a73b8961ca6e10424dfc1eb21d741095f8c405ab3e4",
+      "adaptation": "new"
+    },
+    {
       "path": "docs/utilisation.md",
       "source_group": "usage-guide-20261202",
       "source": "authored on 2026-12-02 from a field report on a fifteen-day project",
       "source_sha256": null,
-      "sha256": "473a0cf53177eae8c676d5472dceb44bd5f753998db23cf6aba3a52ec6f49360",
+      "sha256": "cc4da23289a7312e22c59e1f6cdcfea43c4278ddbb455ac4cd9cc74cffa78c8f",
       "adaptation": "new"
     },
     {
@@ -1902,8 +1942,8 @@
       "source_group": "gpt62-optimizer-20261201",
       "source": "tests/updater/test_update_from_previous.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "e54645c57e9b771be4eda9069122cfa6614a7096383da2cd171a99d06874a3fd",
-      "sha256": "cca7a0ba0f16c419a58c39c5da3f60a02efb987e10a307ec5904d3f1119c36e9",
-      "bytes": 13371,
+      "sha256": "6937c0f9aa51844f61717de8ef50a23b2f441a5b7ebf79ce43b17fe4a047d831",
+      "bytes": 13622,
       "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
         "path": "tests/updater/test_update_from_previous.py",
@@ -1935,8 +1975,8 @@
       "source_group": "gpt62-optimizer-20261201",
       "source": "docs/qualification.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
       "source_sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
-      "sha256": "b41e33a935edb4a206f679f3f3a8ac9dfd76b959ccb1490f424b6fd3ff6e041f",
-      "bytes": 71161,
+      "sha256": "866f5374bb5eeae65faaa3dd5d66b57e07c95ea07336a1565e1e590c4c58941d",
+      "bytes": 76979,
       "adaptation": "GPT-6.2 optimizer update",
       "previous_record": {
         "path": "docs/qualification.md",

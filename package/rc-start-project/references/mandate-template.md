@@ -1,0 +1,88 @@
+# Gabarit du mandat et du message de lancement
+
+Lu par `rc-start-project` après la confirmation du commanditaire. Remplace les champs entre accolades par les décisions de l'entretien et supprime les clauses sans objet. Une réponse convenue qui n'entre dans aucun champ se garde sous « Autres décisions » : rien de ce que le commanditaire a tranché ne se perd. N'y laisse aucune réponse conseillée qu'il n'a pas acceptée.
+
+## Mandat
+
+À écrire dans le dossier du registre, par exemple sous le nom `mandate.md`.
+
+```md
+# Mandat du programme {projet}
+
+Confirmé par {commanditaire} le {date}, à l'issue de l'entretien de démarrage.
+
+## Résultats visés
+
+{Liste par priorité ; pour chacun : identifiant, résultat observable, dépendances.}
+
+Hors périmètre : {liste}.
+
+Scénario d'usage qui peut faire refuser une livraison : {parcours précis}. Il se rejoue sur le produit assemblé {à chaque revue globale, ou avant chaque acceptation de vague si le commanditaire l'a choisi}.
+
+Critère de fin : {ce qui doit être vrai pour que le pilote s'arrête}.
+
+## Modèles
+
+- Pilote : {modèle}.
+- Champions : {modèle, ou modèle par nature de lot}.
+- Réviseurs : {modèle}, effort {effort}, en lecture seule.
+- Préparateurs et optimiseurs : {modèle}.
+
+Modèle indisponible : {le dire et attendre, ou substitution autorisée vers ...}.
+
+## Autonomie
+
+Sans demander : {liste}.
+
+Avec accord : {liste}.
+
+Questions : {groupées, avec recommandation}. Si le registre ne reflète plus le travail en cours, le pilote arrête les lancements, le dit et propose le rattrapage.
+
+Demande nouvelle en cours de vague : {inscrite comme résultat du programme avant d'être traitée}.
+
+Chemins sensibles, revue indépendante quel que soit le lot : {liste, ou « aucun »}.
+
+## Limites
+
+- Au plus {n} agents en même temps, {champions et réviseurs ensemble, pilote non compris} ; second niveau : {non, ou oui et compté dans ce plafond}.
+- Ressources exclusives : {éditeur, build, appareil, port, base de données}.
+- Quota et dépense : {plafond, conduite à l'épuisement}.
+- Reprise périodique : {autorisée à {durée} ou non}. Fils de premier niveau : {oui ou non}.
+
+## Conduite
+
+- Supervision : {le pilote, ou superviseur séparé imposé par ...}.
+- Revue globale : {cadence}, en jouant le scénario d'usage.
+- Fil pilote neuf : {cadence}.
+- Dossier du registre : {chemin}. Dépôt produit : {chemin}.
+- Garde de lancement : {le pilote peut l'installer dans les réglages du dépôt produit, ou non}.
+- Compte rendu : {langue, forme, moment}.
+
+## Décisions restées ouvertes
+
+{Pour chacune : la question, la recommandation, ce qu'elle suspend ; ou « aucune ».}
+
+## Projet
+
+Glossaire : {chemin ; ou, sans accord d'écriture dans le dépôt produit, les termes fixés et leur définition}. Fiches de décision : {chemin ; ou les décisions fixées et leur raison ; ou « aucune »}.
+
+## Autres décisions
+
+{Réponses convenues qui n'entrent dans aucune rubrique ; ou supprimer.}
+```
+
+## Message de lancement
+
+À rendre au commanditaire, qui le colle dans un fil neuf du projet ouvert sur le modèle du pilote.
+
+```md
+Tu pilotes le développement de {projet} avec le skill `rc-coordinate-development`. Charge-le maintenant, puis lis l'annexe de l'hôte qu'il référence.
+
+Le mandat est dans {chemin du mandat} et le registre du programme dans {chemin de l'index}. Ils ont été écrits par l'entretien de démarrage et confirmés par moi : lis le mandat en entier, il nomme les résultats, les modèles, ce que tu fais sans demander et tes limites.
+
+Reprends le registre avant toute autre action. Lance `rc_state.py resume {chemin de l'index}` et vérifie que son dernier jalon commence par « onboarding terminé : transfert au pilote ». Puis prends-le : `rc_state.py claim {chemin de l'index} --actor TA_REFERENCE --role pilot --expect-revision N --takeover --evidence "transfert consigné par l'onboarding dans last_milestone"`, où TA_REFERENCE est la référence de ton fil et N la révision que `resume` vient de rendre ({révision à la remise}). Traite ensuite les actions que `resume` rend.
+
+Le registre est la seule source de vérité sur ce qui est lancé, livré et accepté : je reprends souvent le chantier depuis un fil neuf, et un état tenu dans la conversation est perdu à ce moment-là. Chaque lancement d'agent est précédé de son intention inscrite dans la vague, et chaque retour d'agent est enregistré avant que tu en tires une conclusion.
+
+Donne-moi d'abord, d'après la sortie de `resume` et non de mémoire, les résultats prêts et ce que tu comptes lancer.
+```

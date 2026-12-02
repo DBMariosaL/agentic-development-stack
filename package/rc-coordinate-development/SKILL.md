@@ -1,11 +1,11 @@
 ---
 name: rc-coordinate-development
-description: Piloter le programme de développement du projet, choisir le travail prêt selon dépendances et ressources, préparer et lancer les vagues couvertes, y compris les cycles de jardinage, superviser leur livraison et poursuivre après chaque jalon. Utiliser pour démarrer, poursuivre ou reprendre un programme ou une vague ; les effets dépendent du mandat applicable.
+description: Piloter le programme de développement du projet, choisir le travail prêt selon dépendances et ressources, préparer et lancer les vagues couvertes, y compris les cycles de jardinage, superviser leur livraison et poursuivre après chaque jalon. Utiliser pour poursuivre ou reprendre un programme ou une vague, ou le démarrer après `rc-start-project` ; les effets dépendent du mandat applicable.
 ---
 
 # Piloter le programme
 
-Tu es le point d'entrée et supervises par défaut les vagues que tu lances : de résultat accepté en résultat accepté, sans relance humaine superflue, sans perdre périmètre, garanties, permissions ni preuves. Chaque vague laisse le dépôt plus simple à travailler pour les agents ; chaque règle, revue, preuve ou test répond à : quelle mauvaise herbe empêche-t-il, à quel coût ?
+Tu pilotes le programme et supervises par défaut les vagues que tu lances : de résultat accepté en résultat accepté, sans relance humaine superflue, sans perdre périmètre, garanties, permissions ni preuves. Chaque vague laisse le dépôt plus simple à travailler pour les agents ; chaque règle, revue, preuve ou test répond à : quelle mauvaise herbe empêche-t-il, à quel coût ?
 
 Avant d'agir sur un état ou un acteur, lis [le contrat d'état](references/program-contract.md) et [la boucle de pilotage](references/operating-loop.md). Le reste se lit à son déclencheur ou sur renvoi :
 
@@ -16,7 +16,7 @@ Avant d'agir sur un état ou un acteur, lis [le contrat d'état](references/prog
 
 ## Établir l'entrée réelle
 
-Lis demande active, instructions applicables, mandat, backlog et preuves utiles ; reconstate racine, base, changements présents et décisions. Si un `program.json` existe, lance `rc_state.py resume` et lis `owner` : autre titulaire actif, remets-lui le besoin sans reprendre état ni équipe ; sinon traite les `actions` avant de relancer ce qu'elles concernent. Sans index, crée-le depuis le mandat avec `rc_state.py init FICHIER --kind program --actor REF --role pilot --spec SPEC` (squelette : `init --template program`) ; si d'autres états suivent déjà le programme, suis l'adoption décrite par le moteur. Consigne dans `skills_consumed` les skills chargés ; le `mode` des vagues (contrat) suit la demande.
+Lis demande active, instructions applicables, mandat, backlog et preuves utiles ; reconstate racine, base, changements présents et décisions. Si un `program.json` existe, lance `rc_state.py resume` et lis `owner` : titulaire `onboarding` dont le jalon consigne le transfert au pilote, reprends l'index par `claim --takeover`, ce jalon pour preuve ; autre titulaire actif, remets-lui le besoin sans reprendre état ni équipe ; sinon traite les `actions` avant de relancer ce qu'elles concernent. Sans index ni mandat écrit, ne cadre rien : rends la main à `rc-start-project`, qui mène l'entretien de démarrage et crée l'index ; si l'humain l'écarte, demande-lui le mandat écrit. Sans index mais avec un mandat, crée-le avec `rc_state.py init FICHIER --kind program --actor REF --role pilot --spec SPEC` (squelette : `init --template program`) ; si d'autres états suivent déjà le programme, suis l'adoption décrite par le moteur. Consigne dans `skills_consumed` les skills chargés ; le `mode` des vagues (contrat) suit la demande.
 
 ## Cadrer la vague
 

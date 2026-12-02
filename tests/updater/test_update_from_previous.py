@@ -32,7 +32,7 @@ _spec = importlib.util.spec_from_file_location('rc_update_v8_helpers_for_previou
 shared = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(shared)
 rc_update, sha, read_manifest = shared.rc_update, shared.sha, shared.read_manifest
-RC, DEPS, ALL = shared.RC, shared.DEPS, shared.ALL
+RC, NEW_RC, DEPS, ALL = shared.RC, shared.NEW_RC, shared.DEPS, shared.ALL
 NEW_PKG = shared.NEW_PKG
 # Dépendances dont le paquet courant change des octets livrés par les versions antérieures
 # (lint bilingue et profil GPT-6.2) : une copie précédente intacte est mise à jour.
@@ -75,7 +75,7 @@ class UpdateFromPreviousCases:
         for t in self.targets:
             self.build_profile(t, self.prev_pkg)
         self.old = read_manifest(self.prev_manifest)
-        self.added = tuple(d for d in DEPS if not any(r.split('/')[0] == d for r in self.old))
+        self.added = tuple(d for d in NEW_RC + DEPS if not any(r.split('/')[0] == d for r in self.old))
         self.changes = {}
         for rel in sorted(set(self.old) | set(self.new)):
             if rel not in self.old:
@@ -100,16 +100,16 @@ class UpdateFromPreviousCases:
         self.assertEqual(doc['distribution'], 'rc-core-with-dependencies')
         self.assertEqual(rc_update.manifest_doc(rc_update.compute_manifest(self.prev_pkg)), doc)
 
-    def test_plan_replaces_rc_files_and_installs_new_dependency(self):
+    def test_plan_replaces_rc_files_and_installs_new_skills(self):
         before = self.trees()
         code, out = self.preflight(cli=True)
         self.assertEqual(code, 0, out)
         self.assertEqual(self.trees(), before)
         self.assertEqual(out['distributions'], {'previous': 'rc-core-with-dependencies',
-                                                'new': 'rc-core-with-dependencies-2'})
-        self.assertEqual(self.added, ('claude-fable-prompt-optimizer',))
+                                                'new': 'rc-core-with-dependencies-3'})
+        self.assertEqual(self.added, ('rc-start-project', 'claude-fable-prompt-optimizer'))
         self.assertEqual({r.split('/')[0] for r in self.changes} - set(RC), set(self.added) | UPDATED,
-                         'dépendances changées : exactement celles que le paquet courant installe ou met à jour')
+                         'hors skills RC d\'origine : exactement ce que le paquet courant installe ou met à jour')
         self.assertEqual({op for r, op in self.changes.items() if r.split('/')[0] in self.added}, {'create'})
         expected = {r: self.changes.get(r, 'unchanged') for r in set(self.old) | set(self.new)}
         expected.update({rel: 'preserve-unknown' for rel in shared.UNKNOWN})
@@ -180,23 +180,30 @@ class UpdateFromPreviousCases:
         self.assert_new(self.targets[0])
 
     def test_existing_new_dependency_copy_conflict(self):
-        old_copy = self.targets[1] / self.added[0]
-        shared.copy_tree(NEW_PKG / self.added[0], old_copy)
+        self.existing_copy_conflict('claude-fable-prompt-optimizer')
+
+    def test_existing_new_rc_skill_copy_conflict(self):
+        self.existing_copy_conflict('rc-start-project')
+
+    def existing_copy_conflict(self, added):
+        self.assertIn(added, self.added)
+        old_copy = self.targets[1] / added
+        shared.copy_tree(NEW_PKG / added, old_copy)
         skill_md = old_copy / 'SKILL.md'
         skill_md.write_bytes(skill_md.read_bytes() + b'\n<!-- ancienne copie du profil -->\n')
         code, out = self.preflight()
         self.assertEqual(code, 2, out)
-        self.assertEqual(out['targets'][0]['skills'][self.added[0]], 'install')
-        self.assertEqual(out['targets'][1]['skills'][self.added[0]], 'conflict')
-        self.assertEqual(out['targets'][1]['conflicts'], [self.added[0] + '/SKILL.md'])
+        self.assertEqual(out['targets'][0]['skills'][added], 'install')
+        self.assertEqual(out['targets'][1]['skills'][added], 'conflict')
+        self.assertEqual(out['targets'][1]['conflicts'], [added + '/SKILL.md'])
         before = self.trees()
         self.assertEqual(self.apply()[0], 2)
         self.assertEqual(self.trees(), before)
-        kept = self.sub(self.targets[1], self.added[0])
+        kept = self.sub(self.targets[1], added)
         self.assertEqual(self.apply('--allow-blocked')[0], 0)
-        self.assertEqual(self.sub(self.targets[1], self.added[0]), kept)
+        self.assertEqual(self.sub(self.targets[1], added), kept)
         self.assert_new(self.targets[0])
-        self.assert_new(self.targets[1], tuple(s for s in ALL if s != self.added[0]))
+        self.assert_new(self.targets[1], tuple(s for s in ALL if s != added))
 
     def test_interrupt_then_resume(self):
         self.preflight()

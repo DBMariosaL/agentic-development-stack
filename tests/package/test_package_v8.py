@@ -84,7 +84,7 @@ class PackageTests(Base):
     def test_real_package_validates(self):
         result = validator.validate(PACKAGE, PROVENANCE)
         self.assertEqual(failing(result), {})
-        self.assertEqual(result['distribution'], 'rc-core-with-dependencies-2')
+        self.assertEqual(result['distribution'], 'rc-core-with-dependencies-3')
         names = {c['check'] for c in result['checks']}
         for dep in DEPS:  # les contrôles propres aux dépendances ont bien tourné
             self.assertIn(f'{dep}:ui_invocation_policy', names)

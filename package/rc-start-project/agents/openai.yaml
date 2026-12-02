@@ -1,0 +1,4 @@
+interface:
+  display_name: "RC — démarrage d'un projet"
+  short_description: "À lancer en premier : entretien, mandat et registre"
+  default_prompt: "Utilise $rc-start-project pour mener l'entretien de démarrage de ce projet, puis écrire le mandat, le registre et le message de lancement du pilote."

@@ -1,9 +1,12 @@
 # RC — stack de pilotage agentique
 
-Sept skills pour préparer et piloter le développement d’un projet dans T3 Code : trois skills RC et les quatre skills de filtre qu'ils appellent. Le paquet est écrit par rôle (pilote, champions, réviseurs) et c'est le mandat qui nomme les modèles ; la configuration retenue est un pilote Fable, des champions Opus et des réviseurs GPT ([configurations](#configurations)).
+Huit skills pour démarrer, préparer et piloter le développement d’un projet dans T3 Code : quatre skills RC et les quatre skills de filtre qu'ils appellent. Le paquet est écrit par rôle (pilote, champions, réviseurs) et c'est le mandat qui nomme les modèles ; la configuration retenue est un pilote Fable, des champions Opus et des réviseurs GPT ([configurations](#configurations)).
+
+**Par où commencer :** dans un fil neuf du projet, demande « Utilise `rc-start-project` pour démarrer ce projet ». Un projet qui n'a ni mandat écrit ni registre commence par ce skill ; le pilote y renvoie s'il est appelé avant ([guide d'utilisation](docs/utilisation.md)).
 
 | Skill | Rôle |
 |---|---|
+| `rc-start-project` | À lancer en premier. Mener l'entretien de démarrage : résultats, modèles par rôle, autonomie, limites ; écrire le mandat, le registre et le message de lancement du pilote. |
 | `rc-coordinate-development` | Choisir les lots prêts, préparer les vagues, lancer le travail autorisé et poursuivre après les jalons. |
 | `rc-prepare-socle-prompts` | Préparer et harmoniser les mandats des champions, leurs interfaces et leurs preuves attendues. |
 | `rc-prepare-supervisor` | Préparer un mandat de supervision qui soutient les champions et conserve les limites de la mission. |
@@ -24,7 +27,7 @@ Ce dépôt contient la **v10 « pertinence »**, candidate du 16 novembre 2026. 
 
 Le 23 novembre 2026, le retour d'un premier projet réel a retiré de la conduite ce qu'elle faisait écrire en double et rendu les outils plus parlants : les rapports ne sont plus rendus deux fois, les opérations d'une écriture d'état se lisent sur l'entrée standard, les refus rencontrés sur ce projet disent comment les lever, `rc_footprint.py` mesure aussi le dossier de vague, et le moteur refuse cinq cas qu'il laissait passer ([qualification](docs/qualification.md)).
 
-La lecture obligatoire du pilote ne dépasse pas 3 932 mots, hors annexes lues à leur déclencheur (l'annexe T3 Code en ajoute environ 700), et `tools/check.py` échoue si elle dépasse ce budget. Les formats d'état ne changent pas ; `rc_state.py` refuse les clés que le format ne connaît pas et ramène le retour d'un acteur à une commande ; `claude-fable-prompt-optimizer` devient la quatrième dépendance. Deux configurations de pilotes ont conduit la v10 sur deux petits programmes, puis deux campagnes l'ont éprouvée et fait corriger, trente agents GPT-6.1 Sol puis vingt-cinq agents Fable 5.2 ; la configuration retenue est un pilote Fable qui décide et encadre, des champions Opus et des réviseurs GPT : choix et sources dans [sources v10](docs/sources-v10.md), statut dans [qualification](docs/qualification.md).
+La lecture obligatoire du pilote ne dépasse pas 3 986 mots, hors annexes lues à leur déclencheur (l'annexe T3 Code en ajoute environ 700), et `tools/check.py` échoue si elle dépasse ce budget. Les formats d'état ne changent pas ; `rc_state.py` refuse les clés que le format ne connaît pas et ramène le retour d'un acteur à une commande ; `claude-fable-prompt-optimizer` devient la quatrième dépendance. Deux configurations de pilotes ont conduit la v10 sur deux petits programmes, puis deux campagnes l'ont éprouvée et fait corriger, trente agents GPT-6.1 Sol puis vingt-cinq agents Fable 5.2 ; la configuration retenue est un pilote Fable qui décide et encadre, des champions Opus et des réviseurs GPT : choix et sources dans [sources v10](docs/sources-v10.md), statut dans [qualification](docs/qualification.md).
 
 La **v9.1.2**, version précédente, généralise la v9.1.1 sans changement de moteur, de format ou de conduite. Les noms `rc-*` restent un préfixe historique pour préserver les installations. La référence v9.1.1 est figée par le tag du même nom dans l’archive privée, sa fixture incluse et `provenance.json`.
 
@@ -57,11 +60,11 @@ Python 3.10 ou ultérieur, bibliothèque standard uniquement. La validation de r
 python -B tools/check.py
 ```
 
-La commande vérifie les empreintes du paquet et de la provenance et le budget de lecture du pilote, lance les suites d'état, de mise à jour (historique v7, distribution à sept skills, mises à jour réelles depuis la v8, la v9, la v9.1, la v9.1.1 et la v9.1.2), de paquet et d'empreinte, puis la validation structurelle. Les étapes tournent en mode isolé sur une copie vérifiée des fichiers que liste la provenance. Elle écrit dans un nouveau dossier `.local/` un `summary.json` : identité du candidat, empreintes des entrées, commandes, collectes, skips et journaux. Une étape ne passe que si sa collecte correspond au nombre déclaré, sans échec ni skip non déclaré ; un code de sortie nul ne suffit pas. Elle utilise des fichiers synthétiques et des profils factices, sans réseau ; elle n'installe aucun skill dans les profils actifs.
+La commande vérifie les empreintes du paquet et de la provenance et le budget de lecture du pilote, lance les suites d'état, de mise à jour (historique v7, distribution à huit skills, mises à jour réelles depuis la v8, la v9, la v9.1, la v9.1.1 et la v9.1.2), de paquet et d'empreinte, puis la validation structurelle. Les étapes tournent en mode isolé sur une copie vérifiée des fichiers que liste la provenance. Elle écrit dans un nouveau dossier `.local/` un `summary.json` : identité du candidat, empreintes des entrées, commandes, collectes, skips et journaux. Une étape ne passe que si sa collecte correspond au nombre déclaré, sans échec ni skip non déclaré ; un code de sortie nul ne suffit pas. Elle utilise des fichiers synthétiques et des profils factices, sans réseau ; elle n'installe aucun skill dans les profils actifs.
 
 ## Installation et usage
 
-Les sept dossiers à installer sont dans `package/`. Lire [les instructions d'installation](docs/installation.md) avant de modifier un profil existant : une dépendance déjà présente et personnalisée n'est jamais écrasée.
+Les huit dossiers à installer sont dans `package/`. Lire [les instructions d'installation](docs/installation.md) avant de modifier un profil existant : une dépendance déjà présente et personnalisée n'est jamais écrasée.
 
 Pour lancer un premier chantier, lire le [guide d'utilisation](docs/utilisation.md) : choix des modèles, mandat type, habitudes qui gardent le registre à jour.
 
@@ -72,7 +75,7 @@ Le dossier `package/` utilise des descriptions génériques. Pour chaque projet,
 ## Organisation
 
 ```text
-package/              Sept skills : trois RC et quatre dépendances de filtre
+package/              Huit skills : quatre RC et quatre dépendances de filtre
 manifest.json         Manifeste v10 (format rc-update-manifest/2, distribution et rôles)
 tools/                Vérification, validation structurelle et mise à jour
 tests/state/          Tests de l'état et de la reprise (v9, v9.1 et v10)
@@ -85,6 +88,6 @@ docs/                 Installation, dépendances, sources, campagne d'essais, qu
 provenance.json       Origine et empreintes des fichiers (format 2)
 ```
 
-Les journaux T3, données métier, profils actifs, secrets, archives complètes de développement et textes complets des sources de recherche ne font pas partie de ce dépôt. Ce dépôt est distribué sous licence MIT : [LICENSE](LICENSE). Unslop est adapté de pstack de Lauren Tan (Poteto) ; sa notice MIT est conservée dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Les trois optimiseurs ont été créés par le propriétaire du dépôt, selon ses déclarations du 12 novembre 2026 (GPT, Opus) et du 16 novembre 2026 (Fable, mis à jour dans ce dépôt : [dépendances](docs/dependencies.md)).
+Les journaux T3, données métier, profils actifs, secrets, archives complètes de développement et textes complets des sources de recherche ne font pas partie de ce dépôt. Ce dépôt est distribué sous licence MIT : [LICENSE](LICENSE). Unslop est adapté de pstack de Lauren Tan (Poteto), et `rc-start-project` reprend la méthode d'entretien et les formats de glossaire et de fiche de décision des skills de Matt Pocock ; leurs notices MIT sont conservées dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Les trois optimiseurs ont été créés par le propriétaire du dépôt, selon ses déclarations du 12 novembre 2026 (GPT, Opus) et du 16 novembre 2026 (Fable, mis à jour dans ce dépôt : [dépendances](docs/dependencies.md)).
 
 Le nom du projet d’origine est retiré de ce dépôt : dans les fixtures historiques (31 octobre, v2, v6, v7 à v9.1.1), il est remplacé par « RC » et leurs manifestes sont réalignés. Ces fixtures ne sont donc plus les octets de la lignée privée ; les empreintes de manifestes citées dans les archives de qualification et les anciens SHA de commits de la provenance identifient cette lignée, absente de l’historique du dépôt public. Les fixtures incluses et leurs empreintes permettent de refaire les contrôles sans accès à cet historique.

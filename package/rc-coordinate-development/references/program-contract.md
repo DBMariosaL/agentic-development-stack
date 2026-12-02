@@ -1,6 +1,6 @@
 # Contrat d'état — programme et vagues
 
-Formats et règles communes aux trois skills RC ; le lire ne lance rien. Conduite : [boucle de pilotage](operating-loop.md).
+Formats et règles communes aux quatre skills RC ; le lire ne lance rien. Conduite : [boucle de pilotage](operating-loop.md).
 
 ## Outil
 

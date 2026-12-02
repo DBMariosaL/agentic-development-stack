@@ -12,13 +12,13 @@ Steps:
   state       tests/state, unchanged v7 state regressions
   updater-v7  tests/updater/test_rc_update.py, unchanged, against the frozen v7 fixture
               (31 October -> v7, three RC skills)
-  updater-v8  tests/updater/test_rc_update_v8.py: three -> seven skills and dependencies
+  updater-v8  tests/updater/test_rc_update_v8.py: three -> eight skills and dependencies
   updater-from-<version>
               tests/updater/test_update_from_previous.py, one step per origin version
               (v8, v9, v9.1, v9.1.1, v9.1.2) selected by RC_UPDATE_FROM: an installed
               version (compact frozen reference tests/fixtures/<version>) updated to
-              package/: RC files replaced, dependencies untouched, claude-fable-prompt-optimizer
-              installed
+              package/: RC files replaced, dependencies untouched, rc-start-project and
+              claude-fable-prompt-optimizer installed
   package     tests/package: moved package, missing resources, dependency metadata,
               vendored scripts, frozen qualification scenarios
   footprint   tests/footprint: rc_footprint.py on temporary git repositories
@@ -71,9 +71,9 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {'state': 249, 'updater-v7': 30, 'updater-v8': 39, 'updater-from-v8': 9, 'updater-from-v9': 9, 'updater-from-v9.1': 9, 'updater-from-v9.1.1': 9, 'updater-from-v9.1.2': 9, 'package': 36, 'footprint': 20}
+EXPECTED = {'state': 249, 'updater-v7': 30, 'updater-v8': 39, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 36, 'footprint': 20}
 READING = ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md')
-READING_BUDGET = 3932
+READING_BUDGET = 3986
 # Every step in run order; all_passed requires exactly these results, in this order.
 STEPS = list(EXPECTED) + ['structure']
 # Skips accepted only off Windows (NTFS junction tests), as Class.method; none is accepted on Windows.

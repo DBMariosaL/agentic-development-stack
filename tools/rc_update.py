@@ -8,12 +8,18 @@ Distributions reconnues (liste fermée, définie ici et non par un manifeste) :
                               (gpt-prompt-optimizer, claude-opus-prompt-optimizer, unslop),
                               manifeste au format 2 qui déclare distribution et rôles ;
   rc-core-with-dependencies-2 les trois skills RC et quatre dépendances (les trois précédentes
-                              et claude-fable-prompt-optimizer), manifeste au format 2.
+                              et claude-fable-prompt-optimizer), manifeste au format 2 ;
+  rc-core-with-dependencies-3 quatre skills RC (les trois précédents et rc-start-project) et
+                              les quatre dépendances, manifeste au format 2.
 Transitions acceptées : rc-core -> rc-core, rc-core -> rc-core-with-dependencies,
-rc-core-with-dependencies -> rc-core-with-dependencies, et vers rc-core-with-dependencies-2
-depuis rc-core, rc-core-with-dependencies et elle-même. Un retour en arrière passe par
-``rollback`` du plan appliqué : l'outil ne retire jamais une dépendance installée par
-simple changement de distribution.
+rc-core-with-dependencies -> rc-core-with-dependencies, vers rc-core-with-dependencies-2
+depuis rc-core, rc-core-with-dependencies et elle-même, et vers rc-core-with-dependencies-3
+depuis les trois précédentes et elle-même. Un retour en arrière passe par ``rollback`` du
+plan appliqué : l'outil ne retire jamais un skill installé par simple changement de
+distribution.
+
+Un skill RC que la distribution précédente ne livrait pas suit les règles des dépendances
+ci-dessous (absent ou dossier vide : création ; identique : rien ; autre copie : ``conflict``).
 
 Dépendances : absente -> création (``install``) ; identique -> aucune écriture
 (``already-new``) ; copie de la version précédente du manifeste -> mise à jour ; tout
@@ -72,19 +78,24 @@ import secrets  # noqa: E402
 import stat  # noqa: E402
 from pathlib import Path  # noqa: E402
 
-SKILLS = ('rc-coordinate-development', 'rc-prepare-socle-prompts', 'rc-prepare-supervisor')
+CORE = ('rc-coordinate-development', 'rc-prepare-socle-prompts', 'rc-prepare-supervisor')  # jusqu'à -2
+SKILLS = CORE + ('rc-start-project',)
 DEPENDENCIES = ('gpt-prompt-optimizer', 'claude-opus-prompt-optimizer', 'claude-fable-prompt-optimizer', 'unslop')
 ALL_SKILLS = SKILLS + DEPENDENCIES
 DISTRIBUTIONS = {
-    'rc-core': {s: 'rc' for s in SKILLS},
-    'rc-core-with-dependencies': {**{s: 'rc' for s in SKILLS},
+    'rc-core': {s: 'rc' for s in CORE},
+    'rc-core-with-dependencies': {**{s: 'rc' for s in CORE},
                                   **{d: 'dependency' for d in DEPENDENCIES if d != 'claude-fable-prompt-optimizer'}},
-    'rc-core-with-dependencies-2': {**{s: 'rc' for s in SKILLS}, **{d: 'dependency' for d in DEPENDENCIES}},
+    'rc-core-with-dependencies-2': {**{s: 'rc' for s in CORE}, **{d: 'dependency' for d in DEPENDENCIES}},
+    'rc-core-with-dependencies-3': {**{s: 'rc' for s in SKILLS}, **{d: 'dependency' for d in DEPENDENCIES}},
 }
 TRANSITIONS = {('rc-core', 'rc-core'), ('rc-core', 'rc-core-with-dependencies'),
                ('rc-core-with-dependencies', 'rc-core-with-dependencies'),
                ('rc-core', 'rc-core-with-dependencies-2'), ('rc-core-with-dependencies', 'rc-core-with-dependencies-2'),
-               ('rc-core-with-dependencies-2', 'rc-core-with-dependencies-2')}
+               ('rc-core-with-dependencies-2', 'rc-core-with-dependencies-2'),
+               *((d, 'rc-core-with-dependencies-3') for d in (
+                   'rc-core', 'rc-core-with-dependencies', 'rc-core-with-dependencies-2',
+                   'rc-core-with-dependencies-3'))}
 TMP_PREFIX = '.rc-update-'
 REPARSE_ATTR = 0x400  # FILE_ATTRIBUTE_REPARSE_POINT
 PLAN_FORMAT = 'rc-update-plan/2'
@@ -347,8 +358,9 @@ def clashes(unknown, managed):
     return sorted(r for r in unknown if r.casefold() in taken)
 
 
-def classify_dependency(skill, observed, prev, new):
-    """Dépendance : jamais d'écrasement d'une copie qui n'est ni la précédente ni la nouvelle."""
+def classify_dependency(skill, observed, prev, new, role='dependency'):
+    """Dépendance, ou skill RC absent du manifeste précédent : jamais d'écrasement d'une copie qui n'est ni
+    la précédente ni la nouvelle."""
     p_paths = {r for r in prev if r.split('/')[0] == skill}
     n_paths = {r for r in new if r.split('/')[0] == skill}
     managed = p_paths | n_paths
@@ -356,7 +368,7 @@ def classify_dependency(skill, observed, prev, new):
     unknown = sorted(r for r in local if r not in managed)
     collisions = clashes(unknown, managed)
     sha = {r: (local[r]['sha256'] if r in local else None) for r in managed}
-    out = {'name': skill, 'role': 'dependency', 'status': None, 'reasons': [], 'conflicts': [],
+    out = {'name': skill, 'role': role, 'status': None, 'reasons': [], 'conflicts': [],
            'unknown': unknown, 'files': [], 'actions': []}
     if collisions:
         out['status'] = 'unexpected'
@@ -404,8 +416,8 @@ def classify_dependency(skill, observed, prev, new):
 
 
 def classify_skill(skill, observed, prev, new, role='rc'):
-    if role == 'dependency':
-        return classify_dependency(skill, observed, prev, new)
+    if role == 'dependency' or not any(r.split('/')[0] == skill for r in prev):
+        return classify_dependency(skill, observed, prev, new, role)
     p_paths = {r for r in prev if r.split('/')[0] == skill}
     n_paths = {r for r in new if r.split('/')[0] == skill}
     managed = p_paths | n_paths
@@ -500,7 +512,7 @@ def build_plan(prev, new, package, targets, plan_format=PLAN_FORMAT):
     if plan_format not in PLAN_FORMATS:
         raise UpdateError(f'Format de plan inconnu : {plan_format!r}')
     legacy = plan_format == 'rc-update-plan/1'
-    if legacy and plan_skills != list(SKILLS):
+    if legacy and plan_skills != list(CORE):
         raise UpdateError('Un plan v1 ne peut couvrir que les trois skills RC')
     roots, pkg = check_layout(targets, package)
     check_package(pkg, new)
@@ -564,7 +576,7 @@ def plan_skills(plan):
     dprev, dnew, roles, expected = transition(prev, new)
     declared = plan.get('skills')
     if plan.get('format') == 'rc-update-plan/1':
-        ok = declared == list(SKILLS) and expected == list(SKILLS)
+        ok = declared == list(CORE) and expected == list(CORE)
     else:
         ok = declared == expected and plan.get('roles') == roles \
             and plan.get('distributions') == {'previous': dprev, 'new': dnew}

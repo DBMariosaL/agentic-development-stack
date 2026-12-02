@@ -1,6 +1,6 @@
 # Utiliser RC dans T3 Code
 
-Ce guide dit comment lancer et tenir un chantier avec RC. Il complète l'[installation](installation.md) et s'adresse à la personne qui commande le travail, pas au pilote : le pilote lit les skills.
+Ce guide dit comment lancer et tenir un chantier avec RC. Il commence par l'[entretien de démarrage](#commencer-par-lentretien-de-démarrage), complète l'[installation](installation.md) et s'adresse à la personne qui commande le travail, pas au pilote : le pilote lit les skills.
 
 Il est tiré d'un retour de terrain du 2 décembre 2026. Sur ce chantier de quinze jours, RC a piloté les deux premiers. Le pilote a ensuite cessé d'appeler le moteur d'état sans incident ni message, et quarante-cinq vagues ont suivi avec l'état du projet tenu dans la conversation. Trois conseils en sont tirés. La cause du décrochage n'est pas établie et aucun de ces conseils n'a été éprouvé sur un autre chantier :
 
@@ -10,7 +10,7 @@ Il est tiré d'un retour de terrain du 2 décembre 2026. Sur ce chantier de quin
 
 ## Choisir les modèles
 
-Le paquet est écrit par rôle : aucun skill ne nomme de modèle, et c'est le mandat qui les nomme. Tu peux donc placer le modèle de ton choix dans chaque rôle. Si le mandat n'en nomme aucun, le pilote choisit seul.
+Le paquet est écrit par rôle : aucun skill ne fixe de modèle, c'est le mandat qui les nomme ; l'entretien de démarrage propose la configuration conseillée ci-dessous comme réponse par défaut. Tu peux donc placer le modèle de ton choix dans chaque rôle. Si le mandat n'en nomme aucun, le pilote choisit seul.
 
 | Rôle | Ce qu'il fait | Configuration conseillée |
 |---|---|---|
@@ -24,7 +24,25 @@ Le [README](../README.md#configurations) dit ce qui a été essayé avec chaque 
 - **L'effort du réviseur se nomme.** Dans T3 Code, GPT-6.2 Astra démarre par défaut à l'effort `low`.
 - **Le réviseur vient d'une autre famille que l'auteur.** La boucle de pilotage le demande dès que le risque n'est pas bas.
 
-## Écrire le mandat
+## Commencer par l'entretien de démarrage
+
+Un projet commence par le skill `rc-start-project`, pas par le pilote. Dans un fil neuf du projet, demande :
+
+```markdown
+Utilise `rc-start-project` pour démarrer ce projet.
+```
+
+Ce skill lit le projet, puis te pose ses questions par tours, chacune avec une réponse conseillée : résultats visés, modèles par rôle, autonomie, nombre d'agents, ressources. Il écrit le glossaire et les décisions du projet au fil de tes réponses, te soumet une synthèse, puis rend le mandat, le registre du programme et le message à coller dans le fil du pilote. Il ne lance aucun agent.
+
+C'est le chemin normal, et le pilote le sait : appelé sur un projet sans mandat écrit, il te renvoie à ce skill. Trois cas voisins :
+
+- **Tu as déjà un mandat écrit**, ou tu préfères l'écrire à la main (section suivante) : donne-le au pilote, qui crée alors le registre lui-même. Si tu écartes l'entretien sans mandat, le pilote te demandera ce mandat avant de rien lancer.
+- **L'entretien est fait** : le registre existe et attend le pilote, qui le reprend avec le message de lancement rendu par l'entretien.
+- **Un programme est déjà en cours** : ce n'est pas un démarrage, utilise le [message de reprise](#ouvre-un-fil-pilote-neuf-régulièrement).
+
+Le reste de ce guide sert à relire ce que l'entretien a produit, ou à écrire le mandat à la main.
+
+## Écrire le mandat à la main
 
 Le pilote a besoin de quatre choses que le skill ne peut pas deviner : les résultats attendus, ce qu'il peut faire sans demander, les ressources disponibles et le critère de fin.
 
@@ -34,7 +52,7 @@ Nomme aussi les ressources qui ne se partagent pas : éditeur, build, appareil, 
 
 ### Message de lancement
 
-À coller dans un fil neuf du projet, après avoir rempli les champs entre chevrons. Il est écrit pour un pilote Fable ; adapte les modèles si tu en choisis d'autres.
+L'entretien de démarrage rend ce message déjà rempli. Sans lui, colle celui-ci dans un fil neuf du projet, après avoir rempli les champs entre chevrons. Il est écrit pour un pilote Fable ; adapte les modèles si tu en choisis d'autres.
 
 ```markdown
 Tu pilotes le développement de <projet> avec le skill `rc-coordinate-development`. Charge-le maintenant, puis lis l'annexe de l'hôte T3 Code qu'il référence.
@@ -46,7 +64,7 @@ Ce projet avance par vagues de plusieurs lots menés en parallèle par des agent
 ## Ce que j'attends
 
 - Résultats visés : <liste courte, par ordre de priorité>
-- Scénario d'usage qui peut faire refuser une livraison : <parcours précis sur le produit assemblé>. Il se rejoue sur le produit assemblé avant toute acceptation de vague.
+- Scénario d'usage qui peut faire refuser une livraison : <parcours précis sur le produit assemblé>. Il se rejoue sur le produit assemblé <à chaque revue globale, ou avant chaque acceptation de vague>.
 - Critère de fin : <ce qui doit être vrai pour que tu t'arrêtes>
 
 ## Modèles
