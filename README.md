@@ -63,6 +63,8 @@ La commande vérifie les empreintes du paquet et de la provenance et le budget d
 
 Les sept dossiers à installer sont dans `package/`. Lire [les instructions d'installation](docs/installation.md) avant de modifier un profil existant : une dépendance déjà présente et personnalisée n'est jamais écrasée.
 
+Pour lancer un premier chantier, lire le [guide d'utilisation](docs/utilisation.md) : choix des modèles, mandat type, habitudes qui gardent le registre à jour.
+
 Dans T3 Code, le pilote a besoin d'un mandat qui précise les résultats attendus, les autorisations, les ressources disponibles et les critères de fin. Les skills utilisent les outils réellement exposés par le runtime ; ils ne créent pas à eux seuls de service de réveil ni d'ordonnanceur. Les copies des optimiseurs portent des faits fournisseurs datés : nommer le modèle réellement visé. Un skill qu'elles citent hors du paquet reste externe.
 
 Le dossier `package/` utilise des descriptions génériques. Pour chaque projet, fournir son mandat, ses instructions, son backlog et ses autorisations ; aucun profil privé supplémentaire n’est nécessaire. La généralisation des descriptions ne qualifie pas un nouveau runtime ou un autre modèle.

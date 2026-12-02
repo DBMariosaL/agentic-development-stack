@@ -1765,7 +1765,7 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "README.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
-      "sha256": "d4462747753bfe4402d8ad41cf95decf3c20fe13641ff70b13de7a293d6f0da3",
+      "sha256": "ebc1ad5a2c4bac835f87bb0ba2a87348bbeb82400d73d9ab307958459ddb0163",
       "adaptation": "v10 edit",
       "previous_record": {
         "path": "README.md",
@@ -1791,6 +1791,14 @@
         "sha256": "023bceaa61651e05d34471840fe1b7b4e934bd25524b24997e401a3f5df8810c",
         "adaptation": "generic release preparation"
       }
+    },
+    {
+      "path": "docs/utilisation.md",
+      "source_group": "usage-guide-20261202",
+      "source": "authored on 2026-12-02 from a field report on a fifteen-day project",
+      "source_sha256": null,
+      "sha256": "a5a18314bf14d08ff0a3ebecd19d7ba39d5fbda555171e63f4f403d765927d4a",
+      "adaptation": "new"
     },
     {
       "path": "docs/dependencies.md",
