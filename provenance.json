@@ -41,18 +41,26 @@
   "files": [
     {
       "path": "package/rc-coordinate-development/SKILL.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "package/rc-coordinate-development/SKILL.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "4a0f29578d45965f812896c59aedc7604f747d9002a1f49327fe5443bbe3da7b",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "package/rc-coordinate-development/SKILL.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "c6b0f02c7863ed84450d50dee4c15a3eca1a905690d0d10a82839c93776efbd1",
       "sha256": "f0a7eb5db38ba2d74bdf9b737bfd024f318ab95b1f078709a46a7c3eb56a94d1",
-      "adaptation": "v10 edit",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "package/rc-coordinate-development/SKILL.md",
-        "source_group": "rc-stack-generic-v9.1.2-20261112",
-        "source": "package/rc-coordinate-development/SKILL.md (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-        "source_sha256": "773a6ee7c02162091baaab7311e15d8955ef1f6bd1aaff3f05e77abac2c7b08a",
-        "sha256": "4a0f29578d45965f812896c59aedc7604f747d9002a1f49327fe5443bbe3da7b",
-        "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "package/rc-coordinate-development/SKILL.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "4a0f29578d45965f812896c59aedc7604f747d9002a1f49327fe5443bbe3da7b",
+        "sha256": "c6b0f02c7863ed84450d50dee4c15a3eca1a905690d0d10a82839c93776efbd1",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "package/rc-coordinate-development/SKILL.md",
+          "source_group": "rc-stack-generic-v9.1.2-20261112",
+          "source": "package/rc-coordinate-development/SKILL.md (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+          "source_sha256": "773a6ee7c02162091baaab7311e15d8955ef1f6bd1aaff3f05e77abac2c7b08a",
+          "sha256": "4a0f29578d45965f812896c59aedc7604f747d9002a1f49327fe5443bbe3da7b",
+          "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        }
       }
     },
     {
@@ -89,18 +97,26 @@
     },
     {
       "path": "package/rc-coordinate-development/references/program-contract.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "package/rc-coordinate-development/references/program-contract.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "package/rc-coordinate-development/references/program-contract.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
       "sha256": "161a2f37d4e8ac33388f0e2ee5a5c9c9779cc602df3ab22ceab9d4569e6c4080",
-      "adaptation": "v10 edit",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/program-contract.md",
-        "source_group": "rc-stack-v9.1-20261111",
-        "source": "package/rc-coordinate-development/references/program-contract.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
-        "source_sha256": "0ea9a787a8bdd22e9814d3f1c1d08e2ed4ec90ccbcf7fe69a218adf0aaea010a",
-        "sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
-        "adaptation": "v9.1 edit"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "package/rc-coordinate-development/references/program-contract.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
+        "sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "package/rc-coordinate-development/references/program-contract.md",
+          "source_group": "rc-stack-v9.1-20261111",
+          "source": "package/rc-coordinate-development/references/program-contract.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
+          "source_sha256": "0ea9a787a8bdd22e9814d3f1c1d08e2ed4ec90ccbcf7fe69a218adf0aaea010a",
+          "sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
+          "adaptation": "v9.1 edit"
+        }
       }
     },
     {
@@ -225,43 +241,59 @@
     },
     {
       "path": "manifest.json",
-      "source_group": "gpt62-optimizer-20261201",
-      "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
-      "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
       "sha256": "0a4003c3beb2c11914b1a1ff161cf88e7a5c8e42caf39db4c38cf853a01f2631",
       "bytes": 14061,
-      "adaptation": "GPT-6.2 optimizer update",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "manifest.json",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "manifest.json (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-        "source_sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
-        "sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
-        "adaptation": "v10 edit",
+        "source_group": "gpt62-optimizer-20261201",
+        "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
+        "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+        "sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
+        "adaptation": "GPT-6.2 optimizer update",
         "previous_record": {
           "path": "manifest.json",
-          "source_group": "rc-stack-generic-v9.1.2-20261112",
-          "source": "manifest.json (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-          "source_sha256": "b57501e9de8c7d236375e77af76c1a954c918b8a8a9145f6f92d766150b8aeb7",
-          "sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
-          "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+          "source_group": "rc-stack-v10-20261116",
+          "source": "manifest.json (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+          "source_sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
+          "sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+          "adaptation": "v10 edit",
+          "previous_record": {
+            "path": "manifest.json",
+            "source_group": "rc-stack-generic-v9.1.2-20261112",
+            "source": "manifest.json (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+            "source_sha256": "b57501e9de8c7d236375e77af76c1a954c918b8a8a9145f6f92d766150b8aeb7",
+            "sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
+            "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+          }
         }
       }
     },
     {
       "path": "tools/rc_update.py",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "tools/rc_update.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "13dd94554eca8a3bd2737c712b472e0b0e380fd9c476a43d483f3c88d1060e26",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "tools/rc_update.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "a8351a0652cd431f01291d137dd45277e2efcd067011867a5b2ff52c8001ae00",
       "sha256": "155b0ecbf51836dad45987689e0392cee89ea795b6a651c0a7f6f7a8e208d825",
-      "adaptation": "v10 edit",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "tools/rc_update.py",
-        "source_group": "rc-stack-generic-v9.1.2-20261112",
-        "source": "tools/rc_update.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-        "source_sha256": "4f75cf6362adcd0da64d593731e2dd432fd702b0d461962631d63c22545780de",
-        "sha256": "13dd94554eca8a3bd2737c712b472e0b0e380fd9c476a43d483f3c88d1060e26",
-        "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "tools/rc_update.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "13dd94554eca8a3bd2737c712b472e0b0e380fd9c476a43d483f3c88d1060e26",
+        "sha256": "a8351a0652cd431f01291d137dd45277e2efcd067011867a5b2ff52c8001ae00",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "tools/rc_update.py",
+          "source_group": "rc-stack-generic-v9.1.2-20261112",
+          "source": "tools/rc_update.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+          "source_sha256": "4f75cf6362adcd0da64d593731e2dd432fd702b0d461962631d63c22545780de",
+          "sha256": "13dd94554eca8a3bd2737c712b472e0b0e380fd9c476a43d483f3c88d1060e26",
+          "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        }
       }
     },
     {
@@ -586,58 +618,82 @@
     },
     {
       "path": "tools/check.py",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "tools/check.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "tools/check.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
       "sha256": "8fd7079c453170c1ef098babc52c5c69f95429de5d742638654c8e1401f7a3d2",
-      "adaptation": "v10 edit",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "tools/check.py",
-        "source_group": "rc-stack-generic-v9.1.2-20261112",
-        "source": "tools/check.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-        "source_sha256": "17d27a51851f126f0f16c84295a25e878f857f12be1f60f3a8cf137f859461f2",
-        "sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
-        "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "tools/check.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
+        "sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "tools/check.py",
+          "source_group": "rc-stack-generic-v9.1.2-20261112",
+          "source": "tools/check.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+          "source_sha256": "17d27a51851f126f0f16c84295a25e878f857f12be1f60f3a8cf137f859461f2",
+          "sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
+          "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        }
       }
     },
     {
       "path": "tests/updater/test_rc_update_v8.py",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "tests/updater/test_rc_update_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "tests/updater/test_rc_update_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
       "sha256": "9b3c54fd9979cd6c2b23c245f08a7fbcc48e1dcc42e0df7fa5aaeaa5c1eb9b37",
-      "adaptation": "v10 edit",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "tests/updater/test_rc_update_v8.py",
-        "source_group": "rc-stack-v9-20261110",
-        "source": "tests/updater/test_rc_update_v8.py (v8, commit 22b05e22c4ab9001d4d8bb14cbce8ddbf8dddeeb) edited for v9",
-        "source_sha256": "ec0f8504a3e9d54fd0be8a159ecaa90018db252286e47e53d366ddd43bcf53eb",
-        "sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
-        "adaptation": "v9 edit"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "tests/updater/test_rc_update_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
+        "sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "tests/updater/test_rc_update_v8.py",
+          "source_group": "rc-stack-v9-20261110",
+          "source": "tests/updater/test_rc_update_v8.py (v8, commit 22b05e22c4ab9001d4d8bb14cbce8ddbf8dddeeb) edited for v9",
+          "source_sha256": "ec0f8504a3e9d54fd0be8a159ecaa90018db252286e47e53d366ddd43bcf53eb",
+          "sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
+          "adaptation": "v9 edit"
+        }
       }
     },
     {
       "path": "tests/package/test_package_v8.py",
-      "source_group": "gpt62-optimizer-20261201",
-      "source": "tests/package/test_package_v8.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "tests/package/test_package_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
       "sha256": "917ae37db2c4c7bb562d28c209cc1783b307cab8ade0dea8204f9dcedcfee1d5",
       "bytes": 48934,
-      "adaptation": "GPT-6.2 optimizer update",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "tests/package/test_package_v8.py",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "tests/package/test_package_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-        "source_sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
+        "source_group": "gpt62-optimizer-20261201",
+        "source": "tests/package/test_package_v8.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
+        "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
         "sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-        "adaptation": "v10 edit",
+        "adaptation": "GPT-6.2 optimizer update",
         "previous_record": {
           "path": "tests/package/test_package_v8.py",
-          "source_group": "rc-stack-v8-20261109",
-          "source": "authored for v8",
-          "source_sha256": null,
-          "sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
-          "adaptation": "v8 new; R1 regression cases"
+          "source_group": "rc-stack-v10-20261116",
+          "source": "tests/package/test_package_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+          "source_sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
+          "sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
+          "adaptation": "v10 edit",
+          "previous_record": {
+            "path": "tests/package/test_package_v8.py",
+            "source_group": "rc-stack-v8-20261109",
+            "source": "authored for v8",
+            "source_sha256": null,
+            "sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
+            "adaptation": "v8 new; R1 regression cases"
+          }
         }
       }
     },
@@ -1402,18 +1458,26 @@
     },
     {
       "path": "package/rc-coordinate-development/references/engine.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "package/rc-coordinate-development/references/engine.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "package/rc-coordinate-development/references/engine.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
       "sha256": "020015f7549a79b76c468779c42250ae2e45f44038ff8233a714d7770ec6abbd",
-      "adaptation": "v10 edit",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/engine.md",
-        "source_group": "rc-stack-v9.1-20261111",
-        "source": "package/rc-coordinate-development/references/engine.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
-        "source_sha256": "88454800f5efcf68c3a4480e0bdb9a8cba2be1d454a94a10ea131048859f65ce",
-        "sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
-        "adaptation": "v9.1 edit"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "package/rc-coordinate-development/references/engine.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
+        "sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "package/rc-coordinate-development/references/engine.md",
+          "source_group": "rc-stack-v9.1-20261111",
+          "source": "package/rc-coordinate-development/references/engine.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
+          "source_sha256": "88454800f5efcf68c3a4480e0bdb9a8cba2be1d454a94a10ea131048859f65ce",
+          "sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
+          "adaptation": "v9.1 edit"
+        }
       }
     },
     {
@@ -1754,42 +1818,66 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "source_group": "rc-stack-generic-v9.1.2-20261112",
-      "source": "prepared for generic v9.1.2",
-      "source_sha256": null,
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "THIRD_PARTY_NOTICES.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "be595f8bbe82b56af12f143cad2d63abd1ffb7e420cb3176c4f048a9dadcfb0a",
       "sha256": "25004fe873517530278d194fc6fb002c69aa454d8f140e32d6061e4b2c7b79b5",
-      "adaptation": "generic release preparation"
-    },
-    {
-      "path": "README.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "README.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
-      "sha256": "41731be9b67a6d701119ba9019a7d3f3cbabf8cba5377e16f3118b7f97fb283c",
-      "adaptation": "v10 edit",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
-        "path": "README.md",
+        "path": "THIRD_PARTY_NOTICES.md",
         "source_group": "rc-stack-generic-v9.1.2-20261112",
         "source": "prepared for generic v9.1.2",
-        "source_sha256": "72dddaa07301b0c2edcfa15aa1f4f16e8f4f8dd434c10a0e0237e048cc30e9de",
-        "sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
+        "source_sha256": null,
+        "sha256": "be595f8bbe82b56af12f143cad2d63abd1ffb7e420cb3176c4f048a9dadcfb0a",
         "adaptation": "generic release preparation"
       }
     },
     {
+      "path": "README.md",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "README.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "eb7b90eaeba209439bad09bb1b5bbb0c291d136e5b5e53a9e594ba9b70b72b09",
+      "sha256": "41731be9b67a6d701119ba9019a7d3f3cbabf8cba5377e16f3118b7f97fb283c",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
+      "previous_record": {
+        "path": "README.md",
+        "source_group": "rc-stack-v10-20261116",
+        "source": "README.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
+        "sha256": "eb7b90eaeba209439bad09bb1b5bbb0c291d136e5b5e53a9e594ba9b70b72b09",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "README.md",
+          "source_group": "rc-stack-generic-v9.1.2-20261112",
+          "source": "prepared for generic v9.1.2",
+          "source_sha256": "72dddaa07301b0c2edcfa15aa1f4f16e8f4f8dd434c10a0e0237e048cc30e9de",
+          "sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
+          "adaptation": "generic release preparation"
+        }
+      }
+    },
+    {
       "path": "docs/installation.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "docs/installation.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "023bceaa61651e05d34471840fe1b7b4e934bd25524b24997e401a3f5df8810c",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "docs/installation.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "9434a3145098f7e8ec785a19f76451403144b889434d9b389b50a7f0d5a4edcf",
       "sha256": "d7fb801c6e21265f8c39100a5682bc0fdfb5a8fed04c25fc59c757b3dbcbe899",
-      "adaptation": "v10 edit",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "docs/installation.md",
-        "source_group": "rc-stack-generic-v9.1.2-20261112",
-        "source": "prepared for generic v9.1.2",
-        "source_sha256": "faf5ffa579b3d4971b51e42a18ff426cb6014c97d164733639cb22526eec8d68",
-        "sha256": "023bceaa61651e05d34471840fe1b7b4e934bd25524b24997e401a3f5df8810c",
-        "adaptation": "generic release preparation"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "docs/installation.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "023bceaa61651e05d34471840fe1b7b4e934bd25524b24997e401a3f5df8810c",
+        "sha256": "9434a3145098f7e8ec785a19f76451403144b889434d9b389b50a7f0d5a4edcf",
+        "adaptation": "v10 edit",
+        "previous_record": {
+          "path": "docs/installation.md",
+          "source_group": "rc-stack-generic-v9.1.2-20261112",
+          "source": "prepared for generic v9.1.2",
+          "source_sha256": "faf5ffa579b3d4971b51e42a18ff426cb6014c97d164733639cb22526eec8d68",
+          "sha256": "023bceaa61651e05d34471840fe1b7b4e934bd25524b24997e401a3f5df8810c",
+          "adaptation": "generic release preparation"
+        }
       }
     },
     {
@@ -1891,11 +1979,19 @@
     },
     {
       "path": "package/rc-coordinate-development/references/host-t3.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "created for v10",
-      "source_sha256": null,
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "package/rc-coordinate-development/references/host-t3.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
       "sha256": "e270e558075a6c633b643a27a9e98f0920577ad88470d989ceb27960ea840311",
-      "adaptation": "v10 creation"
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
+      "previous_record": {
+        "path": "package/rc-coordinate-development/references/host-t3.md",
+        "source_group": "rc-stack-v10-20261116",
+        "source": "created for v10",
+        "source_sha256": null,
+        "sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
+        "adaptation": "v10 creation"
+      }
     },
     {
       "path": "package/rc-coordinate-development/references/test-review-brief.md",
@@ -1939,19 +2035,27 @@
     },
     {
       "path": "tests/updater/test_update_from_previous.py",
-      "source_group": "gpt62-optimizer-20261201",
-      "source": "tests/updater/test_update_from_previous.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
-      "source_sha256": "e54645c57e9b771be4eda9069122cfa6614a7096383da2cd171a99d06874a3fd",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "tests/updater/test_update_from_previous.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "cca7a0ba0f16c419a58c39c5da3f60a02efb987e10a307ec5904d3f1119c36e9",
       "sha256": "6937c0f9aa51844f61717de8ef50a23b2f441a5b7ebf79ce43b17fe4a047d831",
       "bytes": 13622,
-      "adaptation": "GPT-6.2 optimizer update",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "tests/updater/test_update_from_previous.py",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "created for v10",
-        "source_sha256": null,
-        "sha256": "e54645c57e9b771be4eda9069122cfa6614a7096383da2cd171a99d06874a3fd",
-        "adaptation": "v10 creation"
+        "source_group": "gpt62-optimizer-20261201",
+        "source": "tests/updater/test_update_from_previous.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
+        "source_sha256": "e54645c57e9b771be4eda9069122cfa6614a7096383da2cd171a99d06874a3fd",
+        "sha256": "cca7a0ba0f16c419a58c39c5da3f60a02efb987e10a307ec5904d3f1119c36e9",
+        "adaptation": "GPT-6.2 optimizer update",
+        "previous_record": {
+          "path": "tests/updater/test_update_from_previous.py",
+          "source_group": "rc-stack-v10-20261116",
+          "source": "created for v10",
+          "source_sha256": null,
+          "sha256": "e54645c57e9b771be4eda9069122cfa6614a7096383da2cd171a99d06874a3fd",
+          "adaptation": "v10 creation"
+        }
       }
     },
     {
@@ -1972,19 +2076,27 @@
     },
     {
       "path": "docs/qualification.md",
-      "source_group": "gpt62-optimizer-20261201",
-      "source": "docs/qualification.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
-      "source_sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
-      "sha256": "866f5374bb5eeae65faaa3dd5d66b57e07c95ea07336a1565e1e590c4c58941d",
-      "bytes": 76979,
-      "adaptation": "GPT-6.2 optimizer update",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "docs/qualification.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "5fd62e3dac02625ae30074d5be56b4c74776aca907f9e6e37d27042b0137679a",
+      "sha256": "d8f89bb00233e938320128eabe13684c5cf250522ce9668dbf253df383107ca9",
+      "bytes": 79300,
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; profile update and GPT interview evidence of 2026-12-03",
       "previous_record": {
         "path": "docs/qualification.md",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "docs/qualification.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-        "source_sha256": null,
-        "sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
-        "adaptation": "v10 edit"
+        "source_group": "gpt62-optimizer-20261201",
+        "source": "docs/qualification.md at fd973fee8e1a22d755614c93141a7460897a9b6c",
+        "source_sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
+        "sha256": "5fd62e3dac02625ae30074d5be56b4c74776aca907f9e6e37d27042b0137679a",
+        "adaptation": "GPT-6.2 optimizer update",
+        "previous_record": {
+          "path": "docs/qualification.md",
+          "source_group": "rc-stack-v10-20261116",
+          "source": "docs/qualification.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+          "source_sha256": null,
+          "sha256": "a604b98af5da6e06a06c82821c7d13bdbb857cf66e908bb2fa340e08e1d6d10f",
+          "adaptation": "v10 edit"
+        }
       }
     },
     {
@@ -2226,12 +2338,20 @@
     },
     {
       "path": "tests/qualification/score_gpt62.py",
-      "source_group": "gpt62-optimizer-20261201",
-      "source": "Synthetic optimizer evaluation, created in this repository",
-      "source_sha256": "34269acb2e8e9bf3e4aad6fbf553a80354c488bb1d57ef0f933db9027fc56b24",
+      "source_group": "launch-guard-and-start-project-20261202",
+      "source": "tests/qualification/score_gpt62.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+      "source_sha256": "60590e28f6aae8e8c5777b08f37a0512fcbcada8af9c2465b889153e5b32d9af",
       "sha256": "34269acb2e8e9bf3e4aad6fbf553a80354c488bb1d57ef0f933db9027fc56b24",
       "bytes": 5136,
-      "adaptation": "original"
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
+      "previous_record": {
+        "path": "tests/qualification/score_gpt62.py",
+        "source_group": "gpt62-optimizer-20261201",
+        "source": "Synthetic optimizer evaluation, created in this repository",
+        "source_sha256": "34269acb2e8e9bf3e4aad6fbf553a80354c488bb1d57ef0f933db9027fc56b24",
+        "sha256": "60590e28f6aae8e8c5777b08f37a0512fcbcada8af9c2465b889153e5b32d9af",
+        "adaptation": "original"
+      }
     },
     {
       "path": "tests/qualification/gpt62-trial.json",
