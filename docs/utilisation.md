@@ -32,7 +32,7 @@ Un projet commence par le skill `rc-start-project`, pas par le pilote. Dans un f
 Utilise `rc-start-project` pour démarrer ce projet.
 ```
 
-Ce skill lit le projet, puis te pose ses questions par tours, chacune avec une réponse conseillée : résultats visés, modèles par rôle, autonomie, nombre d'agents, ressources. Il écrit le glossaire et les décisions du projet au fil de tes réponses, te soumet une synthèse, puis rend le mandat, le registre du programme et le message à coller dans le fil du pilote. Il ne lance aucun agent.
+Ce skill lit le projet, puis te pose ses questions par tours, chacune avec une réponse conseillée : résultats visés, modèles par rôle, autonomie, nombre d'agents, ressources. Il écrit le glossaire et les décisions du projet au fil de tes réponses, te soumet une synthèse, puis rend le mandat, le registre du programme et le message à coller dans le fil du pilote. Il ne lance aucun agent de développement. Si tu l'acceptes à la dernière question, il fait relire le mandat par un réviseur indépendant avant de te le remettre.
 
 C'est le chemin normal, et le pilote le sait : appelé sur un projet sans mandat écrit, il te renvoie à ce skill. Trois cas voisins :
 

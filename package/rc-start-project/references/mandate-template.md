@@ -2,6 +2,8 @@
 
 Lu par `rc-start-project` après la confirmation du commanditaire. Remplace les champs entre accolades par les décisions de l'entretien et supprime les clauses sans objet. Une réponse convenue qui n'entre dans aucun champ se garde sous « Autres décisions » : rien de ce que le commanditaire a tranché ne se perd. N'y laisse aucune réponse conseillée qu'il n'a pas acceptée.
 
+Trois clauses ne sont jamais « sans objet » : l'arrêt des lancements quand le registre ne reflète plus le travail en cours, la demande nouvelle inscrite avant d'être traitée, et la cadence de la revue globale. Elles viennent d'un programme où le pilote a décroché du registre sans le dire. Elles restent dans le mandat, et ne changent que si le commanditaire en a décidé autrement à une question posée pour elles.
+
 ## Mandat
 
 À écrire dans le dossier du registre, par exemple sous le nom `mandate.md`.

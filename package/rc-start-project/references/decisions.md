@@ -53,3 +53,4 @@ Le paquet est écrit par rôle : le mandat nomme les modèles et le commanditair
 - **Dossier du registre.** Conseillé : hors du dépôt produit, ou dans un chemin qu'il ignore.
 - **Garde de lancement** pour un pilote Claude ([hôte T3 Code](../../rc-coordinate-development/references/host-t3.md#garde-de-lancement)). Conseillé : autoriser le pilote à l'installer dans les réglages du dépôt produit.
 - **Compte rendu** : langue, forme, moment (à chaque jalon ou à la demande).
+- **Contre-revue du mandat avant la remise**, par un réviseur indépendant en lecture seule : la dernière question de l'entretien, posée avec la synthèse. Conseillé : oui, parce que le mandat fonde tout le programme et que son seul autre contrôle est celui de qui l'a écrit ; elle coûte un agent.

@@ -353,8 +353,8 @@
     },
     {
       "path": "rc-start-project/SKILL.md",
-      "sha256": "fe20b94e1c271f403acad55d9862ce30089be05e4a51877d8548b5bf333f54c9",
-      "bytes": 6078
+      "sha256": "803ec14521d3f92aa41555f970626ea20039fcd5fe235c6de998cd87734cfac5",
+      "bytes": 8198
     },
     {
       "path": "rc-start-project/agents/openai.yaml",
@@ -363,8 +363,8 @@
     },
     {
       "path": "rc-start-project/references/decisions.md",
-      "sha256": "2332e15046b4cba75d11cb2b0bc7250972b8525c77c3497e7efdfb37f4cf1b6f",
-      "bytes": 4906
+      "sha256": "648cd3d2da554fa8cf1c2fcb51ba1f786da68fe636bf3cdefb593a35fc1f357c",
+      "bytes": 5211
     },
     {
       "path": "rc-start-project/references/domain-docs.md",
@@ -373,8 +373,8 @@
     },
     {
       "path": "rc-start-project/references/mandate-template.md",
-      "sha256": "8ad0fc1eaf59859ff9f02a73b8961ca6e10424dfc1eb21d741095f8c405ab3e4",
-      "bytes": 4599
+      "sha256": "c68e7f6fde8eb8331d65357037f3cacc8751c7f93f003b21a392e7878cac5428",
+      "bytes": 5027
     },
     {
       "path": "unslop/SKILL.md",
@@ -397,5 +397,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "0286bba41a5d309fe2fe8aad9edf5dc420392b0d69ee5af162eeee566351b19d"
+  "digest": "14195a5fffad4771ff383b91055bcd61ac41ae24b75aeb07c5a4c322096bd7f8"
 }

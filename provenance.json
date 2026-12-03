@@ -244,7 +244,7 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "sha256": "b1de5566c768e934323f3ccfa912f759ea946d4a32b1e61378738baf0f089693",
+      "sha256": "9bb40973cdace9882e5e2be10e9b7f7ee7d49f6518bd63039fad489ece3b5fec",
       "bytes": 14061,
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
@@ -1901,7 +1901,7 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "fe20b94e1c271f403acad55d9862ce30089be05e4a51877d8548b5bf333f54c9",
+      "sha256": "803ec14521d3f92aa41555f970626ea20039fcd5fe235c6de998cd87734cfac5",
       "adaptation": "new"
     },
     {
@@ -1917,7 +1917,7 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "2332e15046b4cba75d11cb2b0bc7250972b8525c77c3497e7efdfb37f4cf1b6f",
+      "sha256": "648cd3d2da554fa8cf1c2fcb51ba1f786da68fe636bf3cdefb593a35fc1f357c",
       "adaptation": "new"
     },
     {
@@ -1933,7 +1933,7 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "8ad0fc1eaf59859ff9f02a73b8961ca6e10424dfc1eb21d741095f8c405ab3e4",
+      "sha256": "c68e7f6fde8eb8331d65357037f3cacc8751c7f93f003b21a392e7878cac5428",
       "adaptation": "new"
     },
     {
@@ -1941,7 +1941,7 @@
       "source_group": "usage-guide-20261202",
       "source": "authored on 2026-12-02 from a field report on a fifteen-day project",
       "source_sha256": null,
-      "sha256": "cc4da23289a7312e22c59e1f6cdcfea43c4278ddbb455ac4cd9cc74cffa78c8f",
+      "sha256": "ba1bf45fae050182647837e62ff3e66ba765f94f2ce597d29932b36bab8b59bd",
       "adaptation": "new"
     },
     {
@@ -2079,8 +2079,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "docs/qualification.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5fd62e3dac02625ae30074d5be56b4c74776aca907f9e6e37d27042b0137679a",
-      "sha256": "1178dc36fe32d1682bc5daf76963acb2aee1d135f272e7804c2839bc2a897950",
-      "bytes": 79941,
+      "sha256": "299687616d9bed7562ae6270d7dda2d752315b207d266ab9e3af3ef63820c97a",
+      "bytes": 81431,
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02; profile update and GPT interview evidence of 2026-12-03",
       "previous_record": {
         "path": "docs/qualification.md",
