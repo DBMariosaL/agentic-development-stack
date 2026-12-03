@@ -353,8 +353,8 @@
     },
     {
       "path": "rc-start-project/SKILL.md",
-      "sha256": "1fd00a86db4d7e2b2be5b2843a0767b857219129a09cc7dbd56b04cd37e0f713",
-      "bytes": 5390
+      "sha256": "fe20b94e1c271f403acad55d9862ce30089be05e4a51877d8548b5bf333f54c9",
+      "bytes": 6078
     },
     {
       "path": "rc-start-project/agents/openai.yaml",
@@ -397,5 +397,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "7ec23e27ffbdb49443b6e1760774b89159bbf7378cdac095c447d4d2f816e906"
+  "digest": "0286bba41a5d309fe2fe8aad9edf5dc420392b0d69ee5af162eeee566351b19d"
 }

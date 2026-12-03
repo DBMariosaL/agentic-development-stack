@@ -17,11 +17,15 @@ Si un `program.json` existe déjà, lance `rc_state.py resume` (script de `rc-co
 
 Les décisions forment un arbre : chacune ouvre celles qui en dépendent. La frontière est l'ensemble des décisions dont les prérequis sont réglés. À chaque tour :
 
-1. pose toute la frontière en une fois, questions numérotées, chacune avec ta réponse recommandée et sa raison en une phrase, formulée pour que « oui » l'accepte ;
+1. pose toute la frontière en une fois, chaque question avec ta réponse recommandée et sa raison en une phrase ;
 2. attends les réponses ; une question qui dépend d'une réponse encore ouverte appartient au tour suivant ;
 3. recalcule la frontière et recommence.
 
-[Les décisions à couvrir](references/decisions.md) donnent les branches et leurs réponses conseillées ; supprime celles sans objet pour ce projet, ajoute celles que le projet impose. Utilise l'outil de question de l'hôte quand il présente un tour groupé, sinon le texte. Ne propose pas deux fois une décision prise, et ne remplace jamais une réponse par une supposition : une réponse « je ne sais pas » devient une décision ouverte du mandat, avec ta recommandation, qui ne vaut pas réponse. Seules les décisions qui en dépendent attendent ; le reste de l'entretien continue.
+[Les décisions à couvrir](references/decisions.md) donnent les branches et leurs réponses conseillées ; supprime celles sans objet pour ce projet, ajoute celles que le projet impose.
+
+Quand l'hôte offre un outil de question à choix, où le commanditaire clique sa réponse dans une fenêtre, pose chaque tour par cet outil et jamais en liste dans le texte, question ouverte comprise : une question par décision, ta réponse recommandée en première option et marquée comme telle, puis les autres réponses plausibles ; la réponse libre reste possible. Le commanditaire peut ne voir que la fenêtre : chaque question se comprend seule, et ce qu'il doit lire pour répondre, constat ou exemple, tient en quelques lignes dans le message juste avant. Si l'outil limite le nombre de questions par appel, enchaîne les appels du même tour. La confirmation de la synthèse passe aussi par lui. Sans un tel outil, pose le tour en texte, questions numérotées, formulées pour que « oui » accepte la recommandation.
+
+Ne propose pas deux fois une décision prise, et ne remplace jamais une réponse par une supposition : une réponse « je ne sais pas » devient une décision ouverte du mandat, avec ta recommandation, qui ne vaut pas réponse. Seules les décisions qui en dépendent attendent ; le reste de l'entretien continue.
 
 Pendant l'entretien, confronte ce que dit le commanditaire à ce que tu as lu : terme employé dans deux sens, affirmation que le code contredit, résultat sans scénario qui le prouve. Éprouve une frontière entre deux notions par un cas concret. Dès qu'un terme ou une décision du projet est fixé, écris-le selon [glossaire et fiches de décision](references/domain-docs.md), si le commanditaire a autorisé l'écriture dans le dépôt produit ; sinon garde-le pour le mandat.
 

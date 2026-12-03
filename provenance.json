@@ -244,7 +244,7 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "sha256": "0a4003c3beb2c11914b1a1ff161cf88e7a5c8e42caf39db4c38cf853a01f2631",
+      "sha256": "b1de5566c768e934323f3ccfa912f759ea946d4a32b1e61378738baf0f089693",
       "bytes": 14061,
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
@@ -1901,7 +1901,7 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "1fd00a86db4d7e2b2be5b2843a0767b857219129a09cc7dbd56b04cd37e0f713",
+      "sha256": "fe20b94e1c271f403acad55d9862ce30089be05e4a51877d8548b5bf333f54c9",
       "adaptation": "new"
     },
     {
@@ -2079,8 +2079,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "docs/qualification.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5fd62e3dac02625ae30074d5be56b4c74776aca907f9e6e37d27042b0137679a",
-      "sha256": "d8f89bb00233e938320128eabe13684c5cf250522ce9668dbf253df383107ca9",
-      "bytes": 79300,
+      "sha256": "1178dc36fe32d1682bc5daf76963acb2aee1d135f272e7804c2839bc2a897950",
+      "bytes": 79941,
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02; profile update and GPT interview evidence of 2026-12-03",
       "previous_record": {
         "path": "docs/qualification.md",
