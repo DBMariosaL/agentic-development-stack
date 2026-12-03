@@ -244,7 +244,7 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "sha256": "9bb40973cdace9882e5e2be10e9b7f7ee7d49f6518bd63039fad489ece3b5fec",
+      "sha256": "766672c185b1c279de55aab623623ba50ce1dd03c48b48b57ba02a56447dec20",
       "bytes": 14061,
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
@@ -1461,7 +1461,7 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "package/rc-coordinate-development/references/engine.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
-      "sha256": "020015f7549a79b76c468779c42250ae2e45f44038ff8233a714d7770ec6abbd",
+      "sha256": "b36814a264060d0a12a11f182bb5c2a07751199d5d5c1a9d7eec8fb064818b39",
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/engine.md",
@@ -1837,7 +1837,7 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "README.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "eb7b90eaeba209439bad09bb1b5bbb0c291d136e5b5e53a9e594ba9b70b72b09",
-      "sha256": "41731be9b67a6d701119ba9019a7d3f3cbabf8cba5377e16f3118b7f97fb283c",
+      "sha256": "25f94bacc65408444ce7e0dc92c9b06fb649272529e8666fb86fc38d1ee41c1c",
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "README.md",
@@ -1901,7 +1901,7 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "803ec14521d3f92aa41555f970626ea20039fcd5fe235c6de998cd87734cfac5",
+      "sha256": "adb1e37dea5c624e5ad6952823465430cafe464a8354685bf97811629b171c73",
       "adaptation": "new"
     },
     {
@@ -1917,7 +1917,7 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "648cd3d2da554fa8cf1c2fcb51ba1f786da68fe636bf3cdefb593a35fc1f357c",
+      "sha256": "5d0282ebd879430358872f21d1ac0ea3e0d0857d929dd6d14a06582dc59f62f3",
       "adaptation": "new"
     },
     {
@@ -1933,7 +1933,15 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "c68e7f6fde8eb8331d65357037f3cacc8751c7f93f003b21a392e7878cac5428",
+      "sha256": "86b1e99302f632284bd4dfec06e896008ce48fe15359b0fe1bd2435b4604bf96",
+      "adaptation": "new"
+    },
+    {
+      "path": "docs/historique.md",
+      "source_group": "readme-refonte-20261203",
+      "source": "sections moved out of README.md when it was shortened",
+      "source_sha256": null,
+      "sha256": "0415363aa5d65d10e395678292dc29c19548e172099397845aa826eb7691ac26",
       "adaptation": "new"
     },
     {
@@ -1941,7 +1949,7 @@
       "source_group": "usage-guide-20261202",
       "source": "authored on 2026-12-02 from a field report on a fifteen-day project",
       "source_sha256": null,
-      "sha256": "ba1bf45fae050182647837e62ff3e66ba765f94f2ce597d29932b36bab8b59bd",
+      "sha256": "c3fbc7e71495a755fcdf7c8378c90a4b3cd9ecde1f8a2346ba93ca74559d600c",
       "adaptation": "new"
     },
     {
@@ -1982,7 +1990,7 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "package/rc-coordinate-development/references/host-t3.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
-      "sha256": "e270e558075a6c633b643a27a9e98f0920577ad88470d989ceb27960ea840311",
+      "sha256": "b22210de0d45c22a44c6b12f0ebe88179a6b2f3ce74adf23d5fd17a9bc7f3c43",
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/host-t3.md",
@@ -2079,8 +2087,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "docs/qualification.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5fd62e3dac02625ae30074d5be56b4c74776aca907f9e6e37d27042b0137679a",
-      "sha256": "299687616d9bed7562ae6270d7dda2d752315b207d266ab9e3af3ef63820c97a",
-      "bytes": 81431,
+      "sha256": "b9cf198d5d3791a191f1acc50ca959f5b905e8cfc606d09ecc94a44fdb853f14",
+      "bytes": 82228,
       "adaptation": "launch guard and rc-start-project edits of 2026-12-02; profile update and GPT interview evidence of 2026-12-03",
       "previous_record": {
         "path": "docs/qualification.md",

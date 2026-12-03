@@ -18,7 +18,7 @@ Le paquet est écrit par rôle : aucun skill ne fixe de modèle, c'est le mandat
 | Champions | Écrivent le code d'un lot | Claude Opus 5.5 |
 | Réviseurs | Relisent un candidat figé, en lecture seule | GPT-6.2 Astra, effort `high` |
 
-Le [README](../README.md#configurations) dit ce qui a été essayé avec chaque configuration. Trois points pèsent plus que les autres :
+L'[historique](historique.md#configurations) dit ce qui a été essayé avec chaque configuration. Trois points pèsent plus que les autres :
 
 - **Le pilote d'abord.** C'est lui qui tient le registre. Si ton quota impose un compromis, garde le pilote conseillé et descends les champions. Sur le chantier cité, le pilote était un modèle plus léger avec lequel le paquet n'avait jamais été essayé.
 - **L'effort du réviseur se nomme.** Dans T3 Code, GPT-6.2 Astra démarre par défaut à l'effort `low`.
@@ -32,7 +32,7 @@ Un projet commence par le skill `rc-start-project`, pas par le pilote. Dans un f
 Utilise `rc-start-project` pour démarrer ce projet.
 ```
 
-Ce skill lit le projet, puis te pose ses questions par tours, chacune avec une réponse conseillée : résultats visés, modèles par rôle, autonomie, nombre d'agents, ressources. Il écrit le glossaire et les décisions du projet au fil de tes réponses, te soumet une synthèse, puis rend le mandat, le registre du programme et le message à coller dans le fil du pilote. Il ne lance aucun agent de développement. Si tu l'acceptes à la dernière question, il fait relire le mandat par un réviseur indépendant avant de te le remettre.
+Ce skill lit le projet, puis te pose ses questions par tours, chacune avec une réponse conseillée : résultats visés, modèles par rôle, autonomie, nombre d'agents, ressources. Il écrit le glossaire et les décisions du projet au fil de tes réponses, te soumet une synthèse, puis rend le mandat, le registre du programme et le message de lancement du pilote. Il ne lance aucun agent de développement. Si tu l'acceptes à la dernière question, il fait relire le mandat par un réviseur indépendant, sur le modèle que tu as choisi pour les réviseurs, avant de te le remettre. Si tu as accepté que les agents ouvrent les fils, il ouvre ensuite lui-même le fil du pilote avec ce message ; sinon tu le colles dans un fil neuf.
 
 C'est le chemin normal, et le pilote le sait : appelé sur un projet sans mandat écrit, il te renvoie à ce skill. Trois cas voisins :
 
@@ -98,7 +98,7 @@ Chaque lancement d'agent est précédé de son intention inscrite dans la vague,
 
 ### Ouvre un fil pilote neuf régulièrement
 
-Un fil de plusieurs centaines de tours finit par perdre les instructions du skill, chargées au début. Sur le chantier cité, le dernier chargement datait de sept heures et de plus de cent tours quand le pilote a décroché ; le lien de cause n'est pas prouvé, mais le remède coûte peu. Le registre est fait pour qu'un fil neuf reprenne le travail : un par jour, ou toutes les trois vagues.
+Un fil de plusieurs centaines de tours finit par perdre les instructions du skill, chargées au début. Sur le chantier cité, le dernier chargement datait de sept heures et de plus de cent tours quand le pilote a décroché ; le lien de cause n'est pas prouvé, mais le remède coûte peu. Le registre est fait pour qu'un fil neuf reprenne le travail : un par jour, ou toutes les trois vagues. Quand le mandat l'autorise, le pilote sortant ouvre lui-même ce fil et y écrit le message de relais : la suite prévue, ce qui est dû avant elle et ce qu'il a appris. Sinon, ouvre le fil toi-même avec ce message :
 
 ```markdown
 Tu reprends le pilotage de <projet> avec le skill `rc-coordinate-development`. Charge-le, puis lance `rc_state.py resume` sur le programme du dossier <chemin du registre> et traite les actions qu'il rend avant tout lancement.

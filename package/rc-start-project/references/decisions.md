@@ -24,7 +24,7 @@ Le paquet est écrit par rôle : le mandat nomme les modèles et le commanditair
 
 - **Pilote.** C'est lui qui tient le registre : si le quota impose un compromis, garder le pilote conseillé et descendre les champions.
 - **Champions.** Un seul modèle, ou un modèle par nature de lot (interface, moteur, données).
-- **Réviseurs.** Conseillé : une autre famille que l'auteur du candidat, et l'effort nommé, parce que le défaut de l'hôte peut être bas.
+- **Réviseurs.** Conseillé : une autre famille que l'auteur du candidat, et l'effort nommé, parce que le défaut de l'hôte peut être bas. Dis-le en posant la question : le modèle choisi ici fait aussi la contre-revue du mandat en fin d'entretien.
 - **Modèle indisponible.** Conseillé : le pilote le dit et attend, sans substitution.
 - **Préparateurs et optimiseurs.** Conseillé : le modèle du pilote, sauf demande contraire.
 
@@ -43,13 +43,13 @@ Le paquet est écrit par rôle : le mandat nomme les modèles et le commanditair
 - **Ressources qui ne se partagent pas** : éditeur, build, appareil, port, base de données. Le parallélisme du pilote suit ce qui est déclaré.
 - **Quota et dépense** : plafond, conduite à l'épuisement. Conseillé : programme en attente et reprise planifiée, pas de changement de modèle.
 - **Reprise périodique** par tâche planifiée pour un long programme. Conseillé : autorisée, à trente minutes ou plus ; pas de sondage des agents.
-- **Fils de premier niveau** : le pilote peut-il en créer ? Conseillé : non.
+- **Fils de premier niveau** : qui ouvre le fil du pilote, puis celui de chaque pilote successeur ? Conseillé, quand l'hôte en offre l'outil : l'entretien ouvre le fil du premier pilote, et chaque pilote celui de son successeur au relais, dans le projet du dépôt produit ; aucun autre fil de premier niveau. Le programme enchaîne alors sans attendre le commanditaire. Sinon le commanditaire colle lui-même chaque message.
 
 ## La conduite
 
 - **Supervision.** Conseillé : le pilote supervise lui-même ; un superviseur séparé seulement si l'hôte ou le commanditaire l'impose.
 - **Revue globale** du produit assemblé. Conseillé : au moins toutes les trois vagues, en jouant le scénario d'usage.
-- **Fil pilote neuf.** Conseillé : un par jour ou toutes les trois vagues ; le registre est fait pour cette reprise.
+- **Fil pilote neuf.** Conseillé : un par jour ou toutes les trois vagues ; le registre est fait pour cette reprise. Le pilote sortant écrit le message de relais : la suite prévue, ce qui est dû avant elle, ce qu'il a appris et que le registre ne porte pas.
 - **Dossier du registre.** Conseillé : hors du dépôt produit, ou dans un chemin qu'il ignore.
 - **Garde de lancement** pour un pilote Claude ([hôte T3 Code](../../rc-coordinate-development/references/host-t3.md#garde-de-lancement)). Conseillé : autoriser le pilote à l'installer dans les réglages du dépôt produit.
 - **Compte rendu** : langue, forme, moment (à chaque jalon ou à la demande).

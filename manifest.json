@@ -268,8 +268,8 @@
     },
     {
       "path": "rc-coordinate-development/references/engine.md",
-      "sha256": "020015f7549a79b76c468779c42250ae2e45f44038ff8233a714d7770ec6abbd",
-      "bytes": 24906
+      "sha256": "b36814a264060d0a12a11f182bb5c2a07751199d5d5c1a9d7eec8fb064818b39",
+      "bytes": 25490
     },
     {
       "path": "rc-coordinate-development/references/garden.md",
@@ -278,8 +278,8 @@
     },
     {
       "path": "rc-coordinate-development/references/host-t3.md",
-      "sha256": "e270e558075a6c633b643a27a9e98f0920577ad88470d989ceb27960ea840311",
-      "bytes": 6881
+      "sha256": "b22210de0d45c22a44c6b12f0ebe88179a6b2f3ce74adf23d5fd17a9bc7f3c43",
+      "bytes": 7065
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
@@ -353,8 +353,8 @@
     },
     {
       "path": "rc-start-project/SKILL.md",
-      "sha256": "803ec14521d3f92aa41555f970626ea20039fcd5fe235c6de998cd87734cfac5",
-      "bytes": 8198
+      "sha256": "adb1e37dea5c624e5ad6952823465430cafe464a8354685bf97811629b171c73",
+      "bytes": 8818
     },
     {
       "path": "rc-start-project/agents/openai.yaml",
@@ -363,8 +363,8 @@
     },
     {
       "path": "rc-start-project/references/decisions.md",
-      "sha256": "648cd3d2da554fa8cf1c2fcb51ba1f786da68fe636bf3cdefb593a35fc1f357c",
-      "bytes": 5211
+      "sha256": "5d0282ebd879430358872f21d1ac0ea3e0d0857d929dd6d14a06582dc59f62f3",
+      "bytes": 5814
     },
     {
       "path": "rc-start-project/references/domain-docs.md",
@@ -373,8 +373,8 @@
     },
     {
       "path": "rc-start-project/references/mandate-template.md",
-      "sha256": "c68e7f6fde8eb8331d65357037f3cacc8751c7f93f003b21a392e7878cac5428",
-      "bytes": 5027
+      "sha256": "86b1e99302f632284bd4dfec06e896008ce48fe15359b0fe1bd2435b4604bf96",
+      "bytes": 5474
     },
     {
       "path": "unslop/SKILL.md",
@@ -397,5 +397,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "14195a5fffad4771ff383b91055bcd61ac41ae24b75aeb07c5a4c322096bd7f8"
+  "digest": "73865b1b989f0a970c37bfd52d14dc69c45c5156b2ec5f7d98c8f745321e2229"
 }
