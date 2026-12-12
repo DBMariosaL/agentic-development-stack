@@ -14,7 +14,7 @@ Lu par `rc-start-project` avant le premier tour. Chaque branche nomme ce que le 
 
 ## Les modèles
 
-Le commanditaire choisit les modèles par rôle. Vérifie les modèles et les efforts proposés dans le catalogue de l'hôte. Conserve les choix explicites du commanditaire et reporte les efforts convenus dans le mandat.
+Le commanditaire choisit modèles et efforts par rôle, champions compris. Vérifie le catalogue. Consigne tout recours convenu au réglage par défaut.
 
 | Rôle | Ce qu'il fait | Conseillé au 12 décembre 2026 |
 |---|---|---|
@@ -80,4 +80,4 @@ Pour les délégations couvertes, pose ces questions en deux temps. Rappelle dan
 
 2. **Condition de lancement.** Une fois l'installation retenue ou le garde existant rattaché à ce registre, demande : « Le pilote doit-il attendre la preuve que le garde fonctionne avant de déléguer ? » Si oui, seules les délégations concernées attendent. Sinon elles suivent le mandat, avec le risque signalé tant que la protection n'est pas vérifiée. Explique ce qui fera preuve avant de demander ce choix.
 
-Explique le contrôle décrit dans [l'annexe de l'hôte](../../rc-coordinate-development/references/host-t3.md#garde-de-lancement). Le pilote vérifie le chargement dans le projet cible et, sur un programme isolé, le refus, l'acceptation puis le refus du même appel selon son inscription au registre. Un essai peut lancer un agent. S'il est prévu, précise le périmètre autorisé ou laisse au pilote le soin de demander l'accord pour cet essai et son coût. L'installation et l'exigence de preuve n'autorisent aucun appel d'essai.
+Avant ce choix, explique [le contrôle](../../rc-coordinate-development/references/host-t3.md#garde-de-lancement). Vérifie le chargement dans le projet cible. L'essai exige un projet isolé avec son propre registre et son garde approuvé. Pour chaque mode, vérifie refus, passage puis refus du même appel. Obtiens séparément l'accord pour ces lancements réels et leur coût ou laisse le pilote le demander.

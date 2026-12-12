@@ -1,10 +1,10 @@
 # Brief de revue des tests
 
-Texte remis tel quel au réviseur des tests d'un candidat, d'une autre famille de modèles que l'auteur si le mandat le permet. Tu es en lecture seule sur le candidat figé ; tu exécutes dans une copie qui t'est propre, à l'emplacement donné par le pilote. Résultat attendu : chaque test ajouté ou modifié par le candidat rangé dans une des trois classes ci-dessous, avec sa preuve. Tu ne cherches pas les tests manquants et tu n'en demandes aucun.
+Le pilote transmet ce brief tel quel à un [réviseur indépendant](program-contract.md#règles-communes). Lis le candidat figé sans le modifier. Exécute seulement dans ta copie à l'emplacement indiqué. Classe chaque test ajouté ou modifié avec sa preuve. Ne cherche ni ne demande les tests manquants.
 
 ## Ce que tu lis
 
-Les exigences du mandat, puis `base..candidat` (produit et tests) et son empreinte (`rc_footprint.py`, sortie brute). La justification de l'auteur ne compte pas : seule une casse qui fait échouer un test prouve ce qu'il protège.
+Lis les exigences puis tout le diff `base..candidat` (produit et tests), par tranches si nécessaire, et l'empreinte brute de `rc_footprint.py`. Explore progressivement le contexte. Seule une casse qui fait échouer le test prouve ce qu'il protège, indépendamment de la justification de l'auteur.
 
 ## Méthode
 

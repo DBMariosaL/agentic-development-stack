@@ -101,6 +101,15 @@ class PackageTests(Base):
         self.assertEqual(failing(result), {})
         self.assertEqual(result['distribution'], 'rc-core')
 
+    def test_progressive_context_keeps_the_entire_review_diff(self):
+        refs = PACKAGE / 'rc-coordinate-development/references'
+        loop = (refs / 'operating-loop.md').read_text(encoding='utf-8')
+        self.assertIn('Lecture progressive', loop)
+        self.assertIn('extraits', loop)
+        self.assertIn('tout le diff', loop)
+        self.assertIn('tout le diff `base..candidat`', (refs / 'review-brief.md').read_text(encoding='utf-8'))
+        self.assertIn('lecture progressive', (PACKAGE / 'rc-prepare-socle-prompts/SKILL.md').read_text(encoding='utf-8'))
+
     def test_moved_copy_validates_without_profile(self):
         copy = self.copy()
         result = validator.validate(copy)
@@ -577,7 +586,7 @@ class RunnerR1Tests(Base):
 
 class CheckPreflightTests(Base):
     def mini_repo(self, name='repo', sources=None, reading=b'mot\n'):
-        """check.py, un paquet de trois fichiers de lecture et les sources données, toutes inventoriées."""
+        """check.py, un paquet de quatre fichiers de lecture et les sources données, toutes inventoriées."""
         repo = self.dir / name
         (repo / 'tools').mkdir(parents=True)
         (repo / 'tests').mkdir()
@@ -586,7 +595,7 @@ class CheckPreflightTests(Base):
             (repo / rel).parent.mkdir(parents=True, exist_ok=True)
             (repo / rel).write_text(text, encoding='utf-8')
         entries = []
-        for name in ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md'):
+        for name in ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md', 'references/host-t3.md'):
             path = repo / 'package' / 'rc-coordinate-development' / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(reading)
@@ -619,7 +628,7 @@ class CheckPreflightTests(Base):
                 long_root = (repo / root).resolve()
                 proc, _, summary = self.run_check(repo, root)
                 self.assertEqual(summary['inventory_problems'], [])
-                self.assertEqual(summary['candidate']['package_files'], 3)
+                self.assertEqual(summary['candidate']['package_files'], 4)
                 self.assertTrue(str(summary['preflight_problem']['root']).startswith(str(long_root)))
                 self.assertEqual(summary['results'], [])
                 self.assertFalse(summary['all_passed'])
@@ -682,6 +691,7 @@ class CheckPreflightTests(Base):
                 ('copie modifiée par une étape', {'tests/state/test_rewrite.py': rewrite}, 1, lambda repo: None,
                  'copy_changed'),
                 ('lecture obligatoire retirée', None, 1, lambda repo: (repo / reading).unlink(), 'pilot_reading_missing'),
+                ('annexe T3 trop longue', None, 1315, lambda repo: None, 'host_t3_reading'),
                 ('budget de lecture', None, 4000, lambda repo: None, 'pilot_reading'),
                 ('provenance à BOM', None, 1, lambda repo: (repo / 'provenance.json').write_bytes(
                     codecs.BOM_UTF8 + (repo / 'provenance.json').read_bytes()), 'unreadable'),

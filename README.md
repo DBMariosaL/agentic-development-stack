@@ -122,7 +122,7 @@ Ces choix valent pour les nouveaux mandats. Fable relit le code d'Opus dans une 
 | `claude-fable-prompt-optimizer` | Filtre : un texte destiné à Claude Fable. |
 | `unslop` | Filtre : un texte destiné à un humain. |
 
-Le script `rc_state.py` tient le registre du programme et `rc_footprint.py` mesure ce qu'une livraison ajoute au dépôt. Le [garde de lancement](docs/utilisation.md#le-garde-de-lancement) peut bloquer une délégation non inscrite au registre dans Codex local et Claude Code. Il se configure par projet. Dans Codex, tu dois aussi approuver le garde avant sa première utilisation.
+Le script `rc_state.py` tient le registre du programme et `rc_footprint.py` mesure ce qu'une livraison ajoute au dépôt. Le [garde de lancement](docs/utilisation.md#le-garde-de-lancement) peut bloquer une délégation non inscrite au registre dans Codex local et Claude Code. Il se configure par projet. Dans Codex, tu dois aussi approuver le garde avant sa première utilisation. La [fiche facultative de vérification](package/rc-coordinate-development/references/evidence.md) recoupe les archives compatibles avec un plan précis de 22 étapes. Le réviseur décide de leur portée.
 
 ## Où en est la stack
 

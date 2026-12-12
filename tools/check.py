@@ -71,9 +71,10 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {'state': 252, 'updater-v7': 30, 'updater-v8': 39, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 47, 'footprint': 20}
+EXPECTED = {'state': 258, 'updater-v7': 30, 'updater-v8': 39, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 48, 'footprint': 20}
 READING = ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md')
 READING_BUDGET = 3986
+T3_READING_BUDGET = 1314
 # Every step in run order; all_passed requires exactly these results, in this order.
 STEPS = list(EXPECTED) + ['structure']
 # Skips accepted only off Windows (NTFS junction tests), as Class.method; none is accepted on Windows.
@@ -211,16 +212,23 @@ def inventory(copy=None):
     unlisted = sorted(f'package/{name}' for name in actual if f'package/{name}' not in listed)
     if unlisted:
         problems.append({'check': 'provenance_inventory', 'unlisted': unlisted})
-    reading = 0
-    for name in READING:
+    reading = host = 0
+    for name in (*READING, 'references/host-t3.md'):
         rel = 'package/rc-coordinate-development/' + name
         if (ROOT / rel).is_file():
-            reading += len((read(rel) or b'').decode('utf-8', errors='replace').split())
+            words = len((read(rel) or b'').decode('utf-8', errors='replace').split())
+            if name in READING:
+                reading += words
+            else:
+                host = words
         else:
             problems.append({'check': 'pilot_reading_missing', 'path': name})
     if reading > READING_BUDGET:
         problems.append({'check': 'pilot_reading', 'words': reading, 'budget': READING_BUDGET})
-    identity = {'pilot_reading_words': reading, 'manifest_sha256': sha(cache['manifest.json']),
+    if host > T3_READING_BUDGET:
+        problems.append({'check': 'host_t3_reading', 'words': host, 'budget': T3_READING_BUDGET})
+    identity = {'pilot_reading_words': reading, 'pilot_with_t3_words': reading + host,
+                'manifest_sha256': sha(cache['manifest.json']),
                 'manifest_format': manifest.get('format'),
                 'distribution': manifest.get('distribution', 'rc-core'), 'manifest_digest': manifest.get('digest'),
                 'package_files': len(actual), 'provenance_sha256': sha(cache['provenance.json']),

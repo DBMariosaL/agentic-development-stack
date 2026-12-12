@@ -1,5 +1,13 @@
 # Qualification
 
+## Remise, revue et preuves (12 décembre 2026)
+
+Les scénarios locaux de [remise](../tests/state/test_rc_handover.py) exercent la création de l'index, la révision remise et la prise par le pilote. Ils altèrent ou retirent le mandat et le manifeste du candidat, puis restaurent les octets attendus. Ils distinguent la clôture, même partielle, de l'acceptation et la lecture des archives. Ils vérifient aussi qu'une référence modifiée seule change l'empreinte du dossier.
+
+Les [essais du garde](../tests/state/test_rc_launch_guard.py) simulent les appels et utilisent le moteur pour la prise de propriété et les intentions. La reprise d'un superviseur et la fin d'un relais y sont observables sans lancer d'agents. L'approbation et le chargement dans les clients, les reçus réels et la reprise sur mandat manuel restent à qualifier.
+
+La [fiche facultative](../tests/package/test_rc_evidence.py) est éprouvée sur des archives synthétiques du plan de 22 étapes. Elle ne certifie ni exécution ni couverture. La [lecture progressive](../tests/package/test_package_v8.py) conserve la lecture intégrale du diff. Le contrôle impose séparément 3 986 mots au tronc commun et 1 314 à l'annexe T3. Il mesure des textes, pas la consommation d'une session.
+
 ## Pilote GPT-6.3 Astra et revue Claude Fable 5.2 (12 décembre 2026)
 
 Pour les nouveaux mandats, le propriétaire a choisi Astra au pilotage et Fable à la revue. Les auteurs restent sur Claude Opus 5.5. Cette combinaison reste à éprouver sur un programme complet. Deux points sont à observer en particulier lors du premier essai. Il faudra vérifier le garde dans le client du pilote Codex et rapprocher les lancements du registre. Les revues devront revenir à un autre agent, y compris lorsque Fable et l'auteur Opus appartiennent à la même famille.

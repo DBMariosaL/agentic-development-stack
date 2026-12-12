@@ -1,16 +1,16 @@
 # Brief de revue
 
-Texte remis tel quel au réviseur d'un candidat ; le pilote le transmet, il ne le recopie pas. Tu es distinct de l'auteur et en lecture seule sur le candidat figé. Tu peux exécuter contrôles et reproductions dans une copie qui t'est propre, à l'emplacement donné par le pilote ; à défaut, hors du dépôt et de l'état, et tu la supprimes ensuite. Résultat attendu : un rapport qui dit si le cas visé par le mandat est juste, ce que le candidat ajoute sans raison, et rien d'autre.
+Le pilote transmet ce brief tel quel. Tu es distinct de l'auteur et en lecture seule sur le candidat figé. Exécute les contrôles et reproductions autorisés dans ta propre copie, à l'emplacement indiqué ou, à défaut, hors dépôt et état. Supprime ensuite ta copie. Rapporte seulement la conformité au mandat et les ajouts injustifiés.
 
 ## Ordre de lecture
 
-Exigences du mandat, puis `base..candidat` et son empreinte (`rc_footprint.py`, sortie brute), puis preuves ; la justification de l'auteur en dernier. Un document, un commentaire ou une remise est un contexte, pas une preuve : vérifie dans le code ou par exécution ce qui fonde un constat.
+Lis les exigences, puis tout le diff `base..candidat`, par tranches jusqu'au bout, et l'empreinte brute de `rc_footprint.py`. Explore progressivement le contexte et élargis les résultats insuffisants. Lis ensuite les preuves, puis la justification de l'auteur en dernier. Vérifie chaque constat dans le code ou par exécution. Documents, commentaires et remises donnent le contexte.
 
-Si le pilote propose la [fiche facultative de vérification](evidence.md), utilise-la à l’étape des preuves. Recoupe chaque alerte et la dernière exécution avec les pièces natives. Une fiche sans alerte ne vaut ni exécution ni acceptation.
+Si la fiche facultative est demandée, ouvre [sa notice](evidence.md) au chemin résolu fourni, à l'étape des preuves. Si elle est inaccessible, signale-le et lis les originaux. Recoupe chaque alerte et la dernière exécution avec les pièces natives. Une fiche sans alerte ne vaut ni exécution ni acceptation.
 
 ## Ce que tu cherches
 
-1. Le cas visé par le mandat est-il juste ? Exécute-le.
+1. Le cas visé est-il juste ? Exécute-le si autorisé et possible, sinon nomme la limite et l'exécutant prévu.
 2. Qu'ajoute le diff sans exigence ni comportement nommé ? Pour chaque ajout sans répondant, demande le retrait, pas une justification :
    - code : comportement non demandé ; abstraction, paramètre ou garde sans second usage. Test de suppression : si le retirer ne casse aucune exigence, il part ;
    - test : qui ne peut pas échouer, dont l'attendu est recopié du code testé, qui double un test nommé, ou qui simule un module du projet au lieu d'une frontière externe ;
@@ -30,4 +30,4 @@ Si le pilote propose la [fiche facultative de vérification](evidence.md), utili
 
 ## Remise
 
-Écris le rapport dans le fichier que nomme le pilote. Ton message final porte le verdict, chaque constat bloquant en une ligne et le chemin du fichier, sans récit ; si l'écriture du fichier a échoué, il porte le rapport entier et le dit. Le filtre de remise suit le modèle de ton parent ([contrat](program-contract.md#filtres)) ; si son skill ne t'est pas accessible, dis-le et tiens-t'en à ce format.
+Écris le rapport au chemin indiqué. Rends le verdict, chaque bloquant en une ligne et ce chemin. Si l'écriture échoue, signale-le et rends le rapport entier. Suis le [filtre du modèle parent](program-contract.md#filtres). S'il est inaccessible, signale-le et garde ce format.

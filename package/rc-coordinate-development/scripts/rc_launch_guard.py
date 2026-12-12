@@ -7,12 +7,13 @@ Exit 0 without output lets the call go on; a refusal is a `deny` decision on sta
 """
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
 CLOSED_WAVE = {'completed', 'completed_partial', 'failed', 'stopped'}
 LAUNCH_TOOLS = {'Agent', 'Task', 'spawn_agent', 'delegate_task'}
-RELAY = 'relais en cours'
+BETWEEN_WAVES = re.compile(r'(?:relais en cours|revue globale en cours), corrélation ([A-Za-z0-9._:/-]+)')
 
 
 def typed(value, kind):
@@ -26,15 +27,13 @@ def load(path):
     return typed(json.loads(Path(path).read_bytes()), dict)
 
 
-def relay_announced(milestone, request_id):
-    """engine.md, pilot relay: the summary opens with the marker; a given request id is one of its words."""
-    if milestone is None:
+def announced(milestone, tool, request_id):
+    """A milestone authorizes one correlation, never an anonymous launch or a word in the brief path."""
+    if not isinstance(milestone, dict) or not (tool == 'delegate_task' or tool.endswith('__delegate_task')):
         return False
-    summary, ref = typed(milestone['summary'], str), typed(milestone['ref'], str)
-    if not summary.strip().casefold().startswith(RELAY):
-        return False
-    words = {word.strip(',;.:()[]"\'`') for word in f'{summary} {ref}'.split()}
-    return request_id is None or request_id in words
+    summary, ref = milestone.get('summary'), milestone.get('ref')
+    match = BETWEEN_WAVES.fullmatch(summary) if isinstance(summary, str) else None
+    return bool(match and isinstance(ref, str) and ref.strip() and request_id == match[1])
 
 
 def decide(event, program_path):
@@ -60,13 +59,12 @@ def decide(event, program_path):
             if typed(wave['state']['phase'], str) not in CLOSED_WAVE:
                 waves.append((path, wave))
     if not waves:
-        if relay_announced(program.get('last_milestone'), request_id):
-            return None  # pilot relay, recorded in the index because no wave is open
-        return (f'RC launch guard: program {program_path} is active but no admitted wave is open, so the '
-                'registry does not cover this launch. Open the wave in the registry and attach it to the '
-                'index before launching an actor. A pilot relay is recorded first: last_milestone.summary '
-                f'starts with "{RELAY}" and carries the correlation passed as clientRequestId. If '
-                'this work is outside the program, tell the human instead of working around the registry.')
+        if announced(program.get('last_milestone'), tool, request_id):
+            return None
+        return (f'RC launch guard: program {program_path} is active but no admitted wave is open. '
+                'Attach an admitted wave before launching an actor. Between waves only a recorded pilot '
+                'relay or global review via delegate_task with its exact clientRequestId is covered. '
+                'See engine.md. For work outside the program, tell the human.')
 
     pending = [intent['correlation'] for _, wave in waves for intent in typed(wave['intents'], list)
                if intent['op'] == 'launch' and intent['status'] == 'pending']

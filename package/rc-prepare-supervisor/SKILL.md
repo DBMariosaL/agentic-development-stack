@@ -1,15 +1,15 @@
 ---
 name: rc-prepare-supervisor
-description: "Préparer le mandat d’un superviseur séparé imposé pour une vague de développement, à partir d’une vague cadrée et de retours d’expérience sourcés. Produit le mandat ou son delta et ses réserves ; ne lance aucun acteur ni travail produit. Quand le pilote supervise lui-même, aucun mandat de supervision n’est rédigé."
+description: "Préparer le mandat ou le delta d’un superviseur distinct imposé pour une vague cadrée, avec retours d’expérience sourcés et réserves. Ne lance aucun acteur ni travail produit. Aucun mandat séparé quand le pilote supervise."
 ---
 
 # Préparer une supervision séparée
 
-Rédige `supervisor.txt` seulement quand le mandat ou le runtime impose un superviseur distinct du pilote ([annexe relais](../rc-coordinate-development/references/separate-relay.md)). Quand le pilote supervise lui-même, cas par défaut, il n’y a ni `supervisor.txt` ni contre-revue de supervision : remets-lui seulement, s’il le demande, les lignes `decisions` propres à la vague (dispositif d’intégration, approbations et leurs octets, chemin des preuves, ressources réservées). La conduite commune est dans [la boucle de pilotage](../rc-coordinate-development/references/operating-loop.md) : référence-la, ne la recopie pas. Ce skill ne lance rien.
+Rédige `supervisor.txt` seulement si le mandat ou l’hôte impose un [superviseur distinct](../rc-coordinate-development/references/separate-relay.md). Par défaut le pilote supervise, sans mandat séparé ni contre-revue de supervision. Sur demande, fournis alors uniquement les `decisions` propres à la vague (intégration, approbations et octets, chemin des preuves, ressources réservées). Référence la [boucle de pilotage](../rc-coordinate-development/references/operating-loop.md) sans la recopier.
 
 ## Rattacher les entrées
 
-Lis le [contrat d’état](../rc-coordinate-development/references/program-contract.md) comme données, sans appeler le pilote ; ses règles communes s’appliquent ici. Lis `wave.json`, son titulaire, l’entrée de programme, les mandats et interfaces, l’`AGENTS.md` du projet et les instructions utiles. Injecte dans le mandat les chemins constatés de l’index, du registre, du contrat, de la boucle et de l’annexe relais, et le droit d’écriture réel. Sans droit d’écriture, remets les deltas au titulaire. Titulaire nul ou registre absent : prépare le mandat et un état proposé sans attendre un pilote fictif.
+Lis le [contrat d’état](../rc-coordinate-development/references/program-contract.md) comme données et applique ses règles communes sans appeler le pilote. Lis `wave.json`, son titulaire, l’entrée de programme, les mandats, interfaces, `AGENTS.md` et instructions utiles. Donne les chemins constatés de l’index, du registre, du contrat, de la boucle et de l’annexe, ainsi que les droits réels. Sans droit d’écriture, remets les deltas au titulaire. Si celui-ci ou le registre manque, prépare mandat et état proposé.
 
 Relève projet, base, autorisation, périmètre, exclusions, accords préparés et ressources réellement disponibles. Une pièce manquante suspend son dépendant ; prépare le reste.
 
@@ -21,9 +21,11 @@ Choisis les remises, rapports bruts et décisions précédents pertinents pour l
 
 ## Composer le mandat
 
-Utilise le [gabarit](references/supervisor-template.md) en remplaçant ses champs et en supprimant les clauses sans objet. Fixe l’enveloppe de revue selon le risque et le dispositif d’intégration selon le couplage réel ; ne fixe aucun nombre universel de socles, agents, tours ou contrôles. Dans le skill, ne fige ni identifiant, branche, chemin ou allocation historiques ; dans le mandat, injecte les valeurs constatées.
+Remplis le [gabarit](references/supervisor-template.md) avec les valeurs constatées. Retire les clauses sans objet. Ne fige aucune valeur historique dans le skill. Adapte les revues au risque et l’intégration au couplage, sans nombre universel de socles, agents, tours ou contrôles.
 
-La contre-revue du mandat suit les règles communes du contrat ; délégation interdite ou indisponible : livre le mandat et nomme la revue non faite comme prérequis du lancement concerné.
+Prévois dans l’envoi du pilote la corrélation, la référence convenue et le retour, sans modifier le mandat consommé. Vérifie que le superviseur pourra prendre et écrire la vague après son lancement autorisé. Sinon signale le prérequis manquant.
+
+La contre-revue suit le contrat. Si elle est requise et manque, livre le mandat et nomme cette revue comme prérequis du lancement concerné.
 
 ## Vérifier et remettre
 

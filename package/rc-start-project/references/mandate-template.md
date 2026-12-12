@@ -1,6 +1,6 @@
 # Gabarit du mandat et du message de lancement
 
-Lu par `rc-start-project` après la confirmation du commanditaire. Remplace les champs entre accolades par les décisions de l'entretien et supprime les clauses sans objet. Une réponse convenue qui n'entre dans aucun champ se garde sous « Autres décisions » : rien de ce que le commanditaire a tranché ne se perd. N'y laisse aucune réponse conseillée qu'il n'a pas acceptée.
+Après confirmation, remplace les champs par les décisions convenues. Supprime les clauses sans objet. Conserve les réponses sans champ dédié sous « Autres décisions ». Écarte tout conseil non accepté.
 
 Trois clauses ne sont jamais « sans objet » : l'arrêt des lancements quand le registre ne reflète plus le travail en cours, la demande nouvelle inscrite avant d'être traitée, et la cadence de la revue globale. Elles viennent d'un programme où le pilote a décroché du registre sans le dire. Elles restent dans le mandat, et ne changent que si le commanditaire en a décidé autrement à une question posée pour elles.
 
@@ -26,7 +26,7 @@ Critère de fin : {ce qui doit être vrai pour que le pilote s'arrête}.
 ## Modèles
 
 - Pilote : {modèle et effort convenus}.
-- Champions : {modèle, ou modèle par nature de lot}.
+- Champions : {modèle et effort convenus par type de lot, ou réglage par défaut explicitement accepté}.
 - Réviseurs : {modèle et effort convenus}, en lecture seule, distincts des auteurs. {Réserve si auteur et réviseur sont de la même famille, ou règle de diversité convenue.} Contre-revue de ce mandat : {convenue ou non, résultat réel, modèle constaté ou inconnu, réserve éventuelle et effet sur le transfert}.
 - Préparateurs et optimiseurs : {modèle}.
 

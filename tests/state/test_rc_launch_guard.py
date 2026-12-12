@@ -94,15 +94,52 @@ class LaunchGuardTests(state.Base):
         doc['last_milestone'] = {'at': 'synthetic-time', 'summary': 'relais en cours, corrélation relay/1',
                                  'ref': 'briefs/successor.md'}
         self.write(self.program_path, doc)
-        self.assertIsNone(self.guard(LAUNCH))
+        self.assertIsNotNone(self.guard(LAUNCH))
+        self.assertIsNotNone(self.guard(delegation()))
+        self.assertIsNotNone(self.guard({**delegation(clientRequestId='relay/1'), 'tool_name': 'spawn_agent'}))
         self.assertIsNone(self.guard(delegation(clientRequestId='relay/1')))
-        for other in ('other', 'relay', ''):
+        for other in ('other', 'relay', '', 'corrélation', 'briefs/successor.md'):
             self.assertIsNotNone(self.guard(delegation(clientRequestId=other)), other)
         for summary, ref in (('Aucun relais en cours', 'reports/review.md'),
                              ('Point sur le relais', 'en cours de relecture')):
             self.write(self.program_path, {**doc, 'last_milestone': {'at': 'synthetic-time', 'summary': summary,
                                                                      'ref': ref}})
             self.assertIn('no admitted wave is open', self.guard(LAUNCH), summary)
+
+    def test_program_launch_expires_with_owner_transfer_or_receipt(self):
+        doc = state.program(outcome_status='pending')
+        doc['outcomes'][0]['state_ref'] = None
+        event = delegation(clientRequestId='review/1')
+        for label in ('revue globale en cours', 'relais en cours'):
+            milestone = dict(at='t', summary=label + ', corrélation review/1', ref='brief.md')
+            self.write(self.program_path, dict(doc, last_milestone=milestone))
+            self.assertIsNone(self.guard(event))
+            for other in (delegation(), LAUNCH, delegation(clientRequestId='review/2')):
+                self.assertIsNotNone(self.guard(other))
+            self.ok('claim', self.program_path, '--actor', 'new-owner', '--role', 'pilot',
+                    '--takeover', '--evidence', 'synthetic transfer', '--expect-revision', 0)
+            self.assertIsNotNone(self.guard(event))
+            self.assertIsNotNone(self.guard(LAUNCH))
+            after = self.ok('resume', self.program_path)['last_milestone']
+            self.assertEqual(after['ref'], milestone['ref'])
+            self.assertIn('review/1', after['summary'])
+        self.write(self.program_path, dict(doc, last_milestone=dict(milestone, summary='reçu review/1')))
+        self.assertIsNotNone(self.guard(event))
+
+    def test_separate_supervisor_recovers_pending_intent_after_transfer(self):
+        self.intent('add', 'w1/supervisor', '--op', 'launch', '--target', 'supervisor')
+        event = delegation(clientRequestId='w1/supervisor')
+        self.assertIsNone(self.guard(event))
+        self.ok('claim', self.wave_path, '--actor', 'child', '--role', 'supervisor', '--expect-revision', 1,
+                '--takeover', '--evidence', 'transfer recorded in the index')
+        self.ok('intent', self.wave_path, 'resolve', '--actor', 'child', '--expect-revision', 2,
+                '--correlation', 'w1/supervisor', '--status', 'confirmed', '--role', 'supervisor',
+                '--result-ref', 'child')
+        self.assertIsNotNone(self.guard(event))
+        self.ok('claim', self.wave_path, '--actor', state.OWNER, '--role', 'pilot', '--expect-revision', 3,
+                '--takeover', '--evidence', 'child stopped')
+        self.refused('actor', 'transition', self.wave_path, '--actor', state.OWNER, '--expect-revision', 4,
+                     '--to', 'completed', '--next-action', 'finish')
 
     def test_guard_stays_silent_outside_its_business(self):
         self.assertIsNotNone(self.guard(LAUNCH))

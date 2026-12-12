@@ -167,6 +167,42 @@ def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def pinned_file_matches(directory, ref, expected):
+    """Read a pinned regular file only inside its registry directory, without following links."""
+    if not (text(ref) and digest(expected)):
+        return False
+    try:
+        base = Path(directory).resolve()
+        path = base / ref.replace('\\', '/')
+        rel = path.relative_to(base).as_posix()
+        if not local_path(rel) or '..' in path.parts:
+            return False
+        check_ancestors(path)
+        check_state_file(path)
+        return sha256_file(path) == expected.lower()
+    except (StateError, OSError, ValueError):
+        return False
+
+
+def candidate_errors(doc, directory):
+    candidate = doc.get('candidate')
+    if isinstance(candidate, dict):
+        files = doc.get('artifacts')
+        ref = files.get(candidate.get('artifact')) if isinstance(files, dict) and text(candidate.get('artifact')) else None
+        if not pinned_file_matches(directory, ref, candidate.get('sha256')):
+            return ['candidate artifact missing or sha256 mismatch with local file: restore the reviewed manifest '
+                    'or reconcile the candidate before completion or acceptance']
+    return []
+
+
+def check_mandate(doc, directory):
+    mandate = doc.get('mandate')
+    if isinstance(mandate, dict) and 'sha256' in mandate and not pinned_file_matches(
+            directory, mandate.get('ref'), mandate['sha256']):
+        raise StateError('mandate.sha256: expected the agreed file inside the program directory; '
+                         'reconcile its path and bytes with the handover before claiming')
+
+
 def kind_of(doc):
     if isinstance(doc, dict) and doc.get('schema') == PROGRAM_SCHEMA:
         return 'program'
@@ -350,9 +386,7 @@ def validate_wave2(doc, directory=None, check_paths=False, self_path=None):
     cand_ok = not cand_errors
     errors.extend(cand_errors)
     if cand_ok and isinstance(cand, dict) and check_paths and directory is not None:
-        target = (Path(directory) / str(artifacts[cand['artifact']]).replace('\\', '/')).resolve()
-        require(target.is_file() and sha256_file(target) == cand['sha256'].lower(),
-                'candidate artifact missing or sha256 mismatch with local file')
+        errors.extend(candidate_errors(doc, directory))
     if live_files and directory is not None:
         consumed = state.get('consumed') if isinstance(state.get('consumed'), dict) else {}
         documentary = {}
@@ -503,7 +537,7 @@ def ready_view(doc):
             'note': 'Declared resources only; reserve real resources yourself. Do not use this view while consistency errors exist.'}
 
 
-def validate_program(doc, directory=None, check_paths=False, self_path=None, closures=None):
+def validate_program(doc, directory=None, check_paths=False, self_path=None, closures=None, previous=None):
     """With closures (a list), an outcome still admitted on a terminal wave is appended there as
     (outcome id, state_ref, phase, resolved wave path) instead of being an error: the expected window before the
     index records it."""
@@ -525,9 +559,16 @@ def validate_program(doc, directory=None, check_paths=False, self_path=None, clo
     mandate = doc.get('mandate') if isinstance(doc.get('mandate'), dict) else {}
     require('sha256' not in mandate or digest(mandate['sha256']),
             f'mandate.sha256: expected 64 hex characters or absent, got {got(mandate.get("sha256"))}')
+    if check_paths and directory is not None:
+        try:
+            check_mandate(doc, directory)
+        except StateError as exc:
+            errors.append(str(exc))
     skills = doc.get('skills_consumed')
     bad_skills = [i for i, s in enumerate(skills) if not (isinstance(s, dict) and text(s.get('name'))
-                                                           and digest(s.get('sha256')))] if isinstance(skills, list) else None
+                                                           and digest(s.get('sha256'))
+                                                           and ('tree_sha256' not in s or digest(s['tree_sha256'])))] \
+        if isinstance(skills, list) else None
     if bad_skills != []:
         errors.append('skills_consumed must list {name, sha256 (64 hex)}: ' +
                       (f'got {got(skills, "skills_consumed" in doc)}' if bad_skills is None
@@ -547,6 +588,7 @@ def validate_program(doc, directory=None, check_paths=False, self_path=None, clo
     ids = [i for i in ids if text(i)]
     require(len(ids) == len(set(ids)), 'duplicate outcome ID')
     by_id = {o['id']: o for o in outcomes if text(o.get('id'))}
+    prior = {o['id']: o for o in _items(previous.get('outcomes')) if text(o.get('id'))} if previous is not None else {}
     graph = {i: set() for i in by_id}
     raw_decisions = doc.get('decisions_pending')
     decisions = _items(raw_decisions)
@@ -615,6 +657,10 @@ def validate_program(doc, directory=None, check_paths=False, self_path=None, clo
             wkind = kind_of(wave)
             if wkind == 'wave2':
                 werrors = validate_wave2(wave, target.parent, check_paths, self_path=target if program_path else None)
+                if previous is not None and st in {'accepted', 'accepted_partial'} and not werrors:
+                    old = prior.get(oid, {})
+                    if old.get('status') != st or old.get('state_ref') != ref:
+                        werrors.extend(candidate_errors(wave, target.parent))
             elif wkind == 'wave1':
                 werrors = v1.validate(wave, target.parent, check_paths=check_paths)
             else:
@@ -1095,6 +1141,8 @@ def introduced_refusals(old, new, directory=None):
                                   'launch_ready and launched require the mandate of every lot of batches in '
                                   f'state.consumed; consume its prompt_artifact or remove {sid} from batches')
         if flag or launching or closing:
+            if closing and directory is not None:
+                errors.extend(candidate_errors(new, directory))
             drifts = drifted_artifacts(new, directory, closing)
             if closing:  # what the state before declared consumed, at its paths, whatever this write removes
                 drifts += [d for d in drifted_artifacts(old, directory) if d not in drifts]
@@ -1127,6 +1175,8 @@ def introduced_refusals(old, new, directory=None):
             ref, nref = prior.get('state_ref'), o.get('state_ref')
             if text(ref) and not (text(nref) and (_same_ref(ref, nref) or _migration_of(directory, nref, ref))):
                 wphase = _wave_phase(directory, ref)
+                if wphase in {'completed', 'completed_partial'} and st in {'accepted', 'accepted_partial'}:
+                    errors.append(f'{oid}: keep the completed wave state_ref for acceptance')
                 if wphase is not None and wphase not in TERMINAL_PHASES:
                     errors.append(f'{oid}: state_ref {ref} ' + (f'replaced by {nref}' if text(nref) else 'cleared')
                                   + f' while that wave is {wphase}: keep it until the wave is terminal; abandoned or '
@@ -1423,7 +1473,7 @@ def guarded_write(path, actor, expected_revision, mutate, kind='write', detail=N
         if reset:
             new['state']['launch_ready'] = False
         closures = [] if owner_change and kind_of(new) == 'program' else None
-        errors = validate_program(new, path.parent, False, path, closures) if closures is not None \
+        errors = validate_program(new, path.parent, False, path, closures, old) if kind_of(new) == 'program' \
             else validate_any(new, path.parent, check_paths=False, self_path=path)
         inherited = []
         if owner_change:
@@ -1787,7 +1837,7 @@ INIT_TEMPLATES = {
                       'resources': 'default []: list of strings',
                       'closure': 'when accepted_partial, abandoned or failed, or accepted without state_ref: '
                                  '{source: text, remaining: text}'}],
-        'skills_consumed': 'default []: list of {name: text, sha256: 64 hex of its SKILL.md}',
+        'skills_consumed': 'default []: list of {name: text, sha256: 64 hex of its SKILL.md, tree_sha256: optional 64 hex from fingerprint}',
         'status': 'default "active": one of ' + ', '.join(sorted(PROGRAM_STATUSES)),
         'status_reason': f'default "{INIT_REASON}": nonempty text',
         'decisions_pending': 'default []: list of {id, question, option, effects, recommendation: text (what the pilot '
@@ -2009,7 +2059,8 @@ def cmd_init(args):
         raise StateError(f'--replace-invalid: no file to replace at {path}; run init without it')
     if exists:
         check_state_file(given)
-    errors = validate_any(doc, path.parent, check_paths=False, self_path=path)
+    errors = validate_program(doc, path.parent, self_path=path, previous={}) if kind_of(doc) == 'program' \
+        else validate_any(doc, path.parent, check_paths=False, self_path=path)
     errors += [f'unknown key {key}' for key in unknown_keys(doc)] + introduced_refusals(None, doc, path.parent)
     if errors:
         raise StateError('refused: initial state invalid: ' + '; '.join(errors))
@@ -2156,6 +2207,13 @@ def cmd_claim(args):
                              'of a confirmed stop or recorded transfer')
         owner = {'role': args.role, 'ref': args.actor}
         if kind_of(doc) == 'program':
+            if isinstance(doc.get('owner'), dict) and doc['owner'].get('role') == 'onboarding':
+                check_mandate(doc, Path(args.file).parent)
+            milestone = doc.get('last_milestone')
+            if isinstance(milestone, dict) and (current != args.actor or args.takeover):
+                summary = sval(milestone, 'summary') or ''
+                if summary.startswith(('relais en cours, corrélation ', 'revue globale en cours, corrélation ')):
+                    milestone.update(at=now(), summary=f'Prise par {args.actor}, reçu à rapprocher · {summary}')
             doc['owner'] = owner
         elif isinstance(doc.get('state'), dict):
             doc['state']['owner'] = owner
@@ -2498,9 +2556,41 @@ def cmd_ack(args):
                          detail=args.reason, applies_event=args.id), False
 
 
+def skill_identity(root, name):
+    if not local_path(name) or name in {'.', '..'} or '/' in name or '\\' in name:
+        raise StateError(f'invalid skill name: {name}')
+    folder = root / name
+    entry = folder / 'SKILL.md'
+    check_ancestors(entry)
+    check_state_file(entry)
+    files = {}
+
+    def collect(parent):
+        for child in parent.iterdir():
+            if _is_link(child.lstat()):
+                raise StateError(f'link or reparse point in skill: {child}')
+            if child.is_dir():
+                if child.name != '__pycache__':
+                    collect(child)
+            elif child.suffix != '.pyc':
+                check_state_file(child)
+                files[child.relative_to(folder).as_posix()] = sha256_file(child)
+
+    collect(folder)
+    data = json.dumps(files, sort_keys=True, separators=(',', ':')).encode('ascii')
+    return {'name': name, 'sha256': files['SKILL.md'], 'tree_sha256': hashlib.sha256(data).hexdigest()}
+
+
+def cmd_fingerprint(args):
+    return {'skills_consumed': [skill_identity(HERE.parent.parent, name) for name in dict.fromkeys(args.names)]}, False
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
+    p = sub.add_parser('fingerprint', help='identify loaded skills by entry file and complete directory')
+    p.add_argument('names', nargs='+', metavar='NAME')
+    p.set_defaults(func=cmd_fingerprint)
     p = sub.add_parser('check', help='validate a program.json or wave.json (v1 or v2)')
     p.add_argument('file')
     p.add_argument('--check-paths', action='store_true', help='also check artifact files and hashes')

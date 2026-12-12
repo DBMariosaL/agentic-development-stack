@@ -258,8 +258,8 @@
     },
     {
       "path": "rc-coordinate-development/SKILL.md",
-      "sha256": "ba1af2443a64ae3619d15ee9d1e7436daf21040acfd3123ff697e4a67755fc5f",
-      "bytes": 3764
+      "sha256": "650fd3c85f255a20d10b8f24e4c1d8c9ca9ff8bfcbfd44fed12d0d21119975ac",
+      "bytes": 3700
     },
     {
       "path": "rc-coordinate-development/agents/openai.yaml",
@@ -268,48 +268,48 @@
     },
     {
       "path": "rc-coordinate-development/references/engine.md",
-      "sha256": "b36814a264060d0a12a11f182bb5c2a07751199d5d5c1a9d7eec8fb064818b39",
-      "bytes": 25490
+      "sha256": "4508075075c943da9971f3785dea6d3785df00eb18d92354b8d9356d673607c5",
+      "bytes": 24542
     },
     {
       "path": "rc-coordinate-development/references/evidence.md",
-      "sha256": "5b613001f5d1a15e45ef35a4c1189c3847c7e4f6831dc1b5bdd7f3aa9a92eb3e",
-      "bytes": 2946
+      "sha256": "17b25745af3976293f569af851212a21bdee9173781fdc480fb975fc4b5e9d43",
+      "bytes": 2756
     },
     {
       "path": "rc-coordinate-development/references/garden.md",
-      "sha256": "c316489ebec65dda1c4ec806f64e64b49ceff7c112217110641c62a82785eef9",
-      "bytes": 6411
+      "sha256": "176d895d2973e565feb027f2ac530e5692c9ec595d5d0cd70f767b20ac007d9a",
+      "bytes": 6362
     },
     {
       "path": "rc-coordinate-development/references/host-t3.md",
-      "sha256": "0f9cccbc13b8be3195e2725222da5cef1e185f07474c1676b3824972bd9dc821",
-      "bytes": 8647
+      "sha256": "03ff3574bb5085391c2cfeaced8bd74cadeda3b84972410f6f385f12b14c346b",
+      "bytes": 8403
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
-      "sha256": "76626f404e9861a3b50b8e5ca4ccbf678319b8d19e59d1d6a30a4d1f22a6a773",
-      "bytes": 15305
+      "sha256": "c1b0a2a0efcc35b3cf577206cd763494951939f4eb6163b5d5ba0af4f5a217d3",
+      "bytes": 14756
     },
     {
       "path": "rc-coordinate-development/references/program-contract.md",
-      "sha256": "dbfe202b3a080b3bb6f1090e4c0a3f1f4de3c5ec700c8f1b97e650ccc96dd3ae",
-      "bytes": 8473
+      "sha256": "a21bb23bcbc2c1d94050e26683888a193809c89c71dd93c413226c6f1d4aa25b",
+      "bytes": 8463
     },
     {
       "path": "rc-coordinate-development/references/review-brief.md",
-      "sha256": "2ca5824002b2b47b930f4c784d3958cdabb021cbb059c5fe12e017ce2486ca57",
-      "bytes": 3581
+      "sha256": "dbf06af26774cbd37578e9632b5ae29e59fe555e3276f7f10c92123592058301",
+      "bytes": 3526
     },
     {
       "path": "rc-coordinate-development/references/separate-relay.md",
-      "sha256": "953dd7fa48c219d4945af3951f0247335eabd35a478ba1c4769c958fd5b103af",
-      "bytes": 2666
+      "sha256": "fe65e1e9e554b1e18bf03ee80fe91f779525b02ebf9216779e3930a5019f0fee",
+      "bytes": 2589
     },
     {
       "path": "rc-coordinate-development/references/test-review-brief.md",
-      "sha256": "eefece48bacda1820acb0fa0381f01d8ee52791cd3b646f68642e2129b94591a",
-      "bytes": 3129
+      "sha256": "57e291873a8ba15b6deca21ab0daa651ab8bcb0b10a4f6abe529ad166a980163",
+      "bytes": 3049
     },
     {
       "path": "rc-coordinate-development/scripts/check_wave.py",
@@ -328,13 +328,13 @@
     },
     {
       "path": "rc-coordinate-development/scripts/rc_launch_guard.py",
-      "sha256": "52335b681bb0f6eed0a82d84400766891f0269fc92513e8e98a2377de0da6e63",
-      "bytes": 4682
+      "sha256": "3b3ecbce8c139436a59e08273c93ca442257864b219281f18cd87c5a5f334500",
+      "bytes": 4597
     },
     {
       "path": "rc-coordinate-development/scripts/rc_state.py",
-      "sha256": "df5d32104a7e6b3270c248888aed0fa099f263dba7141e67c74928d16a6035a0",
-      "bytes": 156458
+      "sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
+      "bytes": 160960
     },
     {
       "path": "rc-prepare-socle-prompts/SKILL.md",
@@ -348,8 +348,8 @@
     },
     {
       "path": "rc-prepare-supervisor/SKILL.md",
-      "sha256": "8cf728cac3795e7086f18a41fa70ae82d49ac55946c9d86610e0f2af6007317f",
-      "bytes": 4000
+      "sha256": "bf2c60635cdc154d6f0c622aeba0482dc0a77da191a0be2aaa2feb07c4c004de",
+      "bytes": 3717
     },
     {
       "path": "rc-prepare-supervisor/agents/openai.yaml",
@@ -358,13 +358,13 @@
     },
     {
       "path": "rc-prepare-supervisor/references/supervisor-template.md",
-      "sha256": "1940ee671dc5fbe0ed3a809f692edaa03aa3449065d13a17166439f707e1c5e6",
-      "bytes": 3982
+      "sha256": "16d473fa6afab2b77e56c5cc1f004f6690fafd4247ba12106b39b2ef81821b14",
+      "bytes": 3479
     },
     {
       "path": "rc-start-project/SKILL.md",
-      "sha256": "70f243624d67e2fbbe0482b27e2e491eb548eaa69272e6109480f8dd5e3d3227",
-      "bytes": 9118
+      "sha256": "43b29ba9b98eaaa9e2cbb571ecac025459ff4c30fd3b4b41f2dfdfb4850459a9",
+      "bytes": 9040
     },
     {
       "path": "rc-start-project/agents/openai.yaml",
@@ -373,8 +373,8 @@
     },
     {
       "path": "rc-start-project/references/decisions.md",
-      "sha256": "d72daa9fddacfa7e69cc9c798847e6703cf8cd5aa8cea4564f3b45717edf9820",
-      "bytes": 10262
+      "sha256": "16f23110fa8f1072e1f8b20bedbf13fe0e86098ab950dc3037ea9970ba65b7e2",
+      "bytes": 10071
     },
     {
       "path": "rc-start-project/references/domain-docs.md",
@@ -383,8 +383,8 @@
     },
     {
       "path": "rc-start-project/references/mandate-template.md",
-      "sha256": "c6bfc72358006be113467472ef3fea0a27668e532325ec86bcb1c3e8a4026e16",
-      "bytes": 7093
+      "sha256": "70541921236ca75bb1feb78fc3cc7190cc87d325ecfddb8a8c145b6eb6434ab7",
+      "bytes": 6974
     },
     {
       "path": "unslop/SKILL.md",
@@ -407,5 +407,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "7c07157f75d4eadb69efa04883e61ca4a3ae3983102a18f09570f6ed23fc3e44"
+  "digest": "3ae5bcd5bb75b233f800e583e03a62a15d5404f97ad96fe3905d546f778383db"
 }

@@ -1,18 +1,18 @@
 # Fiche facultative de vérification
 
-Sur demande pour une revue ou si le mandat le prévoit, le pilote ou le réviseur lance la commande ci-dessous sur chaque exécution utile. Sinon, conserve la revue ordinaire. Aucun service, installation supplémentaire, écriture au registre ou changement des permissions. N’exécute aucun script de l’archive.
+Sur demande ou mandat uniquement, pour les deux formats de `check-summary.json` du plan de 22 étapes (`PLAN`). Sinon, lis directement les pièces. Aucun service, installation, écriture au registre ou permission supplémentaire. N’exécute aucun script de l’archive.
 
-Depuis le dossier installé de `rc-coordinate-development`, sur une archive locale figée sans lien ni jonction, indique le dossier contenant `check-summary.json`. Fournis les identifiants complets attendus depuis la référence indépendante du candidat et son arbre Git (`git rev-parse <commit>^{tree}`). Ne les déduis pas du rapport. Pour un échec antérieur, prends le candidat de cet essai.
+Depuis `rc-coordinate-development`, indique le dossier de `check-summary.json` dans une archive locale figée sans lien ni jonction. Pour chaque essai, même antérieur, prends le commit complet et son arbre (`git rev-parse <commit>^{tree}`) dans une référence indépendante du rapport.
 
 ```text
 python -I -S -B scripts/rc_evidence.py DOSSIER --commit COMMIT --tree ARBRE
 ```
 
-Pour contrôler aussi la remise du candidat de clôture, ajoute `--wave DOSSIER_VAGUE --wave-sha256 EMPREINTE`. Prends l’empreinte de `wave.json` dans l’entrée correspondante de l’index, sous `closure.wave.sha256` ou `acceptance.source.sha256`. Vérifie sa révision et le candidat attendu. Relance la vérification si le candidat, la remise ou les rapports changent.
+Pour vérifier la remise, ajoute `--wave DOSSIER_VAGUE --wave-sha256 EMPREINTE`. Utilise le SHA-256 de `wave.json` conservé indépendamment à la clôture, jamais celui recalculé sur la copie reçue. Le moteur ne renseigne ni `closure.wave.sha256` ni `acceptance.source.sha256`. Sans référence, omets les deux options et signale `wave_not_checked`. Vérifie révision et candidat. Recommence après changement de candidat, remise ou rapports.
 
 ## Périmètre
 
-Le plan ordonné de 22 étapes est fixé dans `PLAN` du script. Vérifie que le mandat et le contrôleur du projet prévoient ce plan. Deux formats sont reconnus en UTF-8.
+Vérifie le plan convenu et l’un des formats UTF-8 suivants.
 
 - `controle-…-run-ID`, `relance-db-upgrade-…-run-ID` ou `db-tests-…-run-ID`, avec état et console voisins et double JSON pour les contrôles généraux.
 - `rapports-ID` avec `etat.txt`, `console.log`, `latest.json` et `SHA256-G1.txt` voisins. Seuls les fichiers lus sont rapprochés du manifeste.

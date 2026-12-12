@@ -20,7 +20,7 @@ Le dossier de vague (`wave.json`, mandats sous `socles/`, raccord commun, `super
 
 ## `program.json`
 
-`skills_consumed` porte l'empreinte du `SKILL.md` de chaque skill chargé : elle identifie la version sans attester une lecture. Un résultat clos porte `closure` : source et reste, ou cause et condition de reprise.
+Copie la liste `skills_consumed` de `rc_state.py fingerprint NOM ...` pour les skills chargés. Elle identifie les fichiers, sans prouver leur lecture. Une `closure` précise source et reste, ou cause et reprise.
 
 **Prêt** : résultat `pending`, dépendances `accepted`, `waiting_on` nul, aucune décision qui le suspend. Une consommation partielle passe par un résultat distinct. Un résultat s'accepte à la clôture de sa vague, ou hors vague avec une `closure` sourcée : un résultat à accepter avant d'autres (contrat consommé, premier de lots sérialisés) a sa propre vague. Un découpage erroné se corrige sans supprimer : le résultat superflu se clôt `abandoned` avec sa source, les nouveaux s'ajoutent.
 
@@ -36,7 +36,7 @@ Valeur inconnue : `null` avec réserve, jamais un identifiant plausible.
 
 Seul le titulaire met `launch_ready=true` : demande consignée, `project` complet, aucun bloqueur, mandats des lots admis consommés (et `supervisor` s'il existe), revues disposées sur les mêmes empreintes. Avant le lancement, tout changement de ces éléments ou des bloqueurs le remet à faux.
 
-Phases terminales : `completed`, `completed_partial`, `failed`, `stopped`. `completed` exige un candidat et des revues disposées de son artefact et de son SHA sur ce `candidate_seq`, sans intention `pending` ni acteur vivant ou `unknown` ; `completed_partial` nomme dans `decisions` la portée non qualifiée, `failed` sa cause et sa condition de reprise.
+Phases terminales. `completed` et `completed_partial` exigent le manifeste local du candidat revu (artefact, SHA, `candidate_seq`), revues disposées, aucune intention en attente ni acteur vivant ou inconnu. L'acceptation revérifie le manifeste. Inscris dans `decisions` la portée non qualifiée pour `completed_partial`, la cause et la reprise pour `failed`. Un arrêt donne `stopped`.
 
 ## Rapport de revue
 
@@ -53,7 +53,7 @@ Un constat `ouvert` et `bloquant` interdit l'acceptation de sa portée, quels qu
 ## Règles communes
 
 - **Faits.** Sépare observé, historique, hypothèse et inconnu. Un ancien acteur ou un numéro de socle n'est pas une activité courante. Un écrit hérité (document, commentaire, résumé, remise) est un contexte, pas une preuve : en cas d'écart, code, contrôles et état observé priment, et l'écrit se corrige ou se supprime, même s'il interdit sa propre modification : l'accord est celui du mandat.
-- **Modèles.** Respecte le mandat. Vérifie catalogue, paramètres et reçu de lancement. Si le modèle exécuté reste inconnu, accepte avec réserve le fournisseur et le modèle configuré retournés. L'effort reste alors non attesté. Si le modèle manque, suspends ce lancement sauf substitution autorisée par le mandat. Si auteur et réviseur partagent une famille, sépare les acteurs et consigne cette limite. Fais trancher toute exigence contraire avant cette revue.
+- **Modèles.** Respecte le mandat. Vérifie catalogue, paramètres et reçu. Modèle exécuté inconnu, accepte avec réserve fournisseur et modèle configurés reçus, effort non attesté. Modèle absent, suspends sauf substitution autorisée. À choix libre, préfère une autre famille pour la revue. Sinon sépare les acteurs et signale toute famille commune (Opus et Fable compris). Fais trancher les incompatibilités avant revue.
 - **Contre-revue documentaire.** Un mandat de champion ou de superviseur séparé est contre-relu par un nouvel acteur seulement s'il ouvre un nouveau domaine, définit ou change une interface partagée, ou touche un chemin sensible ([risque](operating-loop.md#3-livrer-juste)) ; un écrit fondant sur une cause une décision du propriétaire l'est aussi. Sinon sa revue s'inscrit `not_required` avec ce motif. Une revue interdite ou indisponible est `not_executed`, ne vaut pas accord et reste prérequise au lancement concerné. Un changement de statut n'ouvre ni rédaction ni revue.
 
 ## Filtres
