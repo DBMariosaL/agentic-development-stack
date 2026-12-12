@@ -1,19 +1,20 @@
 # Hôte T3 Code
 
-Lu par le pilote quand sa session tourne dans T3 Code. Ce fichier dit quel outil de l'hôte sert chaque geste de la boucle ; il n'ajoute aucune règle. Les noms sont ceux du serveur MCP `t3-code` au 16 novembre 2026 : un outil absent ou changé se constate à l'appel, sans substitution silencieuse.
+Lu par le pilote quand sa session tourne dans T3 Code. Vérifie les outils disponibles dans la session et suis les consignes de l'hôte. Signale toute fonction manquante sans substitution silencieuse.
 
 ## Acteurs
 
 | Geste de la boucle | Outil | À savoir |
 |---|---|---|
-| Lancer un champion ou un réviseur | `delegate_task` | Un fil enfant que l'humain peut suivre. Il permet un autre fournisseur (`orchestrator_capabilities` donne fournisseurs, modèles et options, une fois par fil). Sa fin réveille le fil qui possède la session : tu peux finir ton tour au lieu d'attendre, sur une remise `partial` qui nomme la tâche si ton parent t'attend (boucle, section 5). Lancé toi-même comme sous-agent natif, tu n'as pas de fil : attends ton délégué par un seul `t3_thread_wait`. |
-| Lancer un acteur de ton fournisseur sans fil à lui | sous-agent natif de ton fournisseur, au premier plan | Il ne voit que ton brief et rend seulement son message final : ni reçu avant sa fin, ni modèle exécuté. Consigne donc avant l'appel la référence convenue dans le brief ; son `agentId`, rendu à la fin, identifie ses événements. Sa remise n'existe que dans ton contexte tant qu'il ne l'a pas écrite dans le fichier que nomme son brief. Ses capacités (écriture, second niveau) sont celles que l'hôte expose ; quand le mandat impose l'outil natif, le mandat prime sur ce tableau. |
-| Reprendre un auteur pour une correction | `t3_thread_send` vers son fil (sous-agent natif : l'outil de message de ton fournisseur) | L'auteur garde son contexte : une correction coûte moins qu'un acteur neuf. Vers un fil terminé, l'envoi ouvre une tâche nouvelle et rend son `taskId`. Une revue, second tour compris, est toujours un nouveau `delegate_task` avec son brief complet : l'hôte le demande. |
-| Constater ce qu'un acteur a fait | `t3_thread_read` (`messages` ou `activity`), `task_status` après son retour | `recentRuns` donne le modèle réellement exécuté (`executedModel`), que le reçu de lancement ne donne pas encore. |
-| Arrêter un acteur | `task_cancel` | Jamais une interruption du fil enfant. |
+| Lancer un acteur d'un autre fournisseur, avec des réglages demandés que l'outil natif ne propose pas, ou en copie séparée | `delegate_task` | Consulte `orchestrator_capabilities` avant la première délégation du fil et suis ensuite les indications `next`. Un pilote Codex délègue ainsi à Claude. Indique le fournisseur, le modèle et les options dans `target`. L'enfant reçoit uniquement le brief. |
+| Lancer un acteur de ton fournisseur quand l'outil natif couvre le mandat et les réglages demandés | sous-agent natif au premier plan | Sous Codex, utilise `spawn_agent` puis `wait_agent`. Pour chaque revue native, démarre un nouvel acteur en contexte neuf. Inscris la référence retournée dès réception. La remise doit rester lisible après un relais du pilote, dans le fichier que nomme le brief. |
+| Reprendre un auteur pour une correction | `t3_thread_send` vers son fil (sous-agent natif : l'outil de message de ton fournisseur) | L'auteur garde son contexte : une correction coûte moins qu'un acteur neuf. Vers un fil terminé, l'envoi ouvre une tâche nouvelle et rend son `taskId`. Pour une revue déléguée par T3, utilise un nouveau `delegate_task` à chaque tour, avec le brief complet. Ne réutilise jamais le fil du réviseur. |
+| Constater ce qu'un délégué T3 a fait | `t3_thread_read` (`messages` ou `activity`), `task_status` après son retour | `recentRuns` donne le modèle réellement exécuté (`executedModel`), que le reçu de lancement ne donne pas encore. |
+| Arrêter un délégué T3 | `task_cancel` | Jamais une interruption du fil enfant. |
 | Répondre à la question d'un enfant | `t3_pending_request` (`list`, `read`, `respond`) | Seulement dans ton mandat ; il ne peut pas accorder une permission. |
 
-- Copie de travail : `isolation: "worktree"` (de `delegate_task`, et du sous-agent natif quand ton fournisseur l'expose) isole le dépôt du projet de ta session. Si le dépôt produit est ailleurs, prépare toi-même la copie et donne son chemin dans le brief.
+- Pour le lancement et le relais du pilote, `t3_thread_launch` reçoit le modèle dans `modelSelection` (`instanceId`, `model`, `options`). Vérifie la clé d'effort dans le catalogue de chaque fournisseur. Par exemple, Codex expose `reasoningEffort` et Claude `effort`. Une mention dans le brief ne règle pas l'effort.
+- Copie de travail séparée pour un enfant : `isolation: "worktree"` de `delegate_task` isole le dépôt du projet de ta session à partir du commit parent. Vérifie le projet et la base avant le lancement. Les modifications non commitées restent chez le parent.
 - Un réviseur d'un autre fournisseur peut se voir refuser Git sur une copie qu'il n'a pas créée : [moteur](engine.md#git).
 - `finished`, un `workState` autre que `result_available` ou `hasPendingChildRuns: true` ne sont pas une remise : seul le message final de l'acteur en est une : il indique où lire la remise, ou la porte si l'écriture a échoué.
 - Pas de sondage d'un délégué actif : ni `task_status`, ni `t3_thread_wait` en boucle, ni minuterie, ni délégué créé pour te réveiller. Une notification arrivée après la clôture s'enregistre par `event` ; le moteur la classe et rien ne se rouvre.
@@ -31,18 +32,24 @@ Lu par le pilote quand sa session tourne dans T3 Code. Ce fichier dit quel outil
 
 ## Garde de lancement
 
-`scripts/rc_launch_guard.py` est un hook `PreToolUse` : une fois dans les réglages du dépôt produit, l'hôte l'exécute avant chaque lancement d'acteur d'un pilote Claude, quoi que ce pilote ait encore en contexte. Sur un programme `active` au registre lisible, il refuse l'appel quand aucune vague admise et ouverte ne porte d'intention `launch` en attente ; si l'appel fournit `clientRequestId`, cette valeur doit être la corrélation d'une telle intention. Sans vague ouverte, il laisse passer le [relais de pilote](engine.md#relais-de-pilote) quand `summary` de `last_milestone` commence par « relais en cours » et que la corrélation fournie y figure en entier. Il se tait pour un programme en attente ou clos, quand un sous-agent fait l'appel, et quand il ne peut pas lire le registre.
+`scripts/rc_launch_guard.py` lit l'événement `PreToolUse` et le registre sans les modifier. Sur un programme `active`, il refuse les lancements couverts sauf si une vague admise et ouverte porte une intention `launch` en attente. Pour `delegate_task`, passe sa corrélation en `clientRequestId`. Si cet identifiant est fourni, il doit correspondre exactement. Sans vague ouverte, seul le [relais annoncé](engine.md#relais-de-pilote) passe, avec la corrélation fournie le cas échéant.
 
-- Installation, si le mandat couvre l'écriture des réglages du dépôt produit : à la création du programme, ajoute ce hook à son `.claude/settings.json`, avec les deux chemins absolus. Il a été éprouvé écrit avant l'ouverture du fil qu'il protège : il vaut pour les fils ouverts ensuite.
+Si le mandat autorise l'installation, prépare le garde après création de l'index et avant ouverture du fil pilote. À la reprise, vérifie le réglage existant. Choisis le fichier du dépôt produit selon le client du pilote.
+
+- **Codex local** lit `.codex/hooks.json` dans un projet de confiance. Le commanditaire doit examiner et approuver le hook dans `/hooks` du CLI Codex ou dans les réglages de l'application, avec le même profil et le même projet. Une définition modifiée demande une nouvelle validation. Tant que cette étape manque, signale que le garde est inactif. [Documentation Codex](https://developers.openai.com/codex/hooks/)
+- **Claude Code** lit `.claude/settings.json`. Conserve les autres réglages du projet.
+
+Fusionne cette entrée avec les autres hooks, sans doublon ni remplacement d'un autre registre. Remplace les deux chemins par des chemins absolus vers la copie du skill du pilote et l'index du programme. Sous Windows utilise des barres obliques ou double les barres inverses dans le JSON. Vérifie que `python` désigne Python 3.10 ou ultérieur dans l'environnement du client. Ne publie pas de chemins personnels.
 
 ```json
-{"hooks": {"PreToolUse": [{"matcher": "Agent|Task|.*__delegate_task",
+{"hooks": {"PreToolUse": [{"matcher": "^(Agent|Task|spawn_agent|delegate_task|.*__delegate_task)$",
   "hooks": [{"type": "command", "timeout": 10,
-    "command": "python \"<scripts>/rc_launch_guard.py\" \"<registre>/program.json\""}]}]}}
+    "command": "python -I -B \"<scripts>/rc_launch_guard.py\" \"<registre>/program.json\""}]}]}}
 ```
 
-- Un refus n'est pas une panne : fais ce que son message nomme, puis refais le même appel. Si le travail est hors programme, dis-le à l'humain ; ne retire ni ne contourne le garde.
-- Limites : un pilote d'un autre fournisseur n'exécute pas ce hook ; un appel sans `clientRequestId` (sous-agent natif, délégation qui l'omet) passe dès qu'une intention est en attente, ou un relais annoncé, sans lien avec lui.
+Dans un fil neuf, constate le chargement et vérifie le refus sur un programme d'essai autorisé avant de déclarer le garde opérationnel. Si le mandat l'exige, attends cette preuve avant les lancements concernés. En cas de refus, rapproche le registre du travail réel avant de réessayer. Signale les travaux hors programme sans contourner le garde.
+
+Le filtre couvre les créations de sous-agents natifs et les délégations T3 exposées sous ces noms, pas les messages ni les fils de premier niveau. Sans `clientRequestId`, une intention en attente ou un relais annoncé peut couvrir un autre appel. Le garde laisse passer un programme en attente ou clos, un appel marqué par `agent_id` et un registre illisible. Un hôte qui ne transmet pas cet identifiant ne permet pas de distinguer l'enfant du pilote.
 
 ## Humain près de la boucle
 

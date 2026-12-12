@@ -14,17 +14,17 @@ Lu par `rc-start-project` avant le premier tour. Chaque branche nomme ce que le 
 
 ## Les modèles
 
-Le paquet est écrit par rôle : le mandat nomme les modèles et le commanditaire place celui de son choix dans chaque rôle. Vérifie chaque modèle proposé dans le catalogue de l'hôte avant de le recommander.
+Le commanditaire choisit les modèles par rôle. Vérifie les modèles et les efforts proposés dans le catalogue de l'hôte. Conserve les choix explicites du commanditaire et reporte les efforts convenus dans le mandat.
 
-| Rôle | Ce qu'il fait | Conseillé au 2 décembre 2026 |
+| Rôle | Ce qu'il fait | Conseillé au 12 décembre 2026 |
 |---|---|---|
-| Pilote | Découpe, lance, vérifie, accepte, tient le registre | Claude Fable 5.2 |
+| Pilote | Découpe, lance, vérifie, accepte, tient le registre | GPT-6.3 Astra, effort `high` |
 | Champions | Écrivent le code d'un lot | Claude Opus 5.5 |
-| Réviseurs | Relisent un candidat figé, en lecture seule | GPT-6.2 Astra, effort `high` |
+| Réviseurs | Relisent un candidat figé, en lecture seule | Claude Fable 5.2, effort `high` |
 
 - **Pilote.** C'est lui qui tient le registre : si le quota impose un compromis, garder le pilote conseillé et descendre les champions.
 - **Champions.** Un seul modèle, ou un modèle par nature de lot (interface, moteur, données).
-- **Réviseurs.** Conseillé : une autre famille que l'auteur du candidat, et l'effort nommé, parce que le défaut de l'hôte peut être bas. Dis-le en posant la question : le modèle choisi ici fait aussi la contre-revue du mandat en fin d'entretien.
+- **Réviseurs.** Précise en posant la question que le choix vaut aussi pour la contre-revue du mandat. Fable et Opus sont deux modèles Claude. Si Fable relit le travail d'Opus, signale cette limite et prévois un acteur distinct de l'auteur. Si le commanditaire exige une autre famille, fais préciser le modèle compatible pour cette revue.
 - **Modèle indisponible.** Conseillé : le pilote le dit et attend, sans substitution.
 - **Préparateurs et optimiseurs.** Conseillé : le modèle du pilote, sauf demande contraire.
 
@@ -51,6 +51,6 @@ Le paquet est écrit par rôle : le mandat nomme les modèles et le commanditair
 - **Revue globale** du produit assemblé. Conseillé : au moins toutes les trois vagues, en jouant le scénario d'usage.
 - **Fil pilote neuf.** Conseillé : un par jour ou toutes les trois vagues ; le registre est fait pour cette reprise. Le pilote sortant écrit le message de relais : la suite prévue, ce qui est dû avant elle, ce qu'il a appris et que le registre ne porte pas.
 - **Dossier du registre.** Conseillé : hors du dépôt produit, ou dans un chemin qu'il ignore.
-- **Garde de lancement** pour un pilote Claude ([hôte T3 Code](../../rc-coordinate-development/references/host-t3.md#garde-de-lancement)). Conseillé : autoriser le pilote à l'installer dans les réglages du dépôt produit.
+- **Garde de lancement** ([hôte T3 Code](../../rc-coordinate-development/references/host-t3.md#garde-de-lancement)). Pour Codex local et Claude Code, recommande son installation dans le dépôt produit avant le premier fil pilote. Demande séparément si sa vérification conditionne les lancements. Avec Codex, préviens le commanditaire qu'il doit approuver le hook dans ce projet.
 - **Compte rendu** : langue, forme, moment (à chaque jalon ou à la demande).
 - **Contre-revue du mandat avant la remise**, par un réviseur indépendant en lecture seule : la dernière question de l'entretien, posée avec la synthèse. Conseillé : oui, parce que le mandat fonde tout le programme et que son seul autre contrôle est celui de qui l'a écrit ; elle coûte un agent.

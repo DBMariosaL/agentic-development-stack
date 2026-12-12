@@ -99,7 +99,7 @@ Tout ce qui suit se décide à l'entretien et s'écrit dans le mandat. La colonn
 
 | Réglage | Conseillé |
 |---|---|
-| Modèle du pilote, des champions et des réviseurs | Pilote Claude Fable 5.2, champions Claude Opus 5.5, réviseurs GPT-6.2 Astra en effort `high` |
+| Modèle du pilote, des champions et des réviseurs | Pilote GPT-6.3 Astra en effort `high`, champions Claude Opus 5.5, réviseurs Claude Fable 5.2 en effort `high` |
 | Ce que le pilote fait sans demander | Lire, écrire dans le dépôt, tester, déléguer, corriger après revue |
 | Ce qui demande ton accord | Commit, push, publication, dépense, suppression de données, dépendance nouvelle : à passer en revue un par un |
 | Nombre d'agents en même temps | Deux à quatre, sans sous-délégation |
@@ -107,7 +107,7 @@ Tout ce qui suit se décide à l'entretien et s'écrit dans le mandat. La colonn
 | Cadence de la revue globale et des relais | Toutes les trois vagues |
 | Contre-revue du mandat avant le départ | Oui |
 
-Une autre famille de modèles, un pilote GPT, aucun relais automatique, un accord avant chaque commit : chaque réponse différente donne une stack différente, sans toucher aux skills.
+Ces choix valent pour les nouveaux mandats. Fable relit le code d'Opus dans une session indépendante. Les deux modèles appartiennent à la famille Claude. Si tu veux une revue par une autre famille, précise le modèle à l'entretien.
 
 ## Les huit skills
 
@@ -122,11 +122,11 @@ Une autre famille de modèles, un pilote GPT, aucun relais automatique, un accor
 | `claude-fable-prompt-optimizer` | Filtre : un texte destiné à Claude Fable. |
 | `unslop` | Filtre : un texte destiné à un humain. |
 
-Le paquet fournit aussi trois scripts : `rc_state.py` tient le registre du programme, `rc_footprint.py` mesure ce qu'une livraison ajoute au dépôt, et `rc_launch_guard.py` fait refuser par T3 Code un lancement d'agent que le registre n'annonce pas, pour un pilote Claude ([détail et limites](docs/utilisation.md#le-garde-de-lancement)).
+Le script `rc_state.py` tient le registre du programme et `rc_footprint.py` mesure ce qu'une livraison ajoute au dépôt. Le [garde de lancement](docs/utilisation.md#le-garde-de-lancement) peut bloquer une délégation non inscrite au registre dans Codex local et Claude Code. Il se configure par projet. Dans Codex, tu dois aussi approuver le garde avant sa première utilisation.
 
 ## Où en est la stack
 
-Elle a conduit un projet réel de cinq vagues sur trois jours, plusieurs campagnes sur de petits programmes, et deux entretiens de démarrage réels le 3 décembre 2026. Elle n'a pas été éprouvée sur plusieurs semaines de production, ni hors de T3 Code. L'ouverture du fil du pilote et des relais par les agents eux-mêmes, et la contre-revue du mandat, sont écrites depuis le 3 décembre 2026 et n'ont pas encore été observées sur un programme.
+Les essais des configurations précédentes comprennent un projet réel de cinq vagues sur trois jours, plusieurs campagnes sur de petits programmes et deux entretiens de démarrage le 3 décembre 2026. La nouvelle répartition Astra, Opus et Fable reste à éprouver sur un programme complet, notamment pour la contre-revue du mandat et le passage de relais entre pilotes.
 
 La [qualification](docs/qualification.md) dit ce qui a été essayé, avec quoi et dans quelles limites. L'[historique](docs/historique.md) garde l'histoire des versions, les configurations de modèles essayées et l'organisation du dépôt.
 

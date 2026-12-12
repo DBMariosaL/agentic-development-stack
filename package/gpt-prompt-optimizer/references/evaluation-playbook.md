@@ -22,7 +22,13 @@ Compare actual outputs for quality, regression severity, completeness, tool corr
 
 When testing an optimizer, save the prompt each edition produces. Give those prompts to fresh workers on the intended model with held-out inputs. An assessment of prompt wording answers a different question from whether the worker completed the task.
 
-For Astra and Sol, compare old and revised prompts **within each model** at the same requested effort, with the same context, tool access and scoring contract. Record the edition and model used for authorship as well as execution. Blind workers to the condition and expected answer. Grade machine-readable contracts directly and adjudicate prose against named facts. Retain paired wins, losses, ties and critical failures by model and task. Repeated fixtures in one session are correlated; use independent repetitions and representative traffic before drawing broader conclusions.
+For a GPT-6.2 Astra to GPT-6.3 Astra migration, keep three results separate when runs are authorized:
+
+1. The old model with its existing prompt and settings.
+2. The new model with the same prompt, changing only incompatible settings. Record any loss of Pro or Ultrafast access so its effects are visible.
+3. The new model with one proposed prompt change, keeping the second run's configuration. For example, remove a blanket summary rule and check both a one-line status and a full handoff.
+
+Compare prompt variants **within each model** on the same inputs, effort, verbosity, tools and scoring contract. Test persistent reasoning separately from fixed effort. Record who or what produced each prompt and the exact model that executed it. Blind workers to the condition and expected answer. Grade machine-readable contracts directly and adjudicate prose against named facts. Retain paired wins, losses, ties and critical failures by model and task. Repeated fixtures in one session are correlated. Use independent repetitions and representative traffic before drawing broader conclusions.
 
 If the editions tie, report the tie. If only one model regresses, isolate the failing boundary and test a targeted variant before duplicating the skill. Compare a shared and a specialized prompt on the same cases when deciding whether the extra specialization pays for itself.
 

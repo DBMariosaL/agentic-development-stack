@@ -183,8 +183,8 @@
     },
     {
       "path": "gpt-prompt-optimizer/SKILL.md",
-      "sha256": "e524bb791bff41709c0cc845fa8b74ce8c28a534c2dbb3c12e487f517e8c65c2",
-      "bytes": 5483
+      "sha256": "bc414d33c16cce4bd789d2212670d98db4cd3495472e25d20493c8dddecdfb8b",
+      "bytes": 5789
     },
     {
       "path": "gpt-prompt-optimizer/agents/openai.yaml",
@@ -198,18 +198,18 @@
     },
     {
       "path": "gpt-prompt-optimizer/references/codex-usage-efficiency.md",
-      "sha256": "a6aab8af89ec68da7dad06edf0a3c5cf433a4a271963ea790435000ec9b281f2",
-      "bytes": 1782
+      "sha256": "f44997f7e1a7464c0c0979402112721c2c35ff0ce57e54f0f0002d18260ab38d",
+      "bytes": 2414
     },
     {
       "path": "gpt-prompt-optimizer/references/current-model.md",
-      "sha256": "f2def608b16441e047a2088eeb419f72279abc108e3141b011618d170b7c7a93",
-      "bytes": 2872
+      "sha256": "e2f7722791d36a80e16964a5267aab199959c52435a28bb145eb189e5af3d7c8",
+      "bytes": 2990
     },
     {
       "path": "gpt-prompt-optimizer/references/evaluation-playbook.md",
-      "sha256": "752704ffcaa893fdcce50106e2263b77a61f817539f23dcbb3746d17fc92d423",
-      "bytes": 4667
+      "sha256": "da127269248e00ec137b969dbba820889114910a118b2602b86323d6468f4c96",
+      "bytes": 5176
     },
     {
       "path": "gpt-prompt-optimizer/references/execution-orchestration.md",
@@ -228,13 +228,13 @@
     },
     {
       "path": "gpt-prompt-optimizer/references/model-configuration.md",
-      "sha256": "68de73227a2ef6441bc783ecbab3b0a008ddfade787bd8d2190f0d8bdc216b33",
-      "bytes": 4624
+      "sha256": "6043baf84d914490a5cb57ab0c5704a1fb793044f2239614197ce96e4947fce7",
+      "bytes": 5532
     },
     {
       "path": "gpt-prompt-optimizer/references/official-sources.md",
-      "sha256": "60f7844349e7b3b5c28f4a90139749a885e706829c37aeb5a07088008388dda0",
-      "bytes": 2420
+      "sha256": "fe1fc8f4387936fb4a9bb3ab4af173370241ee7f533d0b9eadc9dde4b06294da",
+      "bytes": 2866
     },
     {
       "path": "gpt-prompt-optimizer/references/prompt-patterns.md",
@@ -243,8 +243,8 @@
     },
     {
       "path": "gpt-prompt-optimizer/references/validation-cases.md",
-      "sha256": "a146636a17f8eaf60b33cbe2edc7cf5593bb893a9df81ee97bfaa53789c5ad68",
-      "bytes": 4113
+      "sha256": "80069be3f3c1a9ae8dd097126b77f0091c51ee724b88f5c060b5fad60dcd36b3",
+      "bytes": 6095
     },
     {
       "path": "gpt-prompt-optimizer/scripts/profile_eval_dataset.py",
@@ -278,18 +278,18 @@
     },
     {
       "path": "rc-coordinate-development/references/host-t3.md",
-      "sha256": "b22210de0d45c22a44c6b12f0ebe88179a6b2f3ce74adf23d5fd17a9bc7f3c43",
-      "bytes": 7065
+      "sha256": "27cef84a985647b3c1a4aa25192d5f0f6d22fb5aa4ea303ef6277e82ad28d694",
+      "bytes": 8020
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
-      "sha256": "52e540f2adb2478785de0b8b47326c49377c30dd46066350e305453ed952f2c4",
-      "bytes": 14985
+      "sha256": "333014a110cb5e8b040f93d77da8ce49b2153722f6ba53c33ec02c1e45fa7942",
+      "bytes": 14980
     },
     {
       "path": "rc-coordinate-development/references/program-contract.md",
-      "sha256": "161a2f37d4e8ac33388f0e2ee5a5c9c9779cc602df3ab22ceab9d4569e6c4080",
-      "bytes": 8437
+      "sha256": "dbfe202b3a080b3bb6f1090e4c0a3f1f4de3c5ec700c8f1b97e650ccc96dd3ae",
+      "bytes": 8473
     },
     {
       "path": "rc-coordinate-development/references/review-brief.md",
@@ -318,8 +318,8 @@
     },
     {
       "path": "rc-coordinate-development/scripts/rc_launch_guard.py",
-      "sha256": "f8c86bd364685b9812a4c448586a2e0cf128a7079dfc4fd851130d423687c6db",
-      "bytes": 4558
+      "sha256": "52335b681bb0f6eed0a82d84400766891f0269fc92513e8e98a2377de0da6e63",
+      "bytes": 4682
     },
     {
       "path": "rc-coordinate-development/scripts/rc_state.py",
@@ -353,8 +353,8 @@
     },
     {
       "path": "rc-start-project/SKILL.md",
-      "sha256": "adb1e37dea5c624e5ad6952823465430cafe464a8354685bf97811629b171c73",
-      "bytes": 8818
+      "sha256": "7626abb468b00b6bd8893faef3e75c930bf5b36a04333526e483a7cd40c6f4fe",
+      "bytes": 9217
     },
     {
       "path": "rc-start-project/agents/openai.yaml",
@@ -363,8 +363,8 @@
     },
     {
       "path": "rc-start-project/references/decisions.md",
-      "sha256": "5d0282ebd879430358872f21d1ac0ea3e0d0857d929dd6d14a06582dc59f62f3",
-      "bytes": 5814
+      "sha256": "534a9227c8b50635a5a590568b15ef4acb52e6ddc58ec70d4230d8e4f0e1b28a",
+      "bytes": 6088
     },
     {
       "path": "rc-start-project/references/domain-docs.md",
@@ -373,8 +373,8 @@
     },
     {
       "path": "rc-start-project/references/mandate-template.md",
-      "sha256": "86b1e99302f632284bd4dfec06e896008ce48fe15359b0fe1bd2435b4604bf96",
-      "bytes": 5474
+      "sha256": "89c8b5b3ecbaea60d0f42357d5265445d010bdb2066d8a28c775715665bb7400",
+      "bytes": 5805
     },
     {
       "path": "unslop/SKILL.md",
@@ -397,5 +397,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "73865b1b989f0a970c37bfd52d14dc69c45c5156b2ec5f7d98c8f745321e2229"
+  "digest": "377f3d234f7bc023484dbafe60288e313ea5759051775c4b97ff77b91ca53a13"
 }

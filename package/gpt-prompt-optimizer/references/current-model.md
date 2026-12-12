@@ -1,20 +1,19 @@
-# Choosing between GPT-6.2 Astra and Sol
+# GPT-6.3 Astra and explicit alternatives
 
-Maintained targets, checked 2026-12-01: **GPT-6.2 Astra** (`gpt-6.2-astra`) and **GPT-6.2 Sol** (`gpt-6.2-sol`). An explicit target, including an older model, takes precedence. A request to rewrite a prompt does not authorize changing the deployment. For a portable rewrite, keep the prompt portable.
+Checked 2026-12-12. Use **GPT-6.3 Astra** (`gpt-6.3-astra`) for current Astra guidance. Preserve any model the user or deployment fixes, including **GPT-6.2 Sol** (`gpt-6.2-sol`) and **GPT-6.2 Astra** (`gpt-6.2-astra`). A prompt rewrite alone gives no permission to switch models. Ask about a missing version only if it changes the result.
 
-| Situation when the user delegates model choice | Starting point to evaluate |
-| --- | --- |
-| Routine coding, classification, repeated transformations or a throughput-sensitive queue | Sol. Measure acceptable results per unit of time or cost on the real task. |
-| Difficult engineering decisions, conflicting evidence, or expensive mistakes across a long project | Astra. Test the cases where the stronger reasoning is expected to matter. |
-| Mixed workload | Keep the working model for each class. Try both on the difficult boundary cases before adding routing or escalation. |
+When model choice is open, evaluate Astra for demanding engineering, visual design or analysis across conflicting sources. For routine coding or a throughput-sensitive queue, include Sol in the comparison. Judge acceptable results per unit of time or cost on representative cases before adding routing. These are starting points from the [deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist) and [Codex model guide](https://learn.chatgpt.com/docs/models).
 
-These are selection heuristics. OpenAI positions Sol for everyday work and Astra for its hardest projects. The provider publishes shared prompting guidance for the family. [Sol model card](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [Astra model card](https://developers.openai.com/api/docs/models/gpt-6.2-astra) · [Family guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra)
+## Adapt the prompt to the observed problem
 
-## Change the prompt at the point of failure
+Start with the existing prompt. Use the [GPT-6.3 guide](https://developers.openai.com/api/docs/guides/latest-model) to choose a targeted experiment. The examples below address different problems. Use only the ones the task warrants.
 
-- **A handoff loses context or adds a connection the source never made.** The 6.2 guide describes more concise default writing on Astra. Revisit inherited brevity rules. For either model, tell the worker which terms an incoming reader needs explained. When a status and a reference appear side by side, keep them separate unless the source identifies what the status applies to. Preserve genuine length limits.
-- **A long task ends with a proposal.** Specify which authorized action finishes the work and what observation proves it. If the job is review-only or ends at a user checkpoint, preserve that endpoint. If an answer is pending, continue independent work only when the host allows it.
-- **A repeated Sol task is costly or inconsistent.** Start with the same task contract. Define the decision boundary and output shape. Try one example from either side of an observed ambiguity before adding procedures or increasing effort. This is an experiment, not a documented Sol-specific deficit.
-- **A coding or visual deliverable drifts.** Give the existing interface or visual reference, the required change and one relevant check against the final artifact. Supply only tools the host actually exposes.
+- **A mandatory template breaks the output.** Try removing a generic summary or coding-style rule. Keep required schemas, project conventions, design references and length limits. Compare on the same tasks and reasoning settings.
+- **The worker reverses its answer when challenged.** Ask it to check the objection against the evidence, investigate uncertainty and explain which fact sustains or changes its conclusion.
+- **A long task ends with a proposal.** Define the authorized action and the observable result. Allow another approach within scope if one fails. Complete independent parts and explain any remaining obstacle. Ask before substituting another deliverable. Respect plan-only and review checkpoints.
+- **Updates crowd out the work.** If the host displays progress, specify useful events and a cadence appropriate to the task. Report a change of direction while the user can intervene. Skip repeated updates during an uneventful wait.
+- **A handoff loses context or invents a connection.** Name the reader, purpose and facts needed for the decision. Explain unfamiliar terms and leave internal drafting notes out. If a status and a reference merely appear together, keep them separate until evidence links them.
+- **A visual result drifts.** Provide the interface or reference and the properties to preserve. For motion, describe how the scene changes and check the rendered sequence between key frames when available.
+- **A recording is incomplete.** Ask which event occurred, when, and what the source supports. A transcript cannot establish background sounds or visual events. Distinguish sampled observations from conclusions about the entire clip.
 
-Keep a variant only if it improves the target workload without breaking previously passing behavior. Preserve one entry point while the two models share intent, workflow and output contracts. For API work consult [model-configuration.md](model-configuration.md).
+For host capabilities and API changes, use [model-configuration.md](model-configuration.md). For a comparison, use [evaluation-playbook.md](evaluation-playbook.md).

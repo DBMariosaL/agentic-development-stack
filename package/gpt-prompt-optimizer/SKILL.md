@@ -5,7 +5,7 @@ description: "Create, audit, migrate, and evaluate GPT prompts and agent instruc
 
 # GPT Prompt Optimizer
 
-Produce a usable prompt for the requested GPT model. GPT-6.2 Astra and Sol share this entry point. Keep the model fixed when the user names it. If model choice affects the task, use [current-model.md](references/current-model.md) to choose or compare targets against the user's quality, latency and cost constraints.
+Produce a usable prompt for the requested GPT model. Use GPT-6.3 Astra as the current Astra reference. Respect explicit targets, including GPT-6.2 Sol and GPT-6.2 Astra. Keep portable prompts model-independent. When the user delegates model choice, use [current-model.md](references/current-model.md) to compare targets against quality, latency and cost constraints.
 
 ## Work at the right scale
 
@@ -14,6 +14,8 @@ For a straightforward rewrite, return the revised prompt directly. Do not execut
 For substantive work, identify the desired result, available evidence, constraints, and what would demonstrate completion. Inspect supplied prompts, failures, and relevant code before recommending changes. Ask only for missing information that materially changes the result; otherwise state a reasonable assumption when needed.
 
 Separate prompt defects from runtime defects: wording cannot create tools, enforce a schema at the API boundary, restore discarded history, or fix an unsupported parameter.
+
+For a GPT-6.3 migration, start with the working prompt and compatible settings. Test removing one generic instruction at a time. Preserve project conventions, user preferences, required formats and checks. Keep a change only if it serves the actual task.
 
 ## Choose the references needed
 

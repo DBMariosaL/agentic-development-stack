@@ -54,7 +54,7 @@ MAINTAINED_HERE = {'claude-fable-prompt-optimizer'}
 # Copies dont prompt_lint.py reconnaît aussi les rubriques d'un mandat français.
 ADAPTED_HERE = {'package/gpt-prompt-optimizer/scripts/prompt_lint.py',
                 'package/claude-opus-prompt-optimizer/scripts/prompt_lint.py'}
-GPT_62_REVISIONS = {
+GPT_REVISIONS_SINCE_V8 = {
     'SKILL.md', 'references/codex-usage-efficiency.md', 'references/current-model.md',
     'references/evaluation-playbook.md', 'references/model-configuration.md',
     'references/official-sources.md', 'references/validation-cases.md',
@@ -108,6 +108,9 @@ class PackageTests(Base):
         for path in copy.rglob('*'):
             if path.is_file():
                 text = path.read_bytes().decode('utf-8')
+                if path == copy / 'rc-coordinate-development/references/host-t3.md':
+                    # Seul le chemin relatif du hook de projet est attendu, jamais celui d'un profil.
+                    text = text.replace('`.codex/hooks.json`', '', 1)
                 for marker in ('.codex', 'Referent', 'USERPROFILE', 'C:\\Users'):
                     self.assertNotIn(marker, text, path)
 
@@ -356,7 +359,7 @@ class DependencyRecordTests(Base):
                                   'claude-fable-prompt-optimizer': 14, 'unslop': 4})
         for f in records:
             _, skill, relative = f['path'].split('/', 2)
-            if skill == 'gpt-prompt-optimizer' and relative in GPT_62_REVISIONS:
+            if skill == 'gpt-prompt-optimizer' and relative in GPT_REVISIONS_SINCE_V8:
                 original = ROOT / 'tests' / 'fixtures' / 'v8' / f['path']
                 self.assertEqual(f['source_sha256'], hashlib.sha256(original.read_bytes()).hexdigest())
                 self.assertNotEqual(f['sha256'], f['source_sha256'], f['path'])

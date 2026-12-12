@@ -10,19 +10,19 @@ Il est tiré d'un retour de terrain du 2 décembre 2026. Sur ce chantier de quin
 
 ## Choisir les modèles
 
-Le paquet est écrit par rôle : aucun skill ne fixe de modèle, c'est le mandat qui les nomme ; l'entretien de démarrage propose la configuration conseillée ci-dessous comme réponse par défaut. Tu peux donc placer le modèle de ton choix dans chaque rôle. Si le mandat n'en nomme aucun, le pilote choisit seul.
+L'entretien de démarrage propose cette configuration pour un nouveau projet. Tu choisis le modèle de chaque rôle et le mandat consigne tes choix. Une mise à jour de RC ne change aucun mandat existant.
 
 | Rôle | Ce qu'il fait | Configuration conseillée |
 |---|---|---|
-| Pilote | Découpe, lance, vérifie, accepte, tient le registre | Claude Fable 5.2 |
+| Pilote | Découpe, lance, vérifie, accepte, tient le registre | GPT-6.3 Astra, effort `high` |
 | Champions | Écrivent le code d'un lot | Claude Opus 5.5 |
-| Réviseurs | Relisent un candidat figé, en lecture seule | GPT-6.2 Astra, effort `high` |
+| Réviseurs | Relisent un candidat figé, en lecture seule | Claude Fable 5.2, effort `high` |
 
-L'[historique](historique.md#configurations) dit ce qui a été essayé avec chaque configuration. Trois points pèsent plus que les autres :
+L'[historique](historique.md#configurations) distingue les configurations essayées de celles qui restent à éprouver. Trois points comptent au démarrage.
 
-- **Le pilote d'abord.** C'est lui qui tient le registre. Si ton quota impose un compromis, garde le pilote conseillé et descends les champions. Sur le chantier cité, le pilote était un modèle plus léger avec lequel le paquet n'avait jamais été essayé.
-- **L'effort du réviseur se nomme.** Dans T3 Code, GPT-6.2 Astra démarre par défaut à l'effort `low`.
-- **Le réviseur vient d'une autre famille que l'auteur.** La boucle de pilotage le demande dès que le risque n'est pas bas.
+- **Le pilote tient le registre.** Avec Astra dans Codex, autorise le [garde de lancement](#le-garde-de-lancement) pendant l'entretien et approuve son exécution dans Codex. Continue à vérifier la tenue du registre.
+- **Précise l'effort.** Le catalogue T3 Code consulté le 12 décembre 2026 proposait par défaut `low` pour Astra et `medium` pour Fable. Pour suivre la recommandation, sélectionne `high` pour les deux.
+- **Le réviseur travaille indépendamment de l'auteur.** Fable et Opus sont deux modèles Claude. La revue par un autre agent préserve la séparation des rôles, mais pas la diversité des familles de modèles. Si tu l'exiges, indique dans le mandat quel modèle d'une autre famille doit relire le travail d'Opus.
 
 ## Commencer par l'entretien de démarrage
 
@@ -52,7 +52,7 @@ Nomme aussi les ressources qui ne se partagent pas : éditeur, build, appareil, 
 
 ### Message de lancement
 
-L'entretien de démarrage rend ce message déjà rempli. Sans lui, colle celui-ci dans un fil neuf du projet, après avoir rempli les champs entre chevrons. Il est écrit pour un pilote Fable ; adapte les modèles si tu en choisis d'autres.
+L'entretien de démarrage rend ce message déjà rempli. Sans lui, ouvre un fil neuf du projet sur GPT-6.3 Astra, effort `high`, puis colle ce message après avoir rempli les champs entre chevrons. Si tu choisis un autre pilote, adapte aussi le message.
 
 ```markdown
 Tu pilotes le développement de <projet> avec le skill `rc-coordinate-development`. Charge-le maintenant, puis lis l'annexe de l'hôte T3 Code qu'il référence.
@@ -69,21 +69,22 @@ Ce projet avance par vagues de plusieurs lots menés en parallèle par des agent
 
 ## Modèles
 
-- Toi, pilote : Claude Fable 5.2.
+- Toi, pilote : GPT-6.3 Astra, effort `high`.
 - Champions : Claude Opus 5.5.
-- Réviseurs : GPT-6.2 Astra, effort `high`, en lecture seule.
+- Réviseurs : Claude Fable 5.2, effort `high`, en lecture seule. Mandate un agent distinct de l'auteur et signale dans la revue qu'Opus et Fable sont de la même famille.
 
-Si l'un de ces modèles est indisponible, dis-le et attends ma réponse au lieu d'en choisir un autre.
+Si l'un de ces modèles est indisponible, dis-le et suspends le lancement concerné en attendant ma réponse. Continue le travail indépendant autorisé.
 
 ## Ressources
 
 - Au plus <n> agents en même temps.
 - <ressources exclusives : éditeur, build, appareil, port>
 - Dossier du registre : <chemin>
+- Garde de lancement : <installation autorisée ou non, approbation éventuelle dans Codex, vérification exigée ou non avant délégation>
 
 ## Ce que tu fais sans me demander
 
-Lire, chercher, écrire dans le dépôt du projet et dans le dossier du registre, lancer les tests et les builds locaux, déléguer des lots et des revues dans les limites ci-dessus, corriger après une revue. Tu peux aussi écrire dans les réglages du dépôt pour y installer le garde de lancement que décrit l'annexe de l'hôte T3 Code ; dis-moi quand c'est fait.
+Lire, chercher, écrire dans le dépôt du projet et dans le dossier du registre, lancer les tests et les builds locaux, déléguer des lots et des revues dans les limites ci-dessus, corriger après une revue.
 
 ## Ce qui demande mon accord
 
@@ -130,15 +131,13 @@ Chaque fin de commande de fond réveille l'agent qui l'a lancée. Un testeur qui
 
 ## Le garde de lancement
 
-Le paquet fournit un garde, `rc_launch_guard.py`. Une fois dans les réglages du projet, l'hôte l'exécute avant chaque lancement d'agent d'un pilote Claude. Sur un programme actif dont le registre est lisible, il refuse le lancement quand aucune vague n'est ouverte ou qu'aucune intention de lancement n'est en attente, et son message dit au pilote quoi inscrire. Seule exception : sans vague ouverte, il laisse passer le relais vers un pilote successeur que le pilote a annoncé dans le registre. Il ne dépend pas de ce que le pilote a encore en tête, et c'est son intérêt.
+Le pilote doit annoncer au registre chaque agent qu'il s'apprête à lancer. Le garde fourni par la stack, `rc_launch_guard.py`, demande à Codex local ou Claude Code de bloquer le lancement si cette annonce manque. Par exemple, si Astra envoie une revue à Fable sans intention de lancement en attente, l'appel doit être refusé avant la création du délégué.
 
-Le message de lancement ci-dessus autorise le pilote à l'installer ; l'[annexe de l'hôte T3 Code](../package/rc-coordinate-development/references/host-t3.md) dit comment, et ses limites. Les trois qui comptent pour toi :
+1. À l'entretien, autorise l'installation dans le projet et précise si le pilote doit attendre sa vérification. Pour un programme existant, fais vérifier le chemin du registre et la configuration par le pilote. L'[annexe T3 Code](../package/rc-coordinate-development/references/host-t3.md#garde-de-lancement) donne le réglage pour chaque client.
+2. Avec Codex, ouvre `/hooks` dans le CLI du même projet et du même profil, ou la section des hooks dans les réglages de l'application. Vérifie les chemins du script et du registre avant d'approuver. [Codex ignore une définition nouvelle ou modifiée tant qu'elle reste à valider](https://developers.openai.com/codex/hooks/).
+3. Dans un fil neuf sur un programme d'essai isolé, autorise un lancement inoffensif pour vérifier le garde. Avec une vague ouverte et aucune intention en attente, vérifie que le refus contient « RC launch guard ». Inscris ensuite l'intention et vérifie que le même appel passe. Après résolution de l'intention, il doit être refusé de nouveau. Vérifie chaque mode de lancement utilisé. Si le projet cible diffère du projet d'essai, contrôle aussi chez lui la définition chargée, son approbation et le chemin du registre. Un essai ailleurs ne prouve pas que ce projet est protégé.
 
-- il ne vaut que pour un pilote Claude ;
-- un lancement qui ne porte pas d'identifiant de requête passe dès qu'une intention est en attente, ou un relais annoncé, même s'ils en concernent un autre ;
-- il se tait quand il ne peut pas lire le registre, et il ne dit rien d'un registre mal tenu entre deux lancements : les vérifications de ce guide restent utiles.
-
-Pour voir s'il est en place, pendant qu'une vague est ouverte et qu'aucune intention de lancement n'est en attente, demande au pilote de lancer un agent sans rien inscrire : l'appel doit revenir avec un message qui commence par « RC launch guard ».
+Le garde intervient sur un programme actif au registre lisible. Une délégation avec identifiant doit correspondre à l'intention enregistrée. Sans identifiant, notamment pour un sous-agent natif, une intention concernant un autre lot peut suffire. Sans vague ouverte, le garde reconnaît le relais annoncé dans l'index. Il ne contrôle ni l'ouverture des fils de premier niveau ni les appels que l'hôte ne lui transmet pas. Un registre illisible ou un incident d'exécution du garde peut laisser passer l'appel.
 
 ## Signaux d'alerte
 
@@ -154,4 +153,4 @@ Ne fais pas reconstituer les vagues manquantes : ce serait de la prose écrite a
 
 ## Ce que le paquet ne fait pas
 
-Sans le garde de lancement, ou avec un pilote qui n'est pas un modèle Claude, rien n'empêche de déléguer hors registre : la tenue du registre repose alors sur le pilote, et les habitudes de ce guide sont la seule protection. `rc_state.py check` ne signale pas un registre arrêté. Les skills ne créent pas non plus de service de réveil ni d'ordonnanceur ; ils utilisent ceux que l'hôte expose.
+Sans garde actif, la tenue du registre repose sur le pilote. Même actif, le garde ne détecte pas un registre délaissé entre deux lancements. `rc_state.py check` ne signale pas un registre arrêté. Les skills ne créent pas non plus de service de réveil ni d'ordonnanceur ; ils utilisent ceux que l'hôte expose.

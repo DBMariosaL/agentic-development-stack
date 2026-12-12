@@ -25,9 +25,9 @@ Critère de fin : {ce qui doit être vrai pour que le pilote s'arrête}.
 
 ## Modèles
 
-- Pilote : {modèle}.
+- Pilote : {modèle et effort convenus}.
 - Champions : {modèle, ou modèle par nature de lot}.
-- Réviseurs : {modèle}, effort {effort}, en lecture seule. Contre-revue de ce mandat : {faite par ce modèle, ou non exécutée}.
+- Réviseurs : {modèle et effort convenus}, en lecture seule, distincts des auteurs. {Réserve si auteur et réviseur sont de la même famille, ou règle de diversité convenue.} Contre-revue de ce mandat : {faite par ce modèle, ou non exécutée}.
 - Préparateurs et optimiseurs : {modèle}.
 
 Modèle indisponible : {le dire et attendre, ou substitution autorisée vers ...}.
@@ -57,7 +57,7 @@ Chemins sensibles, revue indépendante quel que soit le lot : {liste, ou « aucu
 - Revue globale : {cadence}, en jouant le scénario d'usage.
 - Fil pilote neuf : {cadence}. Le message de relais dit la suite prévue, ce qui est dû avant elle (revue globale, jardinage) et ce que le pilote sortant a appris et que le registre ne porte pas.
 - Dossier du registre : {chemin}. Dépôt produit : {chemin}.
-- Garde de lancement : {le pilote peut l'installer dans les réglages du dépôt produit, ou non}.
+- Garde de lancement : {client, installation autorisée ou non, vérification exigée ou non, approbation Codex éventuelle}.
 - Compte rendu : {langue, forme, moment}.
 
 ## Décisions restées ouvertes
@@ -84,7 +84,9 @@ Le mandat est dans {chemin du mandat} et le registre du programme dans {chemin d
 
 Reprends le registre avant toute autre action. Lance `rc_state.py resume {chemin de l'index}` et vérifie que son dernier jalon commence par « onboarding terminé : transfert au pilote ». Puis prends-le : `rc_state.py claim {chemin de l'index} --actor TA_REFERENCE --role pilot --expect-revision N --takeover --evidence "transfert consigné par l'onboarding dans last_milestone"`, où TA_REFERENCE est la référence de ton fil et N la révision que `resume` vient de rendre ({révision à la remise}). Traite ensuite les actions que `resume` rend.
 
-Le registre est la seule source de vérité sur ce qui est lancé, livré et accepté : le chantier se reprend souvent depuis un fil neuf, et un état tenu dans la conversation est perdu à ce moment-là. Chaque lancement d'agent est précédé de son intention inscrite dans la vague, et chaque retour d'agent est enregistré avant que tu en tires une conclusion.
+Le registre est la seule source de vérité sur ce qui est lancé, livré et accepté : le chantier se reprend souvent depuis un fil neuf, et un état tenu dans la conversation est perdu à ce moment-là. Dans une vague, inscris chaque intention de lancement avant l'appel et chaque retour avant de l'interpréter. Pour un relais sans vague ouverte, suis la procédure de relais du pilote dans l'index.
+
+Garde de lancement : {état constaté, approbation éventuelle à obtenir et vérification exigée ou non avant délégation}.
 
 Donne d'abord au commanditaire, d'après la sortie de `resume` et non de mémoire, les résultats prêts et ce que tu comptes lancer.
 ```

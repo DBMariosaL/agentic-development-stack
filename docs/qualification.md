@@ -1,5 +1,29 @@
 # Qualification
 
+## Pilote GPT-6.3 Astra et revue Claude Fable 5.2 (12 décembre 2026)
+
+Pour les nouveaux mandats, le propriétaire a choisi Astra au pilotage et Fable à la revue. Les auteurs restent sur Claude Opus 5.5. Cette combinaison reste à éprouver sur un programme complet. Deux points sont à observer en particulier lors du premier essai. Il faudra vérifier le garde dans le client du pilote Codex et rapprocher les lancements du registre. Les revues devront revenir à un autre agent, y compris lorsque Fable et l'auteur Opus appartiennent à la même famille.
+
+Le [guide de migration OpenAI](https://developers.openai.com/api/docs/guides/latest-model) et les [cas de vérification du skill](../package/gpt-prompt-optimizer/references/validation-cases.md) expliquent les changements de l'optimiseur. Les résultats obtenus le 1er décembre sur Astra et Sol 6.2 concernent les éditions essayées ce jour-là. Ils ne mesurent pas la qualité des réponses de la nouvelle édition sur Astra 6.3.
+
+## Garde de lancement dans Codex local (12 décembre 2026)
+
+Le [réglage du projet](../package/rc-coordinate-development/references/host-t3.md#garde-de-lancement) ajoute les noms `spawn_agent` et `delegate_task` aux outils déjà couverts. Les trois nouveaux tests dans `tests/state/test_rc_launch_guard.py` vérifient le cycle refus, passage puis refus après résolution, la distinction entre l'identifiant d'appel de Codex et la corrélation du registre, et la cohérence entre le filtre publié et le script. Le garde n'inscrit aucune intention lui-même.
+
+Essai sous Windows avec Codex CLI 0.177.1, un projet temporaire de confiance et son fichier `.codex/hooks.json`. Les chemins contenaient des espaces. Un serveur Responses local fournissait les appels d'outils et un serveur MCP inerte simulait la délégation T3. Pour les quatre premiers cas, le banc a désactivé le contrôle de confiance des hooks pour chaque invocation isolée, après vérification du seul hook configuré dans un profil vierge. Aucun réglage de confiance du profil personnel n'a changé.
+
+| Appel proposé au client | Observation |
+|---|---|
+| `spawn_agent` sans intention, arguments vides pour exclure un vrai démarrage | Refus explicite du garde avant traitement des arguments |
+| `mcp__t3_code__delegate_task` sans intention | Refus du garde, aucun appel reçu par le serveur MCP |
+| `mcp__t3_code_direct__delegate_task` avec une autre corrélation | Même refus |
+| Même outil avec la bonne corrélation | Appel reçu par le serveur MCP |
+| Même outil sans intention, projet de confiance mais hook non approuvé | Appel reçu malgré l'absence d'intention |
+
+Un second essai a repris le filtre publié et le script installé dans le profil Codex. Le moteur `rc_state.py` a ajouté puis résolu une intention dans une vague de test. Trois invocations isolées de Codex ont présenté la même demande au garde, dans les mêmes conditions de confiance que les quatre premiers cas. Le serveur simulé n'a reçu que la deuxième, pendant que l'intention était en attente. Le contenu du fichier de vague est resté identique avant et après chacun des trois appels.
+
+Les décisions sont observées dans la réponse de l'outil et dans les appels reçus par le serveur simulé. Le code de sortie du client seul ne les distingue pas. Cet essai ne couvre ni l'approbation interactive, ni un vrai serveur T3, ni la création d'un agent réel. Le [contrat des hooks Codex](https://developers.openai.com/codex/hooks/) décrit le contrôle de confiance et les limites de couverture.
+
 ## Skill de démarrage (2 décembre 2026)
 
 `rc-start-project` est un quatrième skill RC : un entretien du commanditaire avant le premier pilotage. Il pose par tours toutes les décisions déjà décidables, chacune avec une réponse conseillée (résultats, scénario d'usage, modèles par rôle, autonomie, nombre d'agents, ressources, conduite), écrit le glossaire et les fiches de décision du projet au fil des réponses, puis, après confirmation, le mandat, l'index du programme (`rc_state.py init`, rôle `onboarding`) et le message de lancement d'un pilote qui reprend le registre par `claim --takeover`. Il ne lance aucun acteur. La méthode d'entretien et les formats de glossaire et de fiche de décision sont adaptés des skills `grilling` et `domain-modeling` de Matt Pocock (MIT, [notice](../THIRD_PARTY_NOTICES.md)) ; aucun fichier n'est repris octet pour octet.

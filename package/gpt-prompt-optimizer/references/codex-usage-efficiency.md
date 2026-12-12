@@ -13,8 +13,10 @@ Compare candidates on the same task:
 - use additional agents only when their independent work can justify coordination cost;
 - stop when the requested result is verified.
 
-Fast mode, pro mode, reasoning effort, and product intelligence labels are distinct controls. Verify support and billing on the actual surface before recommending changes. A recommendation is not authorization to spend or change account configuration.
+For GPT-6.3 Astra in Codex, inspect the available model picker or CLI and the active profile. Check for per-session or host overrides. A saved default alone cannot establish the effective model, effort or verbosity. [Codex model selection](https://learn.chatgpt.com/docs/models) · [Configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
+
+Tune the right control. Reasoning effort affects problem solving. Verbosity affects the amount of explanation. If the client and model honor `model_verbosity`, compare the current setting against one alternative on a short answer and a detailed report. In either case specify the facts the reader needs. Keep API-only fields such as `text.verbosity` out of Codex settings.
 
 For long tasks, document the scope ceiling and acceptance evidence. Add a numeric call, time, or cost budget when it is known or genuinely needed. Do not invent an available subscription balance or force an arbitrary three-cycle cap.
 
-For Astra 6.2 and Sol 6.2, check current model selection, plan-specific modes and accounting in [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex).
+Verify plan-specific modes and accounting in [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex). Compare persistent mode only for tasks with a verifiable goal and enough authorized time and budget. Do not enable it, a faster tier or a paid run on the strength of a prompt-rewrite request.

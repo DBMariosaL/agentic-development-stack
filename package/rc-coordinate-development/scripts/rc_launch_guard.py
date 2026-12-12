@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: refuse an actor launch that the RC registry does not announce.
+"""Codex and Claude Code PreToolUse hook: refuse launches missing from the RC registry.
 
     python rc_launch_guard.py PATH/program.json     (hook event as JSON on standard input)
 
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 CLOSED_WAVE = {'completed', 'completed_partial', 'failed', 'stopped'}
-NATIVE_TOOLS = {'Agent', 'Task'}
+LAUNCH_TOOLS = {'Agent', 'Task', 'spawn_agent', 'delegate_task'}
 RELAY = 'relais en cours'
 
 
@@ -39,10 +39,12 @@ def relay_announced(milestone, request_id):
 
 def decide(event, program_path):
     """Reason of the refusal, or None. Raises on anything it cannot read."""
+    if event.get('hook_event_name', 'PreToolUse') != 'PreToolUse':
+        return None
     if event.get('agent_id') is not None:
         return None  # a subagent's own delegation is not the pilot's registry
     tool = typed(event['tool_name'], str)
-    if tool not in NATIVE_TOOLS and not tool.endswith('__delegate_task'):
+    if tool not in LAUNCH_TOOLS and not tool.endswith('__delegate_task'):
         return None
     program = load(program_path)
     if program['status'] != 'active':

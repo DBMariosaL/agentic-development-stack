@@ -1,6 +1,7 @@
 """Tests for rc_launch_guard.py; the registry and the intents come from the rc_state.py fixtures."""
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -31,6 +32,38 @@ class LaunchGuardTests(state.Base):
     def intent(self, action, correlation, *more):
         self.ok('intent', self.wave_path, action, '--actor', state.OWNER,
                 '--expect-revision', self.rev(self.wave_path), '--correlation', correlation, *more)
+
+    def test_codex_native_launch_follows_intent_lifecycle(self):
+        event = {'hook_event_name': 'PreToolUse', 'tool_name': 'spawn_agent',
+                 'tool_input': {'task_name': 'review', 'message': 'inspect A'},
+                 'tool_use_id': 'call_1', 'session_id': 'pilot', 'turn_id': 'turn_1'}
+        self.assertIn('no pending launch intent', self.guard(event))
+        self.assertIsNone(self.guard({**event, 'agent_id': 'child'}))
+        self.assertIsNone(self.guard({**event, 'hook_event_name': 'PostToolUse'}))
+        self.intent('add', 'w1/A/review/1', '--op', 'launch', '--target', 'A')
+        self.assertIsNone(self.guard(event))
+        self.intent('resolve', 'w1/A/review/1', '--status', 'absent', '--evidence', 'not launched')
+        self.assertIn('no pending launch intent', self.guard(event))
+
+    def test_codex_delegation_checks_request_id_not_tool_use_id(self):
+        self.intent('add', 'w1/A/review/1', '--op', 'launch', '--target', 'A')
+        for name in ('delegate_task', 'mcp__t3_code__delegate_task', 'mcp__t3_code_direct__delegate_task'):
+            with self.subTest(name=name):
+                event = {'hook_event_name': 'PreToolUse', 'tool_name': name, 'tool_use_id': 'call_1'}
+                self.assertIn('call_1', self.guard({**event, 'tool_input': {'clientRequestId': 'call_1'}}))
+                self.assertIsNone(self.guard({**event, 'tool_input': {'clientRequestId': 'w1/A/review/1'}}))
+
+    def test_documented_hook_filters_the_same_launch_tools_as_the_script(self):
+        host = (GUARD.parent.parent / 'references' / 'host-t3.md').read_text(encoding='utf-8')
+        block = host.split('## Garde de lancement', 1)[1].split('```json', 1)[1].split('```', 1)[0]
+        entry, = json.loads(block)['hooks']['PreToolUse']
+        self.assertIn('rc_launch_guard.py', entry['hooks'][0]['command'])
+        for name in ('spawn_agent', 'Agent', 'Task', DELEGATE, 'delegate_task',
+                     'mcp__t3_code_direct__delegate_task', 'mcp__t3__delegate_task',
+                     'wait_agent', 'send_message', 'mcp__t3_code__task_status', 'TaskGet', 'spawn_agent_extra'):
+            with self.subTest(name=name):
+                matches = re.search(entry['matcher'], name) is not None
+                self.assertEqual(matches, self.guard({'tool_name': name, 'tool_input': {}}) is not None)
 
     def test_launch_is_refused_until_the_engine_records_an_intent_and_again_once_resolved(self):
         self.assertIn(f'intent "{self.wave_path}" add', self.guard(LAUNCH))

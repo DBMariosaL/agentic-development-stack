@@ -35,7 +35,7 @@ rc_update, sha, read_manifest = shared.rc_update, shared.sha, shared.read_manife
 RC, NEW_RC, DEPS, ALL = shared.RC, shared.NEW_RC, shared.DEPS, shared.ALL
 NEW_PKG = shared.NEW_PKG
 # Dépendances dont le paquet courant change des octets livrés par les versions antérieures
-# (lint bilingue et profil GPT-6.2) : une copie précédente intacte est mise à jour.
+# (lint bilingue et révisions de l’optimiseur GPT) : une copie précédente intacte est mise à jour.
 UPDATED = {'gpt-prompt-optimizer', 'claude-opus-prompt-optimizer'}
 
 FROZEN = shared.ROOT / 'tests' / 'fixtures'

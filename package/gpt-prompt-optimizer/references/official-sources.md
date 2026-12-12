@@ -1,20 +1,19 @@
-# Sources for the 6.2 update
+# Sources for GPT-6.3 Astra
 
-Checked on 2026-12-01. Open the source for the relevant product and model when giving time-sensitive advice.
+Research date 2026-12-12. Start with the [OpenAI migration and prompting guide](https://developers.openai.com/api/docs/guides/latest-model). This URL follows the newest release. Check its heading and the specific model card before applying the advice.
 
 | Decision | Primary evidence |
 | --- | --- |
-| Choose an explicit model, or compare candidates where choice is open | [Astra card](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [Sol card](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [model selection](https://developers.openai.com/api/docs/guides/model-selection) |
-| Identify shared guidance, Astra writing tendencies, supported endpoints and migration changes | [GPT-6.2 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra), [release announcement](https://openai.com/index/introducing-gpt-6-2-astra-sol/) |
-| Preserve reasoning history, prefix reuse and instruction placement | [Reasoning](https://developers.openai.com/api/docs/guides/reasoning), [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) |
-| Evaluate actual downstream outcomes on representative cases | [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) |
+| Select a model or retain a pinned target | [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6.2 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) |
+| Configure effort, verbosity, tool access and processing | [Deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist), [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode), [Flex availability](https://developers.openai.com/api/docs/guides/flex-processing) |
+| Consider optional Responses capabilities | [Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning), [audio](https://developers.openai.com/api/docs/guides/audio-understanding), [video](https://developers.openai.com/api/docs/guides/tools-video-understanding) |
+| Preserve history, prefix reuse and instruction placement | [Reasoning](https://developers.openai.com/api/docs/guides/reasoning), [compaction](https://developers.openai.com/api/docs/guides/compaction), [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) |
 | Check tool results, streaming and response contracts | [Async tools](https://developers.openai.com/api/docs/guides/async-tool-calling), [mid-turn steering](https://developers.openai.com/api/docs/guides/steering), [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) |
-| Check a subscription or host setting | [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) |
-
-The release describes vendor evaluations. They establish neither a benefit from this optimizer nor a universal model ranking on a user's workload.
+| Check what the host actually supports | [Codex models](https://learn.chatgpt.com/docs/models), [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), [Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) |
+| Compare downstream outcomes on representative cases | [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) |
 
 ## Refreshing the skill
 
-Verify both model IDs and the exact release guide. Identify which earlier workarounds still address observed failures. Update [current-model.md](current-model.md) for prompt decisions and [model-configuration.md](model-configuration.md) for API behavior. Keep explicit older targets usable.
+Verify model IDs and product-specific settings. Recheck any conflict between a checklist and a feature guide against the target client and endpoint. Update [current-model.md](current-model.md) for prompt decisions, [model-configuration.md](model-configuration.md) for API behavior and [validation-cases.md](validation-cases.md) for changed assumptions.
 
-Run the [evaluation playbook](evaluation-playbook.md) on the model that will consume each generated prompt. Maintain the existing skill name and invocation for callers. Consider separate skills if user intent or required workflows diverge enough to change discovery; a difference in price or one model-specific example alone can be handled within this skill.
+Keep the existing invocation and explicit older targets usable. Follow the [evaluation playbook](evaluation-playbook.md) when runs are authorized. A vendor benchmark cannot establish an improvement from this optimizer on a user's workload.
