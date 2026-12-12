@@ -24,7 +24,7 @@ Les mandats y renvoient au lieu de le recopier. Propose un parallélisme que le 
 
 ## Écrire des mandats autonomes
 
-Prépare autant de mandats que les résultats et dépendances le justifient. Chaque mandat se suffit : l’enfant ne voit ni l’historique du parent ni les fichiers non commités d’un autre worktree. Il porte le contenu du brief défini par la [boucle](../rc-coordinate-development/references/operating-loop.md#3-livrer-juste) et précise :
+Prépare autant de mandats que les résultats et dépendances le justifient. L’enfant ne voit ni l’historique du parent ni les fichiers non commités d’un autre worktree. Chaque mandat reprend le brief de la [boucle](../rc-coordinate-development/references/operating-loop.md#3-livrer-juste), y compris la consigne de lecture progressive elle-même. Donne les chemins et symboles déjà repérés comme pistes à vérifier. Précise aussi :
 
 - inclus et exclus, dossier des fichiers d’appoint et temporaires de l’auteur, scénario utilisateur avancé ou, pour un cycle de jardinage, friction retirée ;
 - réalisation modulaire dans l’architecture existante, ports consommés, livrables, responsable d’intégration ; pour une implémentation, du code et des contrôles effectifs, jamais une interface vide ou une procédure seule ;

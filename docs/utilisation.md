@@ -113,6 +113,12 @@ Les modèles, les ressources et les autorisations sont ceux du mandat inscrit da
 
 Demande au pilote : « Lance `rc_state.py resume` et dis-moi la date du dernier jalon. » Une date vieille de plusieurs heures alors que des agents travaillent est un signal à recouper, pas une preuve : un jalon s'inscrit après une acceptation, et une vague longue peut ne pas en avoir de récent. Demande alors quelles intentions de lancement figurent au registre. `rc_state.py check` ne le voit pas : il vérifie la cohérence du registre, pas son âge, et répond `valid: true` sur un registre arrêté depuis des jours.
 
+### Comment les agents explorent le code
+
+Le pilote et les agents qu’il mandate commencent par les chemins et les symboles connus. Ils filtrent les résultats sur la machine avant de les envoyer au modèle. Les [consignes de lecture progressive](../package/rc-coordinate-development/references/operating-loop.md#3-livrer-juste) donnent un ordre de grandeur, sans couper une preuve pour tenir dans une limite.
+
+Par exemple, pour modifier une règle de positionnement vidéo, l’agent repère d’abord la fonction et ses appels. Il suit ensuite le parcours jusqu’au lecteur et vérifie les tests qui couvrent le retour au début. Si la recherche ne trouve rien, il vérifie le périmètre et essaie d’autres termes. Une revue intégrale reste intégrale, même si l’agent lit le code par morceaux.
+
 ### Ne fais pas sonder les agents
 
 La fin d'un agent délégué réveille déjà le pilote. Un contrôle toutes les dix minutes réveille le pilote pour rien et consomme du quota. Pour un long programme, autorise dans le mandat une reprise périodique par tâche planifiée, à trente minutes ou plus ([hôte T3 Code](../package/rc-coordinate-development/references/host-t3.md)).

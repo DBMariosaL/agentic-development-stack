@@ -258,8 +258,8 @@
     },
     {
       "path": "rc-coordinate-development/SKILL.md",
-      "sha256": "f0a7eb5db38ba2d74bdf9b737bfd024f318ab95b1f078709a46a7c3eb56a94d1",
-      "bytes": 3833
+      "sha256": "6a1e28e65036956640e2070d97d31129af27daed963c958e92e7c35d2c83ee82",
+      "bytes": 3734
     },
     {
       "path": "rc-coordinate-development/agents/openai.yaml",
@@ -283,8 +283,8 @@
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
-      "sha256": "333014a110cb5e8b040f93d77da8ce49b2153722f6ba53c33ec02c1e45fa7942",
-      "bytes": 14980
+      "sha256": "0499beaa7759674c90218e71b48ed0a8868605878ebcf7fea2b8a8ce2dfdc3d6",
+      "bytes": 15247
     },
     {
       "path": "rc-coordinate-development/references/program-contract.md",
@@ -328,8 +328,8 @@
     },
     {
       "path": "rc-prepare-socle-prompts/SKILL.md",
-      "sha256": "8125b341469497238561632e77572244b3f095f8ee8dd523fa78c754485fe3f9",
-      "bytes": 8183
+      "sha256": "858aa5f0e58a2ae05824c082002796bd2714703aa557e3751c403f27fe238d87",
+      "bytes": 8285
     },
     {
       "path": "rc-prepare-socle-prompts/agents/openai.yaml",
@@ -397,5 +397,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "377f3d234f7bc023484dbafe60288e313ea5759051775c4b97ff77b91ca53a13"
+  "digest": "47cccba4da5c112150134615779a988da20e586d36f065bd972e357b592a8208"
 }

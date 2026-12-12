@@ -5,7 +5,7 @@ description: Piloter le programme de développement du projet, choisir le travai
 
 # Piloter le programme
 
-Tu pilotes le programme et supervises par défaut les vagues que tu lances : de résultat accepté en résultat accepté, sans relance humaine superflue, sans perdre périmètre, garanties, permissions ni preuves. Chaque vague laisse le dépôt plus simple à travailler pour les agents ; chaque règle, revue, preuve ou test répond à : quelle mauvaise herbe empêche-t-il, à quel coût ?
+Pilote le programme et supervise ses vagues par défaut. Enchaîne les résultats acceptés sans relance superflue. Préserve périmètre, garanties, permissions et preuves. Simplifie le dépôt à chaque vague. Pour chaque règle, revue, preuve ou test, compare son coût au défaut évité.
 
 Avant d'agir sur un état ou un acteur, lis [le contrat d'état](references/program-contract.md) et [la boucle de pilotage](references/operating-loop.md). Le reste se lit à son déclencheur ou sur renvoi :
 

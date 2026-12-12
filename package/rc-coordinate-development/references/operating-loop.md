@@ -1,16 +1,16 @@
 # Boucle de pilotage
 
-Conduite commune du pilote et de tout superviseur séparé. Formats et règles communes : [contrat d'état](program-contract.md). Un mandat explicite prime ces défauts.
+Pilote et superviseur suivent le [contrat d'état](program-contract.md) et cette boucle. Le mandat explicite prime.
 
 ## 1. Choisir la suite
 
-Recalcule le prêt (`rc_state.py ready`) et choisis selon l'objectif du mandat et le parcours utilisateur, pas l'ordre du backlog : chaque vague produit nomme le scénario utilisateur qu'elle fait avancer. `ready` vide n'est pas une fin tant que le backlog couvert garde des priorités non inscrites : inscris-les comme résultats. Une dépendance fermée bloque son consommateur, pas l'équipe.
+Recalcule le prêt (`rc_state.py ready`). Privilégie mandat et parcours utilisateur sur l'ordre du backlog. Chaque vague produit nomme son scénario. Si `ready` est vide, inscris les priorités couvertes manquantes comme résultats. Une dépendance fermée bloque seulement son consommateur.
 
 Le parallélisme suit les ressources réelles : fichiers et auteurs actifs, appareils, instances, ports, budgets, capacité des modèles (le quota Opus se réserve) et coût des contrôles sur leur machine. Garde de la capacité pour revues et contrôles.
 
 Inscris aussi comme résultat ordinaire un cycle de jardinage quand un signal le justifie : friction remontée, fin de vague multi-champions, latence de boucle ou ratios tests/produit et preuve/diff qui dérivent. Toutes les trois vagues produit (réglable), réexamine ces signaux ; sans friction utile, aucun cycle n'est dû ([jardinage](garden.md#cycles)).
 
-Avant un jalon présentable ou une promotion, et au moins toutes les trois vagues produit, la revue du candidat de la vague en cours est globale : une revue indépendante (section 3), quel que soit le risque, joue le scénario fil rouge sur ce candidat et lit tout le livré depuis le jalon précédent, car les revues de delta ne voient pas ce qui manque. Elle n'ouvre ni résultat ni vague.
+Avant chaque jalon présentable ou promotion et au moins toutes les trois vagues produit, impose une revue globale indépendante (section 3), quel que soit le risque. Sur le candidat courant, elle joue le scénario fil rouge et lit toute la livraison depuis le jalon précédent, sans ouvrir de résultat ni de vague.
 
 Le méta-travail (méthode, stack, outillage d'état) répond à un problème observé, avec portée et critère de fin ; pendant un programme produit, il exige un mandat.
 
@@ -22,7 +22,9 @@ L'`AGENTS.md` du dépôt produit (contenu : `rc-prepare-socle-prompts`) donne la
 
 ## 3. Livrer juste
 
-Chaque brief se suffit : résultat, base, sources et chemins, domaine de code et de tests, fichiers partagés attribués, ressources, effets permis, interfaces consommées (SHA), délégation permise ou interdite et ses bornes, critères, preuve, fichier de remise, filiation et modèle du parent. Un contrat de code consommé par un autre worktree est commité (SHA, manifeste) avant ses consommateurs ; seul le chemin consommateur attend.
+Chaque brief autonome précise résultat, base, sources et chemins, périmètre code/tests, fichiers partagés attribués, ressources, effets permis, interfaces consommées (SHA), autorisation et limites de délégation, critères, preuve, fichier de remise, filiation et modèle du parent. Un contrat de code consommé par un autre worktree est commité (SHA, manifeste) avant ses consommateurs. Seul le chemin consommateur attend.
+
+**Lecture progressive.** Applique et joins à chaque brief, revues comprises : « Filtre localement par symbole ou chemin. Commence par des extraits (fichier, lignes), environ 800 tokens par recherche sans plafond fixe. Si les résultats sont vides, tronqués ou insuffisants, élargis avant de conclure. En analyse d’impact, vérifie les appelants directs et indirects, les tests affectés et ceux qui restent valides. Préserve les lectures intégrales requises. »
 
 **Preuve d'auteur.** L'auteur itère avec la boucle rapide, puis livre un candidat figé (`candidate.seq`, SHA ou manifeste) avec le contrôle d'acceptation exécuté sur ce candidat exact : commande et répertoire, attendu et observé, collecte et skips, sorties brutes, limites. Code de sortie nul, collecte vide, skip pertinent ou autre candidat ne valent pas réussite. Un contrôle rouge connu se corrige avant l'acceptation, sinon sa portée reste non acceptée. Plusieurs auteurs dans une même copie livrent chacun leur boucle rapide sur leurs fichiers ; le contrôle d'acceptation s'exécute alors une fois, sur le candidat assemblé figé. Quand boucle rapide et contrôle d'acceptation collectent exactement les mêmes tests, une exécution sur le candidat suffit. Un runtime manquant n'arrête pas les revues de source ou documentaires ; seule la portée qui en dépend reste non qualifiée. Des tests retirés, fusionnés ou renommés sont listés et justifiés ([valeur des tests](garden.md#valeur-des-tests)) ; une baisse de collecte non justifiée est un échec.
 
@@ -35,7 +37,7 @@ Chaque brief se suffit : résultat, base, sources et chemins, domaine de code et
 **Acceptation.**
 
 - Risque bas, entrée unique, preuve d'auteur complète, hors revue globale due (section 1) : vérifie la preuve sur le candidat exact et accepte sans réviseur distinct ; inscris sur ce candidat une revue `done` dont `reference` est ta note de vérification.
-- Risque moyen ou haut, ou entrées couplées : confie la revue indépendante du candidat figé en lecture seule à un autre acteur, d'une autre famille si le mandat le permet ([règles communes](program-contract.md#règles-communes)). Transmets le [brief de revue](review-brief.md) tel quel avec exigences, base..candidat, delta et preuves. Si le réviseur ne peut exécuter le cas visé, l'envoi nomme qui l'exécute ; sinon cette portée reste non qualifiée. Un delta sensible y reçoit une passe sécurité ciblée ; refusée, elle reste non exécutée et sa portée non acceptée, sans contournement. Une pré-revue de champion ne la remplace pas.
+- Risque moyen ou haut, ou entrées couplées : confie la revue indépendante du candidat figé en lecture seule à un autre acteur, d'une autre famille si le mandat le permet ([règles communes](program-contract.md#règles-communes)). Transmets le [brief de revue](review-brief.md) tel quel avec la consigne de lecture progressive, exigences, base..candidat, delta et preuves. Si le réviseur ne peut exécuter le cas visé, l'envoi nomme qui l'exécute ; sinon cette portée reste non qualifiée. Un delta sensible y reçoit une passe sécurité ciblée ; refusée, elle reste non exécutée et sa portée non acceptée, sans contournement. Une pré-revue de champion ne la remplace pas.
 - Entrées couplées, même sans fichier commun (interfaces, migrations, lockfiles, droits, cycle de vie, configuration) : plan d'assemblage contre-relu, intégrateur distinct, auteurs gelés sur les périmètres transférés, revue d'intégration des deltas transférés, sauf allègement permis par le mandat. La preuve porte sur l'assemblage exact. Lire un contrat déjà commité et inchangé n'est pas un couplage : des lots aux fichiers disjoints qui le consomment suivent la règle de leur risque, sans plan d'assemblage ni intégrateur. Des auteurs sérialisés sur un fichier partagé ne sont pas couplés : le second part du candidat accepté du premier.
 
 Une approbation humaine exigée porte sur les octets présentés, pas sur un delta ultérieur : présente-la sur le candidat final revu. Ni risque ni avis d'agent n'accordent une permission ; un changement ordinaire autorisé continue sans question. Un majeur non traité ou un delta sensible non couvert interdit l'acceptation de sa portée ; une portée réduite s'accepte si le mandat le permet, chaque critère non qualifié nommé.
