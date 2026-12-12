@@ -44,8 +44,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "package/rc-coordinate-development/SKILL.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "c6b0f02c7863ed84450d50dee4c15a3eca1a905690d0d10a82839c93776efbd1",
-      "sha256": "6a1e28e65036956640e2070d97d31129af27daed963c958e92e7c35d2c83ee82",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; progressive reading in pilot and delegated missions (2026-12-12)",
+      "sha256": "ba1af2443a64ae3619d15ee9d1e7436daf21040acfd3123ff697e4a67755fc5f",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12)",
       "previous_record": {
         "path": "package/rc-coordinate-development/SKILL.md",
         "source_group": "rc-stack-v10-20261116",
@@ -244,9 +244,9 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "sha256": "cfe3065e0d3dd5e4b25e2004e55921510871f3c77de0a917711763c6f2777a03",
-      "bytes": 14061,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12)",
+      "sha256": "2ea62d25eee154edcf3a4a29eb3036cc818b55da619335aa9eaf9680b3841e29",
+      "bytes": 14062,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12)",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "gpt62-optimizer-20261201",
@@ -1901,8 +1901,8 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "7626abb468b00b6bd8893faef3e75c930bf5b36a04333526e483a7cd40c6f4fe",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12)"
+      "sha256": "70f243624d67e2fbbe0482b27e2e491eb548eaa69272e6109480f8dd5e3d3227",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12)"
     },
     {
       "path": "package/rc-start-project/agents/openai.yaml",
@@ -1917,24 +1917,24 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "534a9227c8b50635a5a590568b15ef4acb52e6ddc58ec70d4230d8e4f0e1b28a",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12)"
+      "sha256": "d72daa9fddacfa7e69cc9c798847e6703cf8cd5aa8cea4564f3b45717edf9820",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12)"
     },
     {
       "path": "package/rc-start-project/references/domain-docs.md",
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "0c539d20295a46fe9148a0df5969805e7741baa61b8ca2dca4ffdedef2c0aee9",
-      "adaptation": "new"
+      "sha256": "d7b740c1b68efef7e1da4085d3e7217d81c6ef861ff09b00c369caecaae52131",
+      "adaptation": "new; project-specific launch guard interview and verified pilot handoff (2026-12-12)"
     },
     {
       "path": "package/rc-start-project/references/mandate-template.md",
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "89c8b5b3ecbaea60d0f42357d5265445d010bdb2066d8a28c775715665bb7400",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12)"
+      "sha256": "c6bfc72358006be113467472ef3fea0a27668e532325ec86bcb1c3e8a4026e16",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12)"
     },
     {
       "path": "docs/historique.md",
@@ -1949,8 +1949,8 @@
       "source_group": "usage-guide-20261202",
       "source": "authored on 2026-12-02 from a field report on a fifteen-day project",
       "source_sha256": null,
-      "sha256": "d3c9f4c2a08afde9a9f92bc2c9aa0f279a1927bd3fd1fcf46b8f189683549e97",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12)"
+      "sha256": "f24950d5c21fefc783aed46bb11315c4af6a64babd2b570b2d2378bf2dc74181",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12)"
     },
     {
       "path": "docs/dependencies.md",
@@ -1990,8 +1990,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "package/rc-coordinate-development/references/host-t3.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
-      "sha256": "27cef84a985647b3c1a4aa25192d5f0f6d22fb5aa4ea303ef6277e82ad28d694",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12)",
+      "sha256": "0f9cccbc13b8be3195e2725222da5cef1e185f07474c1676b3824972bd9dc821",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/host-t3.md",
         "source_group": "rc-stack-v10-20261116",

@@ -27,7 +27,7 @@ Critère de fin : {ce qui doit être vrai pour que le pilote s'arrête}.
 
 - Pilote : {modèle et effort convenus}.
 - Champions : {modèle, ou modèle par nature de lot}.
-- Réviseurs : {modèle et effort convenus}, en lecture seule, distincts des auteurs. {Réserve si auteur et réviseur sont de la même famille, ou règle de diversité convenue.} Contre-revue de ce mandat : {faite par ce modèle, ou non exécutée}.
+- Réviseurs : {modèle et effort convenus}, en lecture seule, distincts des auteurs. {Réserve si auteur et réviseur sont de la même famille, ou règle de diversité convenue.} Contre-revue de ce mandat : {convenue ou non, résultat réel, modèle constaté ou inconnu, réserve éventuelle et effet sur le transfert}.
 - Préparateurs et optimiseurs : {modèle}.
 
 Modèle indisponible : {le dire et attendre, ou substitution autorisée vers ...}.
@@ -49,7 +49,9 @@ Chemins sensibles, revue indépendante quel que soit le lot : {liste, ou « aucu
 - Au plus {n} agents en même temps, {champions et réviseurs ensemble, pilote non compris} ; second niveau : {non, ou oui et compté dans ce plafond}.
 - Ressources exclusives : {éditeur, build, appareil, port, base de données}.
 - Quota et dépense : {plafond, conduite à l'épuisement}.
-- Reprise périodique : {autorisée à {durée} ou non}. Fils de premier niveau : {le pilote ouvre le fil de son successeur au relais, dans le projet du dépôt produit, et aucun autre ; ou le commanditaire les ouvre}.
+- Reprise périodique : {autorisée à telle cadence ou non}.
+- Premier fil du pilote : {le commanditaire autorise l'agent d'entretien à l'ouvrir ou l'ouvre lui-même}.
+- Fils de relais : {ouverture par le pilote sortant dans le projet du dépôt produit ou manuelle}.
 
 ## Conduite
 
@@ -57,7 +59,9 @@ Chemins sensibles, revue indépendante quel que soit le lot : {liste, ou « aucu
 - Revue globale : {cadence}, en jouant le scénario d'usage.
 - Fil pilote neuf : {cadence}. Le message de relais dit la suite prévue, ce qui est dû avant elle (revue globale, jardinage) et ce que le pilote sortant a appris et que le registre ne porte pas.
 - Dossier du registre : {chemin}. Dépôt produit : {chemin}.
-- Garde de lancement : {client, installation autorisée ou non, vérification exigée ou non, approbation Codex éventuelle}.
+- Garde de lancement : {client et projet, utilité ou motif de non-application, limites pertinentes}.
+- Installation du garde : {autorisée, refusée, déjà en place ou décision ouverte}. {Approbation Codex nécessaire le cas échéant.}
+- Preuve avant délégation : {exigée ou non, en attente de décision ou sans objet}. {Lancements concernés, responsable du contrôle et condition de reprise.} Essai isolé : {périmètre et coût autorisés, accord à obtenir par le pilote, refusé ou sans objet}.
 - Compte rendu : {langue, forme, moment}.
 
 ## Décisions restées ouvertes
@@ -75,18 +79,20 @@ Glossaire : {chemin ; ou, sans accord d'écriture dans le dépôt produit, les t
 
 ## Message de lancement
 
-Premier message du fil du pilote : tu l'y envoies si tu ouvres ce fil, sinon le commanditaire le colle dans un fil neuf du projet ouvert sur le modèle du pilote.
+Remplis le message après contrôle de l'index. Remplace le paramètre N par la révision de remise, REF par la référence du titulaire de l'entretien et les chemins par les valeurs réelles, en citant les arguments qui contiennent des espaces. Le pilote remplace TA_REFERENCE par la référence de son propre fil.
 
 ```md
 Tu pilotes le développement de {projet} avec le skill `rc-coordinate-development`. Charge-le maintenant, puis lis l'annexe de l'hôte qu'il référence.
 
-Le mandat est dans {chemin du mandat} et le registre du programme dans {chemin de l'index}. Ils ont été écrits par l'entretien de démarrage et confirmés par le commanditaire : lis le mandat en entier, il nomme les résultats, les modèles, ce que tu fais sans demander et tes limites.
+Lis en entier le mandat {chemin, SHA-256 final}. L'index {chemin de program.json} a été remis à la révision N par le titulaire `onboarding` de référence REF. Vérifie le chemin et l'empreinte du mandat dans l'index et sur disque.
 
-Reprends le registre avant toute autre action. Lance `rc_state.py resume {chemin de l'index}` et vérifie que son dernier jalon commence par « onboarding terminé : transfert au pilote ». Puis prends-le : `rc_state.py claim {chemin de l'index} --actor TA_REFERENCE --role pilot --expect-revision N --takeover --evidence "transfert consigné par l'onboarding dans last_milestone"`, où TA_REFERENCE est la référence de ton fil et N la révision que `resume` vient de rendre ({révision à la remise}). Traite ensuite les actions que `resume` rend.
+Lance `rc_state.py resume "{chemin de l'index}"`. Avant de prendre le registre, vérifie que la révision vaut encore N, que le titulaire est toujours `onboarding` de référence REF, que le dernier jalon commence par « onboarding terminé : transfert au pilote » et renvoie au mandat validé. En cas d'écart, d'erreur ou d'opération incertaine, rapproche l'état avec le titulaire sans prendre sa place ni lancer d'agent.
+
+Si tout concorde, lance `rc_state.py claim "{chemin de l'index}" --actor TA_REFERENCE --role pilot --expect-revision N --takeover --evidence "transfert consigné par REF dans last_milestone"`. Garde la révision de remise même si une autre apparaît entre-temps. Sur refus, réconcilie sans réessai automatique. Après succès, relance `resume` et traite les actions indiquées.
 
 Le registre est la seule source de vérité sur ce qui est lancé, livré et accepté : le chantier se reprend souvent depuis un fil neuf, et un état tenu dans la conversation est perdu à ce moment-là. Dans une vague, inscris chaque intention de lancement avant l'appel et chaque retour avant de l'interpréter. Pour un relais sans vague ouverte, suis la procédure de relais du pilote dans l'index.
 
-Garde de lancement : {état constaté, approbation éventuelle à obtenir et vérification exigée ou non avant délégation}.
+Garde de lancement : {client, projet, registre visé, configuration constatée, approbation obtenue ou restant à obtenir, preuve disponible ou manquante, décision et périmètre}. Vérifie l'état réel dans ce fil. Si la preuve est exigée, suspends les délégations concernées jusqu'à vérification. Pour tout choix ouvert, respecte les suspensions indiquées au mandat. Pour l'essai isolé, suis l'annexe de l'hôte et respecte {accord précis ou accord à obtenir avant l'essai, refus ou sans objet}. Poursuis le travail indépendant autorisé.
 
 Donne d'abord au commanditaire, d'après la sortie de `resume` et non de mémoire, les résultats prêts et ce que tu comptes lancer.
 ```

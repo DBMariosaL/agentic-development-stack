@@ -47,7 +47,9 @@ Fusionne cette entrée avec les autres hooks, sans doublon ni remplacement d'un 
     "command": "python -I -B \"<scripts>/rc_launch_guard.py\" \"<registre>/program.json\""}]}]}}
 ```
 
-Dans un fil neuf, constate le chargement et vérifie le refus sur un programme d'essai autorisé avant de déclarer le garde opérationnel. Si le mandat l'exige, attends cette preuve avant les lancements concernés. En cas de refus, rapproche le registre du travail réel avant de réessayer. Signale les travaux hors programme sans contourner le garde.
+Pour déclarer le garde opérationnel, vérifie dans un fil neuf le chargement, le registre visé et l'approbation applicable dans le projet cible. Pour chaque mode de délégation utilisé, vérifie aussi le comportement sur un programme d'essai isolé et actif, avec une vague ouverte. Obtiens l'accord pour cet essai inoffensif et son coût avant tout appel. Sans intention en attente, le garde doit refuser l'appel avec le motif « RC launch guard ». Après inscription de l'intention, le même appel doit passer. Après résolution, il doit de nouveau être refusé. Arrête l'essai au premier écart. Un essai ailleurs ne prouve pas le chargement dans le projet cible.
+
+Si le mandat exige cette preuve, suspends les délégations concernées tant qu'elle manque. L'accord d'essai ne couvre que les appels du programme isolé. En cas de refus inattendu, rapproche le registre du travail réel avant de réessayer. Signale les travaux hors programme sans contourner le garde.
 
 Le filtre couvre les créations de sous-agents natifs et les délégations T3 exposées sous ces noms, pas les messages ni les fils de premier niveau. Sans `clientRequestId`, une intention en attente ou un relais annoncé peut couvrir un autre appel. Le garde laisse passer un programme en attente ou clos, un appel marqué par `agent_id` et un registre illisible. Un hôte qui ne transmet pas cet identifiant ne permet pas de distinguer l'enfant du pilote.
 

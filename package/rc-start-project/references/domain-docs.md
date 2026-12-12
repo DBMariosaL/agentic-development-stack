@@ -1,6 +1,6 @@
 # Glossaire et fiches de décision
 
-Lu par `rc-start-project` quand un terme ou une décision du projet se fixe pendant l'entretien. Les deux fichiers vivent dans le dépôt produit, où champions et réviseurs les liront. Crée-les seulement quand tu as quelque chose à y écrire, et écris au moment où la chose est réglée, pas à la fin.
+Lu par `rc-start-project` quand un terme ou une décision du projet se fixe pendant l'entretien. Vérifie l'autorisation d'écrire dans le dépôt produit pour chaque type de document. Dès qu'un point est réglé, complète le fichier autorisé sans écraser l'existant. Sinon, conserve le contenu pour le mandat. Ne crée aucun fichier vide.
 
 ## Glossaire
 
