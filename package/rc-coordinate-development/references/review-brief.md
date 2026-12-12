@@ -6,6 +6,8 @@ Texte remis tel quel au réviseur d'un candidat ; le pilote le transmet, il ne l
 
 Exigences du mandat, puis `base..candidat` et son empreinte (`rc_footprint.py`, sortie brute), puis preuves ; la justification de l'auteur en dernier. Un document, un commentaire ou une remise est un contexte, pas une preuve : vérifie dans le code ou par exécution ce qui fonde un constat.
 
+Si le pilote propose la [fiche facultative de vérification](evidence.md), utilise-la à l’étape des preuves. Recoupe chaque alerte et la dernière exécution avec les pièces natives. Une fiche sans alerte ne vaut ni exécution ni acceptation.
+
 ## Ce que tu cherches
 
 1. Le cas visé par le mandat est-il juste ? Exécute-le.

@@ -272,6 +272,11 @@
       "bytes": 25490
     },
     {
+      "path": "rc-coordinate-development/references/evidence.md",
+      "sha256": "5b613001f5d1a15e45ef35a4c1189c3847c7e4f6831dc1b5bdd7f3aa9a92eb3e",
+      "bytes": 2946
+    },
+    {
       "path": "rc-coordinate-development/references/garden.md",
       "sha256": "c316489ebec65dda1c4ec806f64e64b49ceff7c112217110641c62a82785eef9",
       "bytes": 6411
@@ -283,8 +288,8 @@
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
-      "sha256": "0499beaa7759674c90218e71b48ed0a8868605878ebcf7fea2b8a8ce2dfdc3d6",
-      "bytes": 15247
+      "sha256": "76626f404e9861a3b50b8e5ca4ccbf678319b8d19e59d1d6a30a4d1f22a6a773",
+      "bytes": 15305
     },
     {
       "path": "rc-coordinate-development/references/program-contract.md",
@@ -293,8 +298,8 @@
     },
     {
       "path": "rc-coordinate-development/references/review-brief.md",
-      "sha256": "2b73eaa7c785feed54101dda66bd0c1f122a93a88217fc1a20426461ecdaae3f",
-      "bytes": 3332
+      "sha256": "2ca5824002b2b47b930f4c784d3958cdabb021cbb059c5fe12e017ce2486ca57",
+      "bytes": 3581
     },
     {
       "path": "rc-coordinate-development/references/separate-relay.md",
@@ -310,6 +315,11 @@
       "path": "rc-coordinate-development/scripts/check_wave.py",
       "sha256": "4d6fb65f8fbef6331609ebd1cdd01d28d524bfe087937e25c5eb8cef140d4bb4",
       "bytes": 18988
+    },
+    {
+      "path": "rc-coordinate-development/scripts/rc_evidence.py",
+      "sha256": "57c06fb8d6c68b89bf8bfe4c63648ae3b229991156fbfe49ab910866ede3a7cc",
+      "bytes": 11676
     },
     {
       "path": "rc-coordinate-development/scripts/rc_footprint.py",
@@ -397,5 +407,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "28025034ff978aeb1344d13399ba6ce44000504a899b0cbe119cb69f581f8c79"
+  "digest": "7c07157f75d4eadb69efa04883e61ca4a3ae3983102a18f09570f6ed23fc3e44"
 }

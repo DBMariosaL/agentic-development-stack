@@ -20,7 +20,7 @@ Steps:
               package/: RC files replaced, dependencies untouched, rc-start-project and
               claude-fable-prompt-optimizer installed
   package     tests/package: moved package, missing resources, dependency metadata,
-              vendored scripts, frozen qualification scenarios
+              vendored scripts, evidence cross-checks, frozen qualification scenarios
   footprint   tests/footprint: rc_footprint.py on temporary git repositories
   structure   tools/validate_package.py on the copy's package/ with provenance
 
@@ -71,7 +71,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {'state': 252, 'updater-v7': 30, 'updater-v8': 39, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 36, 'footprint': 20}
+EXPECTED = {'state': 252, 'updater-v7': 30, 'updater-v8': 39, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 47, 'footprint': 20}
 READING = ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md')
 READING_BUDGET = 3986
 # Every step in run order; all_passed requires exactly these results, in this order.

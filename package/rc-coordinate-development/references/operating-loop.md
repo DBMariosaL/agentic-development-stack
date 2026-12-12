@@ -34,7 +34,7 @@ Chaque brief autonome précise résultat, base, sources et chemins, périmètre 
 
 **Pertinence.** Chaque ajout du candidat (code, test, document, commentaire) répond à une exigence du mandat ou à un comportement ou défaut nommé ; ce qui ne répond à rien se retire du candidat, sans justification à sa place. Un écrit que le candidat contredit se corrige ou se supprime avec lui. À risque bas, tu fais cet examen ; au-delà, il revient à la revue indépendante.
 
-**Acceptation.**
+**Acceptation.** [Fiche facultative pour check-summary.json](evidence.md).
 
 - Risque bas, entrée unique, preuve d'auteur complète, hors revue globale due (section 1) : vérifie la preuve sur le candidat exact et accepte sans réviseur distinct ; inscris sur ce candidat une revue `done` dont `reference` est ta note de vérification.
 - Risque moyen ou haut, ou entrées couplées : confie la revue indépendante du candidat figé en lecture seule à un autre acteur, d'une autre famille si le mandat le permet ([règles communes](program-contract.md#règles-communes)). Transmets le [brief de revue](review-brief.md) tel quel avec la consigne de lecture progressive, exigences, base..candidat, delta et preuves. Si le réviseur ne peut exécuter le cas visé, l'envoi nomme qui l'exécute ; sinon cette portée reste non qualifiée. Un delta sensible y reçoit une passe sécurité ciblée ; refusée, elle reste non exécutée et sa portée non acceptée, sans contournement. Une pré-revue de champion ne la remplace pas.

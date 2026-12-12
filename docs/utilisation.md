@@ -121,6 +121,12 @@ Le pilote et les agents qu’il mandate commencent par les chemins et les symbol
 
 Par exemple, pour modifier une règle de positionnement vidéo, l’agent repère d’abord la fonction et ses appels. Il suit ensuite le parcours jusqu’au lecteur et vérifie les tests qui couvrent le retour au début. Si la recherche ne trouve rien, il vérifie le périmètre et essaie d’autres termes. Une revue intégrale reste intégrale, même si l’agent lit le code par morceaux.
 
+### Vérifier les rapports de tests à la demande
+
+Tu peux dire au pilote « Pour cette vague, utilise la fiche de vérification des preuves sur les rapports compatibles. » Sans cette demande, la revue habituelle continue. Aucun réglage global ni changement de registre.
+
+La [fiche du pilote](../package/rc-coordinate-development/references/evidence.md) compare une exécution au candidat attendu, recoupe les journaux et recompte les assertions unitaires. Elle reconnaît deux présentations du contrôle à 22 étapes. Une relance de cinq étapes réussies sur une fusion reste partielle. Si le format diffère, le réviseur lit les pièces directement. Il garde la responsabilité du verdict et vérifie notamment ce qui a été exclu des tests.
+
 ### Ne fais pas sonder les agents
 
 La fin d'un agent délégué réveille déjà le pilote. Un contrôle toutes les dix minutes réveille le pilote pour rien et consomme du quota. Pour un long programme, autorise dans le mandat une reprise périodique par tâche planifiée, à trente minutes ou plus ([hôte T3 Code](../package/rc-coordinate-development/references/host-t3.md)).
