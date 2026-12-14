@@ -1,46 +1,48 @@
 # Gabarit du mandat et du message de lancement
 
-Après confirmation, remplace les champs par les décisions convenues. Supprime les clauses sans objet. Conserve les réponses sans champ dédié sous « Autres décisions ». Écarte tout conseil non accepté.
+Après confirmation, inscris les décisions convenues. Retire clauses sans objet et conseils non acceptés. Conserve les réponses sans champ dédié sous « Autres décisions ».
 
-Trois clauses ne sont jamais « sans objet » : l'arrêt des lancements quand le registre ne reflète plus le travail en cours, la demande nouvelle inscrite avant d'être traitée, et la cadence de la revue globale. Elles viennent d'un programme où le pilote a décroché du registre sans le dire. Elles restent dans le mandat, et ne changent que si le commanditaire en a décidé autrement à une question posée pour elles.
+Conserve impérativement l'arrêt des lancements si le registre décroche, l'inscription préalable des demandes nouvelles et la cadence de revue globale. Seule une réponse explicite du commanditaire à une question dédiée peut modifier chacune de ces clauses.
 
 ## Mandat
 
-À écrire dans le dossier du registre, par exemple sous le nom `mandate.md`.
+Écris par exemple `mandate.md` dans le dossier du registre.
 
 ```md
 # Mandat du programme {projet}
 
-Confirmé par {commanditaire} le {date}, à l'issue de l'entretien de démarrage.
+Confirmé par {commanditaire} le {date}.
 
 ## Résultats visés
 
-{Liste par priorité ; pour chacun : identifiant, résultat observable, dépendances.}
+{Par priorité, identifiant, résultat observable et dépendances.}
 
 Hors périmètre : {liste}.
 
-Scénario d'usage qui peut faire refuser une livraison : {parcours précis}. Il se rejoue sur le produit assemblé {à chaque revue globale, ou avant chaque acceptation de vague si le commanditaire l'a choisi}.
+Parcours pouvant faire refuser la livraison : {scénario précis}, rejoué sur le produit assemblé {à chaque revue globale ou avant chaque acceptation de vague selon accord}.
 
-Critère de fin : {ce qui doit être vrai pour que le pilote s'arrête}.
+Critère de fin : {condition observable}.
+
+Acceptation : {strict par défaut sans assouplissement, seuils explicites ou Alpha}. {En Alpha, suivi non bloquant des gravités 1–2. Un 3 bloque si fréquent ou sans récupération praticable. Sinon, report motivé. Fréquence inconnue à arbitrer avant report. Les 4–5 bloquent toujours.} Droits et contrôles obligatoires inchangés.
 
 ## Modèles
 
 - Pilote : {modèle et effort convenus}.
-- Champions : {modèle et effort convenus par type de lot, ou réglage par défaut explicitement accepté}.
-- Réviseurs : {modèle et effort convenus}, en lecture seule, distincts des auteurs. {Réserve si auteur et réviseur sont de la même famille, ou règle de diversité convenue.} Contre-revue de ce mandat : {convenue ou non, résultat réel, modèle constaté ou inconnu, réserve éventuelle et effet sur le transfert}.
+- Champions : {modèle et effort par type de lot ou défaut explicitement accepté}.
+- Réviseurs : {modèle et effort}, distincts des auteurs, en lecture seule. {Réserve sur famille commune ou diversité convenue.} Contre-revue du mandat : {convenue ou non, résultat réel, modèle constaté ou inconnu, réserve et effet sur le transfert}.
 - Préparateurs et optimiseurs : {modèle}.
 
 Modèle indisponible : {le dire et attendre, ou substitution autorisée vers ...}.
 
 ## Autonomie
 
-Sans demander : {liste}.
+Avance sans nouveau GO jusqu'à {résultat}. {Décisions déléguées et jalons d'information ou d'accord.} Seuls les travaux dépendants attendent. Ne rouvre un constat que sur preuve nouvelle.
 
-Avec accord : {liste}.
+Actions continues : {liste}. Conditionnelles : {actions et prérequis vérifiables}. Réservées : {accords requis}. {Par effet, source, portée, limites et révocations. Pour les revues privées, fournisseur, modèle, canal, données, écriture et budget. Distinguer migrations locales, plage réservée, contrôles finaux et appareils.}
 
-Questions : {groupées, avec recommandation}. Si le registre ne reflète plus le travail en cours, le pilote arrête les lancements, le dit et propose le rattrapage.
+Questions : {groupées avec recommandation}. Si le registre diverge du travail réel, le pilote suspend les lancements, alerte et propose le rattrapage.
 
-Demande nouvelle en cours de vague : {inscrite comme résultat du programme avant d'être traitée}.
+Demande nouvelle en cours de vague : {inscrite comme résultat avant traitement}.
 
 Chemins sensibles, revue indépendante quel que soit le lot : {liste, ou « aucun »}.
 
@@ -50,14 +52,14 @@ Chemins sensibles, revue indépendante quel que soit le lot : {liste, ou « aucu
 - Ressources exclusives : {éditeur, build, appareil, port, base de données}.
 - Quota et dépense : {plafond, conduite à l'épuisement}.
 - Reprise périodique : {autorisée à telle cadence ou non}.
-- Premier fil du pilote : {le commanditaire autorise l'agent d'entretien à l'ouvrir ou l'ouvre lui-même}.
-- Fils de relais : {ouverture par le pilote sortant dans le projet du dépôt produit ou manuelle}.
+- Premier fil du pilote : {ouverture autorisée à l'agent d'entretien ou manuelle}.
+- Fils de relais : {ouverture par le sortant dans le projet du dépôt produit ou manuelle}.
 
 ## Conduite
 
 - Supervision : {le pilote, ou superviseur séparé imposé par ...}.
 - Revue globale : {cadence}, en jouant le scénario d'usage.
-- Fil pilote neuf : {cadence}. Le message de relais dit la suite prévue, ce qui est dû avant elle (revue globale, jardinage) et ce que le pilote sortant a appris et que le registre ne porte pas.
+- Fil pilote neuf : {cadence}. Transmets suite, prérequis (revue globale, jardinage), acquis hors registre, accords sourcés, portée, limites et révocations. Ne contourne aucun refus de l'hôte.
 - Dossier du registre : {chemin}. Dépôt produit : {chemin}.
 - Garde de lancement : {client et projet, utilité ou motif de non-application, limites pertinentes}.
 - Installation du garde : {autorisée, refusée, déjà en place ou décision ouverte}. {Approbation Codex nécessaire le cas échéant.}
@@ -70,16 +72,16 @@ Chemins sensibles, revue indépendante quel que soit le lot : {liste, ou « aucu
 
 ## Projet
 
-Glossaire : {chemin ; ou, sans accord d'écriture dans le dépôt produit, les termes fixés et leur définition}. Fiches de décision : {chemin ; ou les décisions fixées et leur raison ; ou « aucune »}.
+Glossaire : {chemin ou définitions sans accord d'écriture}. Fiches de décision : {chemin, décisions motivées ou « aucune »}.
 
 ## Autres décisions
 
-{Réponses convenues qui n'entrent dans aucune rubrique ; ou supprimer.}
+{Réponses restantes ou supprimer.}
 ```
 
 ## Message de lancement
 
-Remplis le message après contrôle de l'index. Remplace le paramètre N par la révision de remise, REF par la référence du titulaire de l'entretien et les chemins par les valeurs réelles, en citant les arguments qui contiennent des espaces. Le pilote remplace TA_REFERENCE par la référence de son propre fil.
+Après contrôle de l'index, insère révision de remise (N), référence du titulaire de l'entretien (REF) et chemins réels. Cite les arguments contenant des espaces. Le pilote remplace TA_REFERENCE par la référence de son fil.
 
 ```md
 Tu pilotes le développement de {projet} avec le skill `rc-coordinate-development`. Charge-le maintenant, puis lis l'annexe de l'hôte qu'il référence.
@@ -90,7 +92,7 @@ Lance `rc_state.py resume "{chemin de l'index}"`. Avant de prendre le registre, 
 
 Si tout concorde, lance `rc_state.py claim "{chemin de l'index}" --actor TA_REFERENCE --role pilot --expect-revision N --takeover --evidence "transfert consigné par REF dans last_milestone"`. Garde la révision de remise même si une autre apparaît entre-temps. Sur refus, réconcilie sans réessai automatique. Après succès, relance `resume` et traite les actions indiquées.
 
-Le registre est la seule source de vérité sur ce qui est lancé, livré et accepté : le chantier se reprend souvent depuis un fil neuf, et un état tenu dans la conversation est perdu à ce moment-là. Dans une vague, inscris chaque intention de lancement avant l'appel et chaque retour avant de l'interpréter. Pour un relais sans vague ouverte, suis la procédure de relais du pilote dans l'index.
+Seul le registre fait foi pour les lancements, livraisons et acceptations. En vague, inscris chaque intention avant l'appel et chaque retour avant interprétation. Sans vague ouverte, suis la procédure de relais dans l'index.
 
 Garde de lancement : {client, projet, registre visé, configuration constatée, approbation obtenue ou restant à obtenir, preuve disponible ou manquante, décision et périmètre}. Vérifie l'état réel dans ce fil. Si la preuve est exigée, suspends les délégations concernées jusqu'à vérification. Pour tout choix ouvert, respecte les suspensions indiquées au mandat. Pour l'essai isolé, suis l'annexe de l'hôte et respecte {accord précis ou accord à obtenir avant l'essai, refus ou sans objet}. Poursuis le travail indépendant autorisé.
 

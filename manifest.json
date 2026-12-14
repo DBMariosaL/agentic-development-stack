@@ -268,8 +268,8 @@
     },
     {
       "path": "rc-coordinate-development/references/engine.md",
-      "sha256": "4508075075c943da9971f3785dea6d3785df00eb18d92354b8d9356d673607c5",
-      "bytes": 24542
+      "sha256": "6348dd33d727e22179b6ee2ec434562f8946f051719241e71b67a795eb5e175e",
+      "bytes": 24484
     },
     {
       "path": "rc-coordinate-development/references/evidence.md",
@@ -278,8 +278,8 @@
     },
     {
       "path": "rc-coordinate-development/references/garden.md",
-      "sha256": "176d895d2973e565feb027f2ac530e5692c9ec595d5d0cd70f767b20ac007d9a",
-      "bytes": 6362
+      "sha256": "ae81f1f31992dfcbf53070f2f9c2fc166103b4733af4ca18ec37851d61fb89c3",
+      "bytes": 6174
     },
     {
       "path": "rc-coordinate-development/references/host-t3.md",
@@ -288,18 +288,18 @@
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
-      "sha256": "c1b0a2a0efcc35b3cf577206cd763494951939f4eb6163b5d5ba0af4f5a217d3",
-      "bytes": 14756
+      "sha256": "fd2e19076c8351117997233222bfe5600b5726f347335d8a14ce2ba0d53cc5a0",
+      "bytes": 14148
     },
     {
       "path": "rc-coordinate-development/references/program-contract.md",
-      "sha256": "a21bb23bcbc2c1d94050e26683888a193809c89c71dd93c413226c6f1d4aa25b",
-      "bytes": 8463
+      "sha256": "cfce327bb6a1c3e28333853d2bd5639a2401fe9cd03d898ec7ea68b128f05211",
+      "bytes": 8287
     },
     {
       "path": "rc-coordinate-development/references/review-brief.md",
-      "sha256": "dbf06af26774cbd37578e9632b5ae29e59fe555e3276f7f10c92123592058301",
-      "bytes": 3526
+      "sha256": "429e02502007cdfd669de6cf33b9a4e25c755dc806b145e354b8a57a375c1d46",
+      "bytes": 3283
     },
     {
       "path": "rc-coordinate-development/references/separate-relay.md",
@@ -308,8 +308,8 @@
     },
     {
       "path": "rc-coordinate-development/references/test-review-brief.md",
-      "sha256": "57e291873a8ba15b6deca21ab0daa651ab8bcb0b10a4f6abe529ad166a980163",
-      "bytes": 3049
+      "sha256": "763f71795a556c8f1d2d01ff59d42cb065b3c3bb57bc12da2788609b3a7bc3eb",
+      "bytes": 2373
     },
     {
       "path": "rc-coordinate-development/scripts/check_wave.py",
@@ -338,8 +338,8 @@
     },
     {
       "path": "rc-prepare-socle-prompts/SKILL.md",
-      "sha256": "858aa5f0e58a2ae05824c082002796bd2714703aa557e3751c403f27fe238d87",
-      "bytes": 8285
+      "sha256": "c823fb0262c9d80e9f22395b84cad66813687993c3298006bd661aa6068886cb",
+      "bytes": 7831
     },
     {
       "path": "rc-prepare-socle-prompts/agents/openai.yaml",
@@ -358,13 +358,13 @@
     },
     {
       "path": "rc-prepare-supervisor/references/supervisor-template.md",
-      "sha256": "16d473fa6afab2b77e56c5cc1f004f6690fafd4247ba12106b39b2ef81821b14",
-      "bytes": 3479
+      "sha256": "5a7325fcb975ef990d77fec5ea9fe1853b5a1ce808bfb1682b7534524f130d34",
+      "bytes": 3281
     },
     {
       "path": "rc-start-project/SKILL.md",
-      "sha256": "43b29ba9b98eaaa9e2cbb571ecac025459ff4c30fd3b4b41f2dfdfb4850459a9",
-      "bytes": 9040
+      "sha256": "2b225b1f892f80ae149d73aa5d023fa09d66c8535936d90e5467d557a99151e6",
+      "bytes": 8872
     },
     {
       "path": "rc-start-project/agents/openai.yaml",
@@ -373,8 +373,8 @@
     },
     {
       "path": "rc-start-project/references/decisions.md",
-      "sha256": "16f23110fa8f1072e1f8b20bedbf13fe0e86098ab950dc3037ea9970ba65b7e2",
-      "bytes": 10071
+      "sha256": "be580cdd4eb12d1bc50ca4546bcc856b86e53a4d6ca261a8e19505d023e4ee49",
+      "bytes": 9959
     },
     {
       "path": "rc-start-project/references/domain-docs.md",
@@ -383,8 +383,8 @@
     },
     {
       "path": "rc-start-project/references/mandate-template.md",
-      "sha256": "70541921236ca75bb1feb78fc3cc7190cc87d325ecfddb8a8c145b6eb6434ab7",
-      "bytes": 6974
+      "sha256": "e192bc6f3ff1a08f6e0b8ac749c841ed9a7c222fb77e5267e059c64d5d3ec992",
+      "bytes": 6946
     },
     {
       "path": "unslop/SKILL.md",
@@ -407,5 +407,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "3ae5bcd5bb75b233f800e583e03a62a15d5404f97ad96fe3905d546f778383db"
+  "digest": "4b3a44a4e45ef0afe151c985f377beeef4cc6528db9c3983538babe976d15dc9"
 }

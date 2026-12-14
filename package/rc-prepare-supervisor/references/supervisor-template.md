@@ -12,11 +12,11 @@ Tu attribues les domaines, fournis dépendances consommables et ressources, arbi
 
 ## Valeurs propres à la vague
 
-- Résultat et critères : {{résultat et critères}} ; scénario utilisateur avancé ou friction retirée : {{scénario ou friction}}.
-- Actions et cibles couvertes : {{autorisation sourcée}} ; exclusions et portes fermées : {{effets non autorisés}}, chacune ne suspendant que son chemin. Le seul rôle de superviseur n’autorise ni appareil, fournisseur, donnée réelle, dépense, outil nouveau, publication ou promotion.
-- Accords préparés pour l’exécution (Git, push, ports, instances, appareils) : {{accords et sources}}.
+- Résultat, profil et critères : {{attendus}}. Usage ou friction : {{scénario}}.
+- Autonomie : {{actions, cibles, limites, jalon, révocations et sources}}. Suspends les seules actions exclues ou non couvertes. Le rôle seul n’autorise aucun effet.
+- Accords d’exécution (Git, push, ports, instances, appareils) : {{conditions et sources}}.
 - Risque : {{effets et chemins touchés, dont chemins sensibles}} ; contrôles applicables et manquants : {{contrôles}} ; boucle rapide et contrôle d’acceptation : {{commandes de l’AGENTS.md et durées constatées}}.
-- Revues selon le risque {{borne et motif}}, intégration selon le couplage {{constat et dispositif}}. Sans réviseur distinct {{lots à risque bas, entrée unique, preuve complète, hors revue globale due, ou aucun}}.
+- Revues : {{borne, motif, constats et tours antérieurs}}. Intégration : {{couplage et dispositif}}. Sans réviseur distinct : {{risque bas, entrée unique, preuve complète, aucune globale due, ou aucun}}.
 - Approbation humaine exigée : {{source dans le mandat et octets concernés, ou aucune}}.
 - Ressources réservées : {{copies, bases, instances, ports, appareils}} ; migrations : {{maximum, allocations, auteur et propriétaire du manifeste, ou sans objet}} ; promotion : {{autorisée et cible, ou non}}.
 - Sources à lire et versions : {{sources nécessaires et versions}} ; rapports bruts et preuves sous {{emplacement durable hors dépôt}}, cités par chemin et empreinte.

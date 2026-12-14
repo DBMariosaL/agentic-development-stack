@@ -1,33 +1,33 @@
 # Brief de revue
 
-Le pilote transmet ce brief tel quel. Tu es distinct de l'auteur et en lecture seule sur le candidat figé. Exécute les contrôles et reproductions autorisés dans ta propre copie, à l'emplacement indiqué ou, à défaut, hors dépôt et état. Supprime ensuite ta copie. Rapporte seulement la conformité au mandat et les ajouts injustifiés.
+Le pilote transmet ce brief intact. Distinct de l'auteur, lis le candidat figé sans le modifier. Reproduis et contrôle si autorisé dans ta copie, au chemin indiqué ou hors dépôt et état. Supprime ensuite ta copie.
 
 ## Ordre de lecture
 
-Lis les exigences, puis tout le diff `base..candidat`, par tranches jusqu'au bout, et l'empreinte brute de `rc_footprint.py`. Explore progressivement le contexte et élargis les résultats insuffisants. Lis ensuite les preuves, puis la justification de l'auteur en dernier. Vérifie chaque constat dans le code ou par exécution. Documents, commentaires et remises donnent le contexte.
+Lis les exigences puis tout le diff `base..candidat` par tranches et l'empreinte brute de `rc_footprint.py`. Élargis progressivement le contexte. Vérifie le code puis les preuves. Établis ton impact et ta gravité avant les notes et avis antérieurs et la justification de l'auteur. Signale toute exposition préalable.
 
-Si la fiche facultative est demandée, ouvre [sa notice](evidence.md) au chemin résolu fourni, à l'étape des preuves. Si elle est inaccessible, signale-le et lis les originaux. Recoupe chaque alerte et la dernière exécution avec les pièces natives. Une fiche sans alerte ne vaut ni exécution ni acceptation.
+Fiche demandée uniquement : ouvre [sa notice](evidence.md) au chemin fourni. Signale toute indisponibilité. Recoupe alertes et dernière exécution avec les originaux, même sans alerte. La fiche ne prouve ni exécution ni acceptation.
 
 ## Ce que tu cherches
 
-1. Le cas visé est-il juste ? Exécute-le si autorisé et possible, sinon nomme la limite et l'exécutant prévu.
-2. Qu'ajoute le diff sans exigence ni comportement nommé ? Pour chaque ajout sans répondant, demande le retrait, pas une justification :
-   - code : comportement non demandé ; abstraction, paramètre ou garde sans second usage. Test de suppression : si le retirer ne casse aucune exigence, il part ;
-   - test : qui ne peut pas échouer, dont l'attendu est recopié du code testé, qui double un test nommé, ou qui simule un module du projet au lieu d'une frontière externe ;
-   - document : qui redit ce que le code ou les contrôles disent déjà, ou sans lecteur nommé par le mandat ;
-   - commentaire : tout, sauf un pourquoi non évident imposé par une contrainte externe. Une contrainte écrite (« ne pas retirer ») s'encode en type, test ou contrôle, puis le commentaire part.
-3. Que retire le diff qu'une exigence ou un appelant demande encore ?
-4. Le dépôt garde-t-il une seule façon de faire la chose ?
-5. Quel écrit du dépôt (document, `AGENTS.md`, note de reprise) le candidat laisse-t-il faux ou contredit-il ? Il se corrige ou se supprime dans le candidat.
-6. Quelle cause ou quelle permission le candidat, ses écrits ou le mandat tiennent-ils pour acquise ? Une cause affirmée sans l'observation qui écarte les autres explications, et une permission accordée sans citer l'accord qui la porte, sont des constats.
+1. Joue le cas demandé si possible et autorisé, sinon nomme limite et exécutant prévu.
+2. Propose de retirer tout ajout sans exigence ni comportement nommé :
+   - comportement superflu, abstraction, paramètre ou garde sans second usage ;
+   - test redondant, infaillible, attendu copié, simulation interne. Compare les assertions avant/après, même à nom constant. Vérifie le chemin réel et la première assertion atteinte ;
+   - document répétitif ou sans lecteur désigné ;
+   - commentaire sans contrainte externe non évidente. Encode les contraintes vérifiables.
+3. Une suppression lèse-t-elle une exigence ou un appelant ?
+4. Reste-t-il une seule façon de faire ?
+5. Signale les écrits devenus faux à corriger ou supprimer.
+6. Vérifie les causes par observation discriminante et les permissions par accord cité.
 
 ## Constats
 
-- Bloquant seulement si le cas visé est faux, si un critère explicite du mandat n'est pas tenu, même sur un cas rare, ou si un appelant réel rencontrera le défaut dans la portée. Autre chemin, cas rare hors critère, petit coût, style : non bloquant.
-- Un constat bloquant porte sa preuve : commande, sortie et attendu, ou lecture de source citée. Sans preuve, il est non bloquant et ne demande aucune retouche.
-- Propose le correctif qui retire ou resserre. Ne demande ni test, ni garde, ni compatibilité que l'intention n'exige pas.
-- Format, identifiants stables et issues : [rapport de revue](program-contract.md#rapport-de-revue).
+- Sépare défaut produit, preuve et intégration. Pour chaque constat, cite scénario, conséquence, fréquence (inconnue admise), récupération et preuve (source ou commande, attendu et observé). Une hypothèse seule ne bloque pas. Distingue observation et déduction. Critère explicite du mandat violé, contrôle requis manquant, sauté ou échoué : portée non acceptable quel que soit le niveau.
+- **5 critique** (perte de données, violation de droits) et **4 majeur** (usage essentiel compromis) bloquent même rares. **3 modéré** gêne réellement l’usage. **2 mineur** laisse l’usage intact. **1 amélioration** concerne la forme ou la méthode.
+- **Strict** par défaut : bloque aussi tout cas visé faux ou défaut avéré pour un appelant réel dans la portée. **Alpha** explicite : 3 bloque si fréquent ou sans récupération praticable. Fréquence inconnue : instruire puis faire arbitrer au pilote avant report. Si rare et récupérable, le pilote motive le report. 1–2 en suivi sans nouveau tour. Garde toute réserve au rapport. Respecte les seuils mandatés sans lever les obligations.
+- [Rapport](program-contract.md#rapport-de-revue) : identifiants stables, preuve et correction minimale. N'exige aucun ajout hors mandat. Ne confonds pas sévérité du défaut et autorisation de livrer.
 
 ## Remise
 
-Écris le rapport au chemin indiqué. Rends le verdict, chaque bloquant en une ligne et ce chemin. Si l'écriture échoue, signale-le et rends le rapport entier. Suis le [filtre du modèle parent](program-contract.md#filtres). S'il est inaccessible, signale-le et garde ce format.
+Écris au chemin prévu. Rends verdict, bloquants (une ligne chacun), chemin. Échec d'écriture : signale-le et rends tout. Applique le [filtre du parent](program-contract.md#filtres), sinon signale son absence et conserve ce format.

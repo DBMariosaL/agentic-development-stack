@@ -1,10 +1,10 @@
 # Contrat d'état — programme et vagues
 
-Formats et règles communes aux quatre skills RC ; le lire ne lance rien. Conduite : [boucle de pilotage](operating-loop.md).
+Contrat commun aux quatre skills RC. [Conduite](operating-loop.md). La lecture ne lance rien.
 
 ## Outil
 
-Toute création ou modification d'état passe par [rc_state.py](../scripts/rc_state.py) (`--help`, exemples compris), jamais par un script ad hoc ni à la main. Il contrôle titulaire, révision, verrous et déclarations, sans certifier autorité, revue ni exécution. `init` crée un index ou une vague détachée à la révision 0 avec titulaire ; `init --template program|wave` donne les types. `--expect-revision` est la révision lue pour décider ; une relecture automatique désarme ce contrôle. `ready` donne le travail prêt et les conflits de ressources déclarées, y compris entre vagues admises ; `resume`, les actions de reprise. Un refus se corrige à sa cause, sans contournement ; une suite de commandes s'arrête au premier refus, et aucun lancement ne suit une porte non constatée ; sorties détaillées et refus inexpliqués : [moteur](engine.md). [rc_footprint.py](../scripts/rc_footprint.py) mesure l'empreinte d'un candidat et sort des signaux d'examen ; il n'accepte ni ne refuse rien.
+Modifie l'état uniquement via [rc_state.py](../scripts/rc_state.py) (`--help`, exemples). Il contrôle titulaire, révision, verrous et déclarations, sans certifier autorité, revue ni exécution. `init` crée index ou vague détachée à révision 0 avec titulaire. Types : `init --template program|wave`. Passe à `--expect-revision` la révision ayant fondé ta décision, jamais une relecture automatique. `ready` indique travail prêt et conflits déclarés entre ressources, même entre vagues admises. `resume` guide la reprise. Au premier refus, arrête la séquence, corrige la cause sans contournement. Vérifie les prérequis avant lancement. Détails et refus inexpliqués : [moteur](engine.md). [rc_footprint.py](../scripts/rc_footprint.py) mesure sans décider.
 
 ## Fichiers et propriétaires
 
@@ -20,7 +20,7 @@ Le dossier de vague (`wave.json`, mandats sous `socles/`, raccord commun, `super
 
 ## `program.json`
 
-Copie la liste `skills_consumed` de `rc_state.py fingerprint NOM ...` pour les skills chargés. Elle identifie les fichiers, sans prouver leur lecture. Une `closure` précise source et reste, ou cause et reprise.
+`skills_consumed` vient de `rc_state.py fingerprint NOM ...` (fichiers, lecture non attestée). `closure` cite source et reste ou cause et reprise. Accord modifié : garde l'original, indique dans `mandate` le chemin de la version sourcée dans le dossier du programme et son SHA-256. Répercute ses limites dans `authorization` et les briefs concernés.
 
 **Prêt** : résultat `pending`, dépendances `accepted`, `waiting_on` nul, aucune décision qui le suspend. Une consommation partielle passe par un résultat distinct. Un résultat s'accepte à la clôture de sa vague, ou hors vague avec une `closure` sourcée : un résultat à accepter avant d'autres (contrat consommé, premier de lots sérialisés) a sa propre vague. Un découpage erroné se corrige sans supprimer : le résultat superflu se clôt `abandoned` avec sa source, les nouveaux s'ajoutent.
 
@@ -40,7 +40,7 @@ Phases terminales. `completed` et `completed_partial` exigent le manifeste local
 
 ## Rapport de revue
 
-`reviews.reference` désigne le rapport, que `disposition` résume sans remplacer. Chaque constat donne un identifiant stable entre tours, le candidat visé, le scénario et sa conséquence ; son origine (`introduit`, `préexistant` mais dans la portée si le delta l'expose ou l'aggrave, `inconnu`) ; son effet (`bloquant` pour une portée nommée, ou `non bloquant`) ; son issue et sa preuve :
+`reviews.reference` pointe au rapport résumé par `disposition`. Par problème : ID stable, scénario et invariant, historique par `candidate.seq` (persistant, variante, corrigé ou régression liée), impact, gravité motivée selon profil, origine (`introduit`, `préexistant` si exposé ou aggravé, `inconnu`), effet (`bloquant` sur portée nommée ou `non bloquant`), preuve et issue :
 
 - `corrigé` : preuve sur le nouveau candidat ;
 - `faux positif` ou `intentionnel` : réfutation, ou contrat et décision cités, sans toucher le code sain ; intentionnel ne veut pas dire sûr ;
@@ -48,7 +48,7 @@ Phases terminales. `completed` et `completed_partial` exigent le manifeste local
 - `reporté` : responsable, portée, suivi, autorité si le risque l'exige ;
 - `ouvert`.
 
-Un constat `ouvert` et `bloquant` interdit l'acceptation de sa portée, quels que soient notes, votes ou tours. Un constat disposé revient seulement avec une preuve nouvelle ; un non bloquant n'impose aucune retouche hors portée.
+Un bloquant ouvert interdit d'accepter sa portée, quels que soient votes ou tours. Réouverture sur preuve nouvelle seulement. Aucune retouche hors portée pour un non bloquant.
 
 ## Règles communes
 

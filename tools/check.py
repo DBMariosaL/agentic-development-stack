@@ -71,10 +71,10 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {'state': 258, 'updater-v7': 30, 'updater-v8': 39, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 48, 'footprint': 20}
+EXPECTED = {'state': 258, 'updater-v7': 30, 'updater-v8': 39, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 50, 'footprint': 20}
 READING = ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md')
-READING_BUDGET = 3986
-T3_READING_BUDGET = 1314
+READING_BUDGET = 3830
+T3_READING_BUDGET = 1234
 # Every step in run order; all_passed requires exactly these results, in this order.
 STEPS = list(EXPECTED) + ['structure']
 # Skips accepted only off Windows (NTFS junction tests), as Class.method; none is accepted on Windows.

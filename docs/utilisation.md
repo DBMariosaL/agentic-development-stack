@@ -44,6 +44,14 @@ C'est le chemin normal, et le pilote le sait : appelé sur un projet sans mandat
 
 Le reste de ce guide sert à relire ce que l'entretien a produit, ou à écrire le mandat à la main.
 
+### Jusqu’où le pilote avance seul
+
+Fixe le résultat à atteindre sans nouveau feu vert, les décisions déléguées et les actions qui exigent encore ton accord. Par exemple, tu peux autoriser les compilations locales jusqu’à la démonstration et réserver l’installation sur téléphone. Le pilote transmet les accords, leurs limites et leurs révocations à son successeur. Si l’outil exige ta confirmation directe, seul le travail concerné attend.
+
+Le [barème de revue](../package/rc-coordinate-development/references/review-brief.md#constats) reste strict sans choix explicite. En Alpha, les niveaux 1 et 2 restent au suivi. Le niveau 3 bloque si le cas est fréquent ou si l’utilisateur ne peut pas reprendre son travail. Le pilote doit éclaircir une fréquence inconnue avant de reporter le défaut. Les niveaux 4 et 5 bloquent même les cas rares. Les contrôles exigés restent obligatoires.
+
+Après deux retours sur le même problème, le pilote doit changer d’approche avant de recommencer. Avant d’ajouter des tests, l’auteur vérifie ce que les tests existants demandent réellement. Un bouton peut rester bloqué alors que tous les tests passent si l’un d’eux exige ce blocage à tort.
+
 ## Écrire le mandat à la main
 
 Le pilote a besoin de quatre choses que le skill ne peut pas deviner : les résultats attendus, ce qu'il peut faire sans demander, les ressources disponibles et le critère de fin.

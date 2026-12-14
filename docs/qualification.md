@@ -6,7 +6,9 @@ Les scénarios locaux de [remise](../tests/state/test_rc_handover.py) exercent l
 
 Les [essais du garde](../tests/state/test_rc_launch_guard.py) simulent les appels et utilisent le moteur pour la prise de propriété et les intentions. La reprise d'un superviseur et la fin d'un relais y sont observables sans lancer d'agents. L'approbation et le chargement dans les clients, les reçus réels et la reprise sur mandat manuel restent à qualifier.
 
-La [fiche facultative](../tests/package/test_rc_evidence.py) est éprouvée sur des archives synthétiques du plan de 22 étapes. Elle ne certifie ni exécution ni couverture. La [lecture progressive](../tests/package/test_package_v8.py) conserve la lecture intégrale du diff. Le contrôle impose séparément 3 986 mots au tronc commun et 1 314 à l'annexe T3. Il mesure des textes, pas la consommation d'une session.
+La [fiche facultative](../tests/package/test_rc_evidence.py) est éprouvée sur des archives synthétiques du plan de 22 étapes. Elle ne certifie ni exécution ni couverture. La [lecture progressive](../tests/package/test_package_v8.py) conserve la lecture intégrale du diff. Le contrôle impose séparément 3 830 mots au tronc commun et 1 234 à l'annexe T3. Il mesure des textes, pas la consommation d'une session.
+
+Les tests du paquet plafonnent aussi les lectures de démarrage, de préparation et de revue. Ils vérifient la transmission des règles de gravité, d'autonomie, de suivi des corrections et de pertinence des tests. Le moteur ne juge ni la gravité ni la répétition d'un défaut. Pour vérifier l'effet en situation, faire relire les mêmes candidats avec et sans profil Alpha, sans notes préalables. Inclure une perte de droits rare, un défaut récupérable, un contrôle omis et un test vert à l'attendu faux. Vérifier aussi sur un relais que le pilote conserve un accord applicable et arrête l'effet révoqué. Ces essais comportementaux restent à faire.
 
 ## Pilote GPT-6.3 Astra et revue Claude Fable 5.2 (12 décembre 2026)
 

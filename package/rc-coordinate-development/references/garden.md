@@ -16,13 +16,13 @@ Deux cycles consécutifs sans changement accepté rendent leur budget au produit
 
 ## Valeur des tests
 
-Un test protège un comportement ou un défaut nommé.
+Avant chaque série, confronte les assertions existantes à la règle métier, même à nom constant. Identifie le défaut distinct, le chemin réel et la première assertion qui doit échouer. Réutilise le test ou regroupe les variantes en table.
 
-- Retire ou fusionne un test seulement si l'obligation qu'il protège disparaît explicitement, ou reste couverte par un test identifié ; prouve-le par une contre-épreuve ciblée, par exemple une mutation ou une casse locale annulée aussitôt, qui fait échouer le test restant ; une contre-épreuve par obligation conservée, pas par test retiré.
-- Liste les identités disparues avec leur justification dans le commit et la remise ; une collecte non vide ne suffit pas. Aucun minimum de tests en cliquet : un cliquet existant devient un contrôle qui échoue sur une collecte vide ou sur une identité disparue sans justification listée ; l'historique vit dans Git, pas dans les commentaires du contrôle.
-- L'attendu d'un test vient d'une source indépendante du code testé ; un test qui ne peut pas échouer se retire. Simule les seules frontières externes, jamais un module du projet. Teste à la jointure la plus haute qui porte le comportement ; un module approfondi remplace les tests de ses anciens morceaux, avec la même contre-épreuve.
+- Retire ou fusionne si l'obligation disparaît explicitement ou si un test nommé la couvre encore. Par obligation conservée, fais échouer ce test par une contre-épreuve ciblée (mutation locale aussitôt annulée, par exemple).
+- Justifie chaque identité disparue dans le commit et la remise. Remplace les minimums de tests par un contrôle refusant collecte vide ou disparition injustifiée. Garde l'historique dans Git.
+- Attendu indépendant du code testé. Retire les tests infaillibles. Simule uniquement les frontières externes. Teste à la jointure la plus haute portant le comportement. Remplace les tests des anciens morceaux d'un module regroupé avec la même contre-épreuve.
 - N'affaiblis jamais une assertion d'invariant de sécurité, de droits, de données ou d'intégrité du dispositif, et ne cache aucun skip.
-- Un défaut reproduit reçoit un test de régression court dans le harnais commun, livré avec son correctif et sa doc ; un défaut peut justifier plusieurs cas discriminants.
+- Livre avec le correctif et sa doc une régression courte dans le harnais commun, existante ou adaptée. Ajoute seulement les cas discriminants manquants.
 - Si les lignes ajoutées aux tests dépassent trois fois les lignes ajoutées au produit plus cent (`tests_outweigh_product`), confie le [classement](test-review-brief.md) à un [réviseur indépendant](program-contract.md#règles-communes). Retire les inutiles et motive ta décision pour chaque débattable. Le volume seul ne condamne aucun test. Si les coupes de l'auteur éteignent le signal, cette revue devient facultative. Étends le harnais commun plutôt qu'un harnais privé.
 - Nomme fichiers, modules et tests par domaine et comportement, jamais par vague, lot ou constat ; un identifiant de constat va dans le commit.
 - Inventaires de tests, patchs et bilans restent hors dépôt ou regénérables ([contrat](program-contract.md#fichiers-et-propriétaires)).

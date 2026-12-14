@@ -110,6 +110,46 @@ class PackageTests(Base):
         self.assertIn('tout le diff `base..candidat`', (refs / 'review-brief.md').read_text(encoding='utf-8'))
         self.assertIn('lecture progressive', (PACKAGE / 'rc-prepare-socle-prompts/SKILL.md').read_text(encoding='utf-8'))
 
+    def test_reading_limits_by_role(self):
+        # Plafonds en mots de la version 8de9b48, par lecture et non par moyenne.
+        for name, limit in {
+            'start-project/SKILL.md': 1279,
+            'start-project/references/decisions.md': 1562,
+            'start-project/references/mandate-template.md': 1079,
+            'prepare-socle-prompts/SKILL.md': 1155,
+            'prepare-supervisor/references/supervisor-template.md': 468,
+            'coordinate-development/references/review-brief.md': 562,
+            'coordinate-development/references/test-review-brief.md': 502,
+            'coordinate-development/references/garden.md': 983,
+            'coordinate-development/references/engine.md': 3550,
+        }.items():
+            with self.subTest(name=name):
+                text = (PACKAGE / ('rc-' + name)).read_text(encoding='utf-8')
+                self.assertLessEqual(len(text.split()), limit)
+
+    def test_acceptance_rules_reach_each_role(self):
+        # Présence des consignes dans les briefs effectivement transmis, pas jugement du modèle.
+        start = PACKAGE / 'rc-start-project/references'
+        refs = PACKAGE / 'rc-coordinate-development/references'
+        for path, required in {
+            start / 'decisions.md': ('sans nouveau GO', 'strict', 'Alpha', 'révocations'),
+            start / 'mandate-template.md': ('Alpha', 'Conditionnelles', 'Réservées', 'accords sourcés'),
+            refs / 'engine.md': ('droits sourcés et révoqués', 'profil', 'constats, tours'),
+            refs / 'program-contract.md': ('ID stable', 'historique par `candidate.seq`', 'régression'),
+            refs / 'operating-loop.md': ('profil', 'review-brief.md#constats', 'Après deux tours',
+                                         'approche abandonnée', 'sans redemander', 'fil exécutant'),
+            refs / 'review-brief.md': ('Strict', 'Alpha', '5 critique', '4 majeur', '3 modéré',
+                                       '2 mineur', '1 amélioration', 'fréquent ou sans récupération',
+                                       'contrôle requis manquant', 'avant les notes'),
+            PACKAGE / 'rc-prepare-socle-prompts/SKILL.md': ('Avant chaque série', 'assertions', 'chemin réel'),
+            refs / 'test-review-brief.md': ('avant/après', 'nom constant', 'première assertion'),
+            PACKAGE / 'rc-prepare-supervisor/references/supervisor-template.md': ('profil', 'révocations'),
+        }.items():
+            with self.subTest(path=path):
+                text = path.read_text(encoding='utf-8')
+                for term in required:
+                    self.assertIn(term, text)
+
     def test_moved_copy_validates_without_profile(self):
         copy = self.copy()
         result = validator.validate(copy)
@@ -691,7 +731,7 @@ class CheckPreflightTests(Base):
                 ('copie modifiée par une étape', {'tests/state/test_rewrite.py': rewrite}, 1, lambda repo: None,
                  'copy_changed'),
                 ('lecture obligatoire retirée', None, 1, lambda repo: (repo / reading).unlink(), 'pilot_reading_missing'),
-                ('annexe T3 trop longue', None, 1315, lambda repo: None, 'host_t3_reading'),
+                ('annexe T3 trop longue', None, 1235, lambda repo: None, 'host_t3_reading'),
                 ('budget de lecture', None, 4000, lambda repo: None, 'pilot_reading'),
                 ('provenance à BOM', None, 1, lambda repo: (repo / 'provenance.json').write_bytes(
                     codecs.BOM_UTF8 + (repo / 'provenance.json').read_bytes()), 'unreadable'),

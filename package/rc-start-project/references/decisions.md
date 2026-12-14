@@ -1,16 +1,13 @@
 # Décisions à couvrir
 
-Lu par `rc-start-project` avant le premier tour. Chaque branche nomme ce que le mandat doit dire et la réponse conseillée à défaut d'une raison contraire. Les branches se suivent dans l'ordre de leurs dépendances : le projet avant les modèles, les modèles avant les limites.
+Adapte les conseils au projet. Respecte les dépendances entre décisions.
 
 ## Le projet
 
-- **Résultats visés**, par priorité, chacun observable. Conseillé : trois à sept résultats ; au-delà, regrouper ou reporter.
-- **Hors périmètre** : ce que le pilote ne doit pas entreprendre, même si c'est proche.
-- **Scénario d'usage qui peut faire refuser une livraison** : un parcours joué sur le produit assemblé, comme un utilisateur. Conseillé : au moins un, parce que des tests qui passent ne disent pas qu'un parcours tient ; la revue globale de la boucle ne peut jouer que celui que le mandat nomme.
-- **Critère de fin** : ce qui doit être vrai pour que le pilote s'arrête.
-- **Dépendances entre résultats** et premier résultat à engager.
-- **Vocabulaire et décisions du projet** : les termes employés dans deux sens et les choix difficiles à défaire, selon [glossaire et fiches de décision](domain-docs.md).
-- **Écriture dans le dépôt produit pendant l'entretien.** Si nécessaire, distingue l'accord pour le glossaire de celui pour les fiches de décision. Conseillé : autoriser les écrits utiles au projet.
+- Priorise trois à sept résultats observables si possible. Précise dépendances, premier résultat, exclusions et critère de fin. Au-delà, propose regroupement ou report.
+- Conseille au moins un parcours utilisateur pouvant faire refuser la livraison. La revue globale rejoue le parcours nommé sur le produit assemblé, car les tests seuls ne garantissent pas l'usage.
+- **Profil d'acceptation.** Fais choisir entre strict (par défaut, exigences existantes sans assouplissement), Alpha ou seuils explicites. En Alpha, suis les défauts de gravité 1–2 sans bloquer. Un 3 bloque si fréquent **ou** sans récupération praticable. Sinon, motive son report. Si la fréquence est inconnue, fais trancher avant tout report. Les 4–5 bloquent toujours. Droits et contrôles obligatoires restent intacts.
+- Clarifie termes ambigus et choix difficiles à défaire selon [glossaire et fiches de décision](domain-docs.md). Conseille les écrits utiles dans le dépôt produit pendant l'entretien. Distingue leurs autorisations si nécessaire.
 
 ## Les modèles
 
@@ -22,17 +19,19 @@ Le commanditaire choisit modèles et efforts par rôle, champions compris. Véri
 | Champions | Écrivent le code d'un lot | Claude Opus 5.5 |
 | Réviseurs | Relisent un candidat figé, en lecture seule | Claude Fable 5.2, effort `high` |
 
-- **Pilote.** Si le quota impose un compromis, privilégie le pilote conseillé et propose un modèle moins coûteux aux champions.
-- **Client du pilote.** Identifie le client et le projet de travail. Si plusieurs choix restent possibles, demande lequel sera utilisé. Le modèle seul ne dit pas quels lancements le client peut contrôler.
-- **Champions.** Un seul modèle, ou un modèle par nature de lot (interface, moteur, données).
-- **Réviseurs.** Précise en posant la question que le choix vaut aussi pour la contre-revue du mandat. Fable et Opus sont deux modèles Claude. Si Fable relit le travail d'Opus, signale cette limite et prévois un acteur distinct de l'auteur. Si le commanditaire exige une autre famille, fais préciser le modèle compatible pour cette revue.
+- Si le quota contraint, privilégie le pilote conseillé et propose des champions moins coûteux.
+- Identifie client du pilote et projet, déterminants pour contrôler les lancements. Fais préciser tout choix ambigu.
+- **Champions.** Modèle unique ou par type de lot.
+- **Réviseurs.** Précise que le choix couvre la contre-revue du mandat. Exige un acteur distinct. Si Fable relit Opus, signale leur famille commune Claude. Si une autre famille est exigée, fais choisir un modèle compatible.
 - **Modèle indisponible.** Conseillé : le pilote le dit et attend, sans substitution.
 - **Préparateurs et optimiseurs.** Conseillé : le modèle du pilote, sauf demande contraire.
 
 ## L'autonomie
 
-- **Ce que le pilote fait sans demander.** Conseillé : lire, chercher, écrire dans le dépôt produit et le dossier du registre, lancer tests et builds locaux, déléguer lots et revues dans les limites du mandat, corriger après une revue.
-- **Ce qui demande un accord**, à passer en revue un par un : commit, push, fusion, publication, dépense, suppression de données, écriture hors du dépôt, dépendance nouvelle, modification des réglages.
+- **Jusqu'à quel résultat avancer sans nouveau GO ?** Fixe décisions déléguées et jalons d'information ou d'accord. Classe chaque action en continue (accord durable), conditionnelle (prérequis vérifiables) ou réservée (accord préalable). Consigne la source et la portée de chaque accord.
+- Propose en continu lecture, recherche, écritures produit et registre, tests et builds locaux, délégations de lots et revues, corrections après revue, dans les limites convenues.
+- Borne chaque effet pertinent. Pour les revues privées, précise fournisseur, modèle, canal, données admises et exclues, écriture et budget. Pour les migrations locales, distingue numéros libres délégués et plage réservée. Compare contrôles finaux requis et moyens autorisés (builds, environnements, appareils).
+- Fais trancher séparément pour commit, push, fusion, publication, dépense, suppression de données, écriture hors dépôt, nouvelle dépendance et réglages. Respecte révocations et refus de l'hôte. Seuls les travaux dépendants attendent.
 - **Questions au commanditaire.** Conseillé : groupées, chacune avec une recommandation.
 - **Registre en décalage avec le travail réel.** Conseillé : arrêter les lancements, alerter et proposer le rattrapage.
 - **Demande nouvelle en cours de vague.** Conseillé : inscrite comme résultat du programme avant d'être traitée.
@@ -50,10 +49,10 @@ Le commanditaire choisit modèles et efforts par rôle, champions compris. Véri
 
 ## La conduite
 
-- **Supervision.** Conseillé : le pilote supervise lui-même ; un superviseur séparé seulement si l'hôte ou le commanditaire l'impose.
-- **Revue globale** du produit assemblé. Conseillé : avant chaque jalon présentable ou promotion et au moins toutes les trois vagues produit, en jouant le scénario d'usage.
-- **Fil pilote neuf.** Conseillé : un par jour ou toutes les trois vagues ; le registre est fait pour cette reprise. Le pilote sortant écrit le message de relais : la suite prévue, ce qui est dû avant elle, ce qu'il a appris et que le registre ne porte pas.
-- **Dossier du registre.** Confirme le chemin et l'autorisation d'y écrire le mandat et l'index. Conseillé : un dossier propre au programme, hors du dépôt produit ou ignoré par celui-ci.
+- Confie la supervision au pilote sauf séparation imposée par l'hôte ou le commanditaire.
+- Propose la revue globale du produit assemblé avec parcours avant chaque jalon présentable ou promotion et au moins toutes les trois vagues produit.
+- Propose un fil pilote neuf chaque jour ou toutes les trois vagues. Le sortant transmet suite, prérequis, acquis hors registre, accords sourcés, portée et révocations.
+- Confirme dossier du registre et droit d'y écrire mandat et index. Préfère un dossier dédié hors dépôt produit ou ignoré.
 - **Garde de lancement.** Traite la branche ci-dessous avant la synthèse.
 - **Compte rendu** : langue, forme, moment (à chaque jalon ou à la demande).
 - **Contre-revue du mandat avant la remise.** Dernière question, distincte de la confirmation. Conseillé : une revue indépendante en lecture seule si elle est compatible avec les limites convenues. Elle coûte un agent et précède le registre. Si le plafond ou une exigence de garde s'applique aussi à cette revue, clarifie le conflit sans présumer d'exception. En l'absence d'accord compatible, ne la lance pas.

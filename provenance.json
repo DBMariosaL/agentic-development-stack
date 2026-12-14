@@ -120,8 +120,8 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "package/rc-coordinate-development/references/operating-loop.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "9ff7d5691371dfb52fcd1f2049fb4fb96f854bc98155f939a8d97b2c35b25d07",
-      "sha256": "c1b0a2a0efcc35b3cf577206cd763494951939f4eb6163b5d5ba0af4f5a217d3",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "fd2e19076c8351117997233222bfe5600b5726f347335d8a14ce2ba0d53cc5a0",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/operating-loop.md",
         "source_group": "rc-stack-v9.1-20261111",
@@ -136,8 +136,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "package/rc-coordinate-development/references/program-contract.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
-      "sha256": "a21bb23bcbc2c1d94050e26683888a193809c89c71dd93c413226c6f1d4aa25b",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "cfce327bb6a1c3e28333853d2bd5639a2401fe9cd03d898ec7ea68b128f05211",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/program-contract.md",
         "source_group": "rc-stack-v10-20261116",
@@ -208,8 +208,8 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "package/rc-prepare-socle-prompts/SKILL.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "90f3fa8a0cf74caa7169f9cd15a69cfc2c4b5ce46546770291c2ea6bd2a6849e",
-      "sha256": "858aa5f0e58a2ae05824c082002796bd2714703aa557e3751c403f27fe238d87",
-      "adaptation": "v10 edit; progressive reading in pilot and delegated missions (2026-12-12)",
+      "sha256": "c823fb0262c9d80e9f22395b84cad66813687993c3298006bd661aa6068886cb",
+      "adaptation": "v10 edit; progressive reading in pilot and delegated missions (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "package/rc-prepare-socle-prompts/SKILL.md",
         "source_group": "rc-stack-generic-v9.1.2-20261112",
@@ -272,17 +272,17 @@
       "source_group": "rc-stack-v9-20261110",
       "source": "22b05e22c4ab9001d4d8bb14cbce8ddbf8dddeeb:package/rc-prepare-supervisor/references/supervisor-template.md edited for v9",
       "source_sha256": "b859ab8dcebe3d685e8eb9a05f9de34f04c975cf92f797b1f54613c449dcec00",
-      "sha256": "16d473fa6afab2b77e56c5cc1f004f6690fafd4247ba12106b39b2ef81821b14",
-      "adaptation": "v9 edit; RC handover, guard and candidate checks (2026-12-12)"
+      "sha256": "5a7325fcb975ef990d77fec5ea9fe1853b5a1ce808bfb1682b7534524f130d34",
+      "adaptation": "v9 edit; RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
     },
     {
       "path": "manifest.json",
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "sha256": "73fb5003ff2e0a8e33ee0a35d66b640cf012cf89db8209c3f5762d9cf6992746",
-      "bytes": 14429,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "acb287b61819e2c2be76ae9f621464b12d32e36d74a9a18ecb6a0a3ca8874ef5",
+      "bytes": 14428,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "gpt62-optimizer-20261201",
@@ -657,8 +657,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tools/check.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
-      "sha256": "9b5f7399bd134ee311afb782397388559b8001bec08b41527c9af1c9361db73a",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "2e5b07d9164a42dec2974a08696fd2dfdadc095cec488dc72f188a8ec84641c9",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "tools/check.py",
         "source_group": "rc-stack-v10-20261116",
@@ -705,9 +705,9 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tests/package/test_package_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-      "sha256": "385850b79e222e36a5881bfcc0e93f7b5ddf232341830522859551d16f080da3",
-      "bytes": 49896,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "3c1ebcfb86c3c9a1d344835b9eda6eec632bffb1cf43d4d08591e97c7e89d4ea",
+      "bytes": 52547,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "tests/package/test_package_v8.py",
         "source_group": "gpt62-optimizer-20261201",
@@ -1497,8 +1497,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "package/rc-coordinate-development/references/engine.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
-      "sha256": "4508075075c943da9971f3785dea6d3785df00eb18d92354b8d9356d673607c5",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "6348dd33d727e22179b6ee2ec434562f8946f051719241e71b67a795eb5e175e",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/engine.md",
         "source_group": "rc-stack-v10-20261116",
@@ -1521,8 +1521,8 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "package/rc-coordinate-development/references/garden.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "e74daaea279078207eda39f426b915374ec8806eae7250166c0e10d07e8b32b6",
-      "sha256": "176d895d2973e565feb027f2ac530e5692c9ec595d5d0cd70f767b20ac007d9a",
-      "adaptation": "v10 edit; RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "ae81f1f31992dfcbf53070f2f9c2fc166103b4733af4ca18ec37851d61fb89c3",
+      "adaptation": "v10 edit; RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/garden.md",
         "source_group": "rc-stack-v9.1-20261111",
@@ -1937,8 +1937,8 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "43b29ba9b98eaaa9e2cbb571ecac025459ff4c30fd3b4b41f2dfdfb4850459a9",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12)"
+      "sha256": "2b225b1f892f80ae149d73aa5d023fa09d66c8535936d90e5467d557a99151e6",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
     },
     {
       "path": "package/rc-start-project/agents/openai.yaml",
@@ -1953,8 +1953,8 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "16f23110fa8f1072e1f8b20bedbf13fe0e86098ab950dc3037ea9970ba65b7e2",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12)"
+      "sha256": "be580cdd4eb12d1bc50ca4546bcc856b86e53a4d6ca261a8e19505d023e4ee49",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
     },
     {
       "path": "package/rc-start-project/references/domain-docs.md",
@@ -1969,8 +1969,8 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "70541921236ca75bb1feb78fc3cc7190cc87d325ecfddb8a8c145b6eb6434ab7",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12)"
+      "sha256": "e192bc6f3ff1a08f6e0b8ac749c841ed9a7c222fb77e5267e059c64d5d3ec992",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
     },
     {
       "path": "docs/historique.md",
@@ -1985,8 +1985,8 @@
       "source_group": "usage-guide-20261202",
       "source": "authored on 2026-12-02 from a field report on a fifteen-day project",
       "source_sha256": null,
-      "sha256": "c14c60a2d3fedf7172dbd8040a8e6131d35608eadecebc7206e89c76e65496c3",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12)"
+      "sha256": "ca868e18792fc2e542ddc68ae74e04aa6596c4ec6c3893ef8583d00a69db4c43",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
     },
     {
       "path": "docs/dependencies.md",
@@ -2018,8 +2018,8 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "created for v10",
       "source_sha256": null,
-      "sha256": "dbf06af26774cbd37578e9632b5ae29e59fe555e3276f7f10c92123592058301",
-      "adaptation": "v10 creation; optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12)"
+      "sha256": "429e02502007cdfd669de6cf33b9a4e25c755dc806b145e354b8a57a375c1d46",
+      "adaptation": "v10 creation; optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
     },
     {
       "path": "package/rc-coordinate-development/references/host-t3.md",
@@ -2042,8 +2042,8 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "created for v10",
       "source_sha256": null,
-      "sha256": "57e291873a8ba15b6deca21ab0daa651ab8bcb0b10a4f6abe529ad166a980163",
-      "adaptation": "v10 creation; RC handover, guard and candidate checks (2026-12-12)"
+      "sha256": "763f71795a556c8f1d2d01ff59d42cb065b3c3bb57bc12da2788609b3a7bc3eb",
+      "adaptation": "v10 creation; RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
     },
     {
       "path": "tests/state/test_rc_state_v10.py",
@@ -2123,9 +2123,9 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "docs/qualification.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5fd62e3dac02625ae30074d5be56b4c74776aca907f9e6e37d27042b0137679a",
-      "sha256": "6cc8fac31f5851b40cbe820ee3aede7a002ae2e694f453a0a528e14b86d1e6b0",
-      "bytes": 87053,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "2fdcb39201841b4d2dc6b1a7178279bf624ec8891bf3bb4beead77759d3cf64b",
+      "bytes": 87720,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
       "previous_record": {
         "path": "docs/qualification.md",
         "source_group": "gpt62-optimizer-20261201",
