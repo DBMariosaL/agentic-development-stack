@@ -9,6 +9,7 @@ Distributions reconnues (liste fermée, définie ici et non par un manifeste) :
                               manifeste au format 2 qui déclare distribution et rôles ;
   rc-core-with-dependencies-2 les trois skills RC et quatre dépendances (les trois précédentes
                               et claude-fable-prompt-optimizer), manifeste au format 2 ;
+  rc-core-with-dependencies-4 ajoute gemini-neon-prompt-optimizer à la distribution -3 et accepte toutes les origines ;
   rc-core-with-dependencies-3 quatre skills RC (les trois précédents et rc-start-project) et
                               les quatre dépendances, manifeste au format 2.
 Transitions acceptées : rc-core -> rc-core, rc-core -> rc-core-with-dependencies,
@@ -80,14 +81,16 @@ from pathlib import Path  # noqa: E402
 
 CORE = ('rc-coordinate-development', 'rc-prepare-socle-prompts', 'rc-prepare-supervisor')  # jusqu'à -2
 SKILLS = CORE + ('rc-start-project',)
-DEPENDENCIES = ('gpt-prompt-optimizer', 'claude-opus-prompt-optimizer', 'claude-fable-prompt-optimizer', 'unslop')
+OLD_DEPS = ('gpt-prompt-optimizer', 'claude-opus-prompt-optimizer', 'claude-fable-prompt-optimizer', 'unslop')
+DEPENDENCIES = OLD_DEPS + ('gemini-neon-prompt-optimizer',)
 ALL_SKILLS = SKILLS + DEPENDENCIES
 DISTRIBUTIONS = {
     'rc-core': {s: 'rc' for s in CORE},
     'rc-core-with-dependencies': {**{s: 'rc' for s in CORE},
-                                  **{d: 'dependency' for d in DEPENDENCIES if d != 'claude-fable-prompt-optimizer'}},
-    'rc-core-with-dependencies-2': {**{s: 'rc' for s in CORE}, **{d: 'dependency' for d in DEPENDENCIES}},
-    'rc-core-with-dependencies-3': {**{s: 'rc' for s in SKILLS}, **{d: 'dependency' for d in DEPENDENCIES}},
+                                  **{d: 'dependency' for d in OLD_DEPS if d != 'claude-fable-prompt-optimizer'}},
+    'rc-core-with-dependencies-2': {**{s: 'rc' for s in CORE}, **{d: 'dependency' for d in OLD_DEPS}},
+    'rc-core-with-dependencies-3': {**{s: 'rc' for s in SKILLS}, **{d: 'dependency' for d in OLD_DEPS}},
+    'rc-core-with-dependencies-4': {**{s: 'rc' for s in SKILLS}, **{d: 'dependency' for d in DEPENDENCIES}},
 }
 TRANSITIONS = {('rc-core', 'rc-core'), ('rc-core', 'rc-core-with-dependencies'),
                ('rc-core-with-dependencies', 'rc-core-with-dependencies'),
@@ -96,6 +99,7 @@ TRANSITIONS = {('rc-core', 'rc-core'), ('rc-core', 'rc-core-with-dependencies'),
                *((d, 'rc-core-with-dependencies-3') for d in (
                    'rc-core', 'rc-core-with-dependencies', 'rc-core-with-dependencies-2',
                    'rc-core-with-dependencies-3'))}
+TRANSITIONS.update((d, 'rc-core-with-dependencies-4') for d in DISTRIBUTIONS)
 TMP_PREFIX = '.rc-update-'
 REPARSE_ATTR = 0x400  # FILE_ATTRIBUTE_REPARSE_POINT
 PLAN_FORMAT = 'rc-update-plan/2'

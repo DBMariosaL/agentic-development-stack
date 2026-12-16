@@ -13,12 +13,14 @@ Adapte les conseils au projet. Respecte les dépendances entre décisions.
 
 Le commanditaire choisit modèles et efforts par rôle, champions compris. Vérifie le catalogue. Consigne tout recours convenu au réglage par défaut.
 
-| Rôle | Ce qu'il fait | Conseillé au 12 décembre 2026 |
+| Rôle | Ce qu'il fait | Conseillé au 16 décembre 2026 |
 |---|---|---|
-| Pilote | Découpe, lance, vérifie, accepte, tient le registre | GPT-6.3 Astra, effort `high` |
-| Champions | Écrivent le code d'un lot | Claude Opus 5.5 |
-| Réviseurs | Relisent un candidat figé, en lecture seule | Claude Fable 5.2, effort `high` |
+| Pilote | Découpe, lance, vérifie, accepte, tient le registre | Claude Opus 5.5, effort `high` |
+| Champions | Écrivent le code d'un lot | GPT-6.3 Astra, effort `high` |
+| Réviseurs | Relisent un candidat figé, en lecture seule | Gemini 4 Neon, effort `medium` ou `high` pour les revues complexes |
+| Expert ponctuel | Donne un avis sur un désaccord persistant, un défaut récurrent ou une décision critique | Claude Fable 5.2, effort `high`, si prévu au mandat |
 
+- Dans cette configuration, Fable partage la famille du pilote Opus et leur quota Claude Ultra. Il ne remplace ni la revue indépendante ni la décision du pilote. Compte cette consultation dans les limites convenues.
 - Si le quota contraint, privilégie le pilote conseillé et propose des champions moins coûteux.
 - Identifie client du pilote et projet, déterminants pour contrôler les lancements. Fais préciser tout choix ambigu.
 - **Champions.** Modèle unique ou par type de lot.

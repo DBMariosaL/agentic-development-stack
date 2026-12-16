@@ -1,6 +1,6 @@
 {
   "format": "rc-update-manifest/2",
-  "distribution": "rc-core-with-dependencies-3",
+  "distribution": "rc-core-with-dependencies-4",
   "skills": [
     {
       "name": "rc-coordinate-development",
@@ -32,6 +32,10 @@
     },
     {
       "name": "unslop",
+      "role": "dependency"
+    },
+    {
+      "name": "gemini-neon-prompt-optimizer",
       "role": "dependency"
     }
   ],
@@ -182,6 +186,21 @@
       "bytes": 24077
     },
     {
+      "path": "gemini-neon-prompt-optimizer/SKILL.md",
+      "sha256": "2e4b66411b2f5ccde16faf0a4d86b49c648de972cfb396e4b928e0381e658a62",
+      "bytes": 4614
+    },
+    {
+      "path": "gemini-neon-prompt-optimizer/agents/openai.yaml",
+      "sha256": "a8d6d5e4bdd066b6566576ec6694589f1af626b0d0a487e3329560573964c407",
+      "bytes": 432
+    },
+    {
+      "path": "gemini-neon-prompt-optimizer/assets/icon.svg",
+      "sha256": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+      "bytes": 1738
+    },
+    {
       "path": "gpt-prompt-optimizer/SKILL.md",
       "sha256": "bc414d33c16cce4bd789d2212670d98db4cd3495472e25d20493c8dddecdfb8b",
       "bytes": 5789
@@ -293,8 +312,8 @@
     },
     {
       "path": "rc-coordinate-development/references/program-contract.md",
-      "sha256": "cfce327bb6a1c3e28333853d2bd5639a2401fe9cd03d898ec7ea68b128f05211",
-      "bytes": 8287
+      "sha256": "68c9d693fb326eddcdbe461bb4a555ce7be47930b22a0758fcb83981b1c2061d",
+      "bytes": 8347
     },
     {
       "path": "rc-coordinate-development/references/review-brief.md",
@@ -373,8 +392,8 @@
     },
     {
       "path": "rc-start-project/references/decisions.md",
-      "sha256": "be580cdd4eb12d1bc50ca4546bcc856b86e53a4d6ca261a8e19505d023e4ee49",
-      "bytes": 9959
+      "sha256": "29e2aca687cbc5d9bd593c390985503b8e546c9224cf2cbe5168543eb370053a",
+      "bytes": 10396
     },
     {
       "path": "rc-start-project/references/domain-docs.md",
@@ -383,8 +402,8 @@
     },
     {
       "path": "rc-start-project/references/mandate-template.md",
-      "sha256": "e192bc6f3ff1a08f6e0b8ac749c841ed9a7c222fb77e5267e059c64d5d3ec992",
-      "bytes": 6946
+      "sha256": "bf01b6b23c8089a51da366a08d1d2d584874fdd724abc2d958c44fda9588e8fa",
+      "bytes": 7057
     },
     {
       "path": "unslop/SKILL.md",
@@ -407,5 +426,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "4b3a44a4e45ef0afe151c985f377beeef4cc6528db9c3983538babe976d15dc9"
+  "digest": "1469f3e46625074dcb14a5f6d4fd53231bba537cccfcc90918f90cb9dc5479fc"
 }

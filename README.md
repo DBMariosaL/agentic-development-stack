@@ -10,7 +10,7 @@ Trois idées tiennent la stack :
 
 ## Démarrer
 
-1. Installe les huit skills du dossier `package/` dans ton profil ([installation](docs/installation.md)).
+1. Installe les neuf skills du dossier `package/` dans ton profil ([installation](docs/installation.md)).
 2. Dans un fil neuf de ton projet, écris : « Utilise `rc-start-project` pour démarrer ce projet ».
 3. Réponds aux questions. Chacune arrive avec une réponse conseillée.
 
@@ -99,7 +99,7 @@ Tout ce qui suit se décide à l'entretien et s'écrit dans le mandat. La colonn
 
 | Réglage | Conseillé |
 |---|---|
-| Modèle du pilote, des champions et des réviseurs | Pilote GPT-6.3 Astra en effort `high`, champions Claude Opus 5.5, réviseurs Claude Fable 5.2 en effort `high` |
+| Modèles proposés | Pilote Claude Opus 5.5 `high`, développeurs GPT-6.3 Astra `high`, réviseurs Gemini 4 Neon `medium` ou `high` pour les revues complexes |
 | Ce que le pilote fait sans demander | Lire, écrire dans le dépôt, tester, déléguer, corriger après revue |
 | Ce qui demande ton accord | Commit, push, publication, dépense, suppression de données, dépendance nouvelle : à passer en revue un par un |
 | Nombre d'agents en même temps | Deux à quatre, sans sous-délégation |
@@ -107,9 +107,9 @@ Tout ce qui suit se décide à l'entretien et s'écrit dans le mandat. La colonn
 | Cadence de la revue globale et des relais | Toutes les trois vagues |
 | Contre-revue du mandat avant le départ | Oui |
 
-Ces choix valent pour les nouveaux mandats. Fable relit le code d'Opus dans une session indépendante. Les deux modèles appartiennent à la famille Claude. Si tu veux une revue par une autre famille, précise le modèle à l'entretien.
+Ces choix concernent les nouveaux mandats. Si le mandat le prévoit, Claude Fable 5.2 `high` peut conseiller le pilote sur un désaccord persistant ou une décision critique. Tous deux partagent le quota Claude. La revue reste indépendante.
 
-## Les huit skills
+## Les neuf skills
 
 | Skill | Usage |
 |---|---|
@@ -120,13 +120,14 @@ Ces choix valent pour les nouveaux mandats. Fable relit le code d'Opus dans une 
 | `gpt-prompt-optimizer` | Filtre : un texte destiné à un modèle GPT. |
 | `claude-opus-prompt-optimizer` | Filtre : un texte destiné à Claude Opus. |
 | `claude-fable-prompt-optimizer` | Filtre : un texte destiné à Claude Fable. |
+| `gemini-neon-prompt-optimizer` | Prépare les prompts et les mandats destinés à Gemini 4 Neon. |
 | `unslop` | Filtre : un texte destiné à un humain. |
 
 Le script `rc_state.py` tient le registre du programme et `rc_footprint.py` mesure ce qu'une livraison ajoute au dépôt. Le [garde de lancement](docs/utilisation.md#le-garde-de-lancement) peut bloquer une délégation non inscrite au registre dans Codex local et Claude Code. Il se configure par projet. Dans Codex, tu dois aussi approuver le garde avant sa première utilisation. La [fiche facultative de vérification](package/rc-coordinate-development/references/evidence.md) recoupe les archives compatibles avec un plan précis de 22 étapes. Le réviseur décide de leur portée.
 
 ## Où en est la stack
 
-Les essais des configurations précédentes comprennent un projet réel de cinq vagues sur trois jours, plusieurs campagnes sur de petits programmes et deux entretiens de démarrage le 3 décembre 2026. La nouvelle répartition Astra, Opus et Fable reste à éprouver sur un programme complet, notamment pour la contre-revue du mandat et le passage de relais entre pilotes.
+Les essais des configurations précédentes comprennent un projet réel de cinq vagues sur trois jours, plusieurs campagnes sur de petits programmes et deux entretiens de démarrage le 3 décembre 2026. La nouvelle répartition Opus, Astra et Neon reste à éprouver sur un programme complet, notamment pour la contre-revue du mandat et le passage de relais entre pilotes.
 
 La [qualification](docs/qualification.md) dit ce qui a été essayé, avec quoi et dans quelles limites. L'[historique](docs/historique.md) garde l'histoire des versions, les configurations de modèles essayées et l'organisation du dépôt.
 

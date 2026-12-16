@@ -50,7 +50,7 @@ SCRIPTS = ['gpt-prompt-optimizer/scripts/prompt_lint.py', 'gpt-prompt-optimizer/
            'claude-fable-prompt-optimizer/scripts/prompt_lint.py',
            'claude-fable-prompt-optimizer/scripts/profile_eval_dataset.py',
            'claude-fable-prompt-optimizer/scripts/fable_api_check.py']
-MAINTAINED_HERE = {'claude-fable-prompt-optimizer'}
+MAINTAINED_HERE = {'gemini-neon-prompt-optimizer', 'claude-fable-prompt-optimizer'}
 # Copies dont prompt_lint.py reconnaît aussi les rubriques d'un mandat français.
 ADAPTED_HERE = {'package/gpt-prompt-optimizer/scripts/prompt_lint.py',
                 'package/claude-opus-prompt-optimizer/scripts/prompt_lint.py'}
@@ -84,7 +84,7 @@ class PackageTests(Base):
     def test_real_package_validates(self):
         result = validator.validate(PACKAGE, PROVENANCE)
         self.assertEqual(failing(result), {})
-        self.assertEqual(result['distribution'], 'rc-core-with-dependencies-3')
+        self.assertEqual(result['distribution'], 'rc-core-with-dependencies-4')
         names = {c['check'] for c in result['checks']}
         for dep in DEPS:  # les contrôles propres aux dépendances ont bien tourné
             self.assertIn(f'{dep}:ui_invocation_policy', names)
@@ -405,7 +405,7 @@ class DependencyRecordTests(Base):
         records = [f for f in provenance['files'] if f['path'].split('/')[1:2] and f['path'].split('/')[1] in DEPS]
         counts = {d: sum(1 for f in records if f['path'].split('/')[1] == d) for d in DEPS}
         self.assertEqual(counts, {'gpt-prompt-optimizer': 15, 'claude-opus-prompt-optimizer': 15,
-                                  'claude-fable-prompt-optimizer': 14, 'unslop': 4})
+                                  'claude-fable-prompt-optimizer': 14, 'unslop': 4, 'gemini-neon-prompt-optimizer': 3})
         for f in records:
             _, skill, relative = f['path'].split('/', 2)
             if skill == 'gpt-prompt-optimizer' and relative in GPT_REVISIONS_SINCE_V8:

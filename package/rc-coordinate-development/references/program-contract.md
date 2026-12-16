@@ -60,7 +60,7 @@ Un bloquant ouvert interdit d'accepter sa portée, quels que soient votes ou tou
 
 Les instructions de mission et de projet priment. À défaut, classe séparément chaque livrable d'une même réponse et choisis son filtre par son seul destinataire direct ; ta filiation ne décide que de la remise à ton parent :
 
-- prompt ou mandat pour une IA : optimiseur du modèle cible réellement visé, [gpt-prompt-optimizer](../../gpt-prompt-optimizer/SKILL.md) pour GPT, [claude-opus-prompt-optimizer](../../claude-opus-prompt-optimizer/SKILL.md) pour Opus, [claude-fable-prompt-optimizer](../../claude-fable-prompt-optimizer/SKILL.md) pour Fable (leur cible par défaut est datée) ;
+- prompt ou mandat pour une IA : optimiseur du modèle cible réellement visé, [gpt-prompt-optimizer](../../gpt-prompt-optimizer/SKILL.md) pour GPT, [claude-opus-prompt-optimizer](../../claude-opus-prompt-optimizer/SKILL.md) pour Opus, [claude-fable-prompt-optimizer](../../claude-fable-prompt-optimizer/SKILL.md) pour Fable, [gemini-neon-prompt-optimizer](../../gemini-neon-prompt-optimizer/SKILL.md) pour Gemini 4 Neon ;
 - remise d'un enfant à son parent direct : optimiseur du modèle de ce parent, jamais [Unslop](../../unslop/SKILL.md) ; parent inconnu : le chercher dans le brief ou les métadonnées de délégation, sinon le demander ;
 - livrable pour un humain : Unslop, invoqué explicitement.
 

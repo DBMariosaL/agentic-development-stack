@@ -106,8 +106,8 @@ class UpdateFromPreviousCases:
         self.assertEqual(code, 0, out)
         self.assertEqual(self.trees(), before)
         self.assertEqual(out['distributions'], {'previous': 'rc-core-with-dependencies',
-                                                'new': 'rc-core-with-dependencies-3'})
-        self.assertEqual(self.added, ('rc-start-project', 'claude-fable-prompt-optimizer'))
+                                                'new': 'rc-core-with-dependencies-4'})
+        self.assertEqual(self.added, ('rc-start-project', 'claude-fable-prompt-optimizer', 'gemini-neon-prompt-optimizer'))
         self.assertEqual({r.split('/')[0] for r in self.changes} - set(RC), set(self.added) | UPDATED,
                          'hors skills RC d\'origine : exactement ce que le paquet courant installe ou met à jour')
         self.assertEqual({op for r, op in self.changes.items() if r.split('/')[0] in self.added}, {'create'})

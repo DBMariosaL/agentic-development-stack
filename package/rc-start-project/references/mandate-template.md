@@ -30,6 +30,7 @@ Acceptation : {strict par défaut sans assouplissement, seuils explicites ou Alp
 - Pilote : {modèle et effort convenus}.
 - Champions : {modèle et effort par type de lot ou défaut explicitement accepté}.
 - Réviseurs : {modèle et effort}, distincts des auteurs, en lecture seule. {Réserve sur famille commune ou diversité convenue.} Contre-revue du mandat : {convenue ou non, résultat réel, modèle constaté ou inconnu, réserve et effet sur le transfert}.
+- Expert ponctuel : {non prévu, ou modèle, effort, déclencheurs et limite convenus}, avis en lecture seule.
 - Préparateurs et optimiseurs : {modèle}.
 
 Modèle indisponible : {le dire et attendre, ou substitution autorisée vers ...}.

@@ -1,0 +1,13 @@
+interface:
+  display_name: "Gemini 4 Neon Prompt Optimizer"
+  short_description: "Prépare des prompts et revues pour Gemini 4 Neon"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+  default_prompt: "Utilise $gemini-neon-prompt-optimizer pour adapter ce mandat à Gemini 4 Neon sans exécuter la mission."
+policy:
+  products:
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
+  allow_implicit_invocation: true

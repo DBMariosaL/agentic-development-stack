@@ -1,15 +1,16 @@
-# Installer ou mettre à jour les huit skills
+# Installer ou mettre à jour les neuf skills
 
 La création de ce dépôt n'installe rien dans les profils actifs. Une installation demande un mandat couvrant les profils visés et une frontière de vague stable : un acteur en cours peut encore lire les anciennes instructions.
 
 ## Première installation
 
-Les huit dossiers sous `package/` sont les dossiers de skills complets. Selon le profil utilisé, les racines habituelles sous Windows sont :
+Les neuf dossiers sous `package/` sont les dossiers de skills complets. Selon le profil utilisé, les racines habituelles sous Windows sont :
 
 - Codex : `%USERPROFILE%\.codex\skills` ;
-- Claude Code : `%USERPROFILE%\.claude\skills`.
+- Claude Code : `%USERPROFILE%\.claude\skills` ;
+- Antigravity dans T3 : `%USERPROFILE%\.gemini\config\skills` (utiliser le dossier réel).
 
-Vérifier les chemins réellement utilisés par le client. Copier uniquement les huit dossiers, après contrôle de leurs empreintes et de l'absence de dossiers existants de même nom. Contrôle des empreintes : `python -B tools/rc_update.py manifest --package package --out <fichier neuf>` doit produire un fichier identique à `manifest.json` ; après la copie, un `preflight` sur le dossier de skills installé, avec `manifest.json` comme manifeste précédent et comme nouveau manifeste, doit classer les huit skills `already-new` (les autres dossiers du profil ne sont pas lus). Les quatre dépendances (`gpt-prompt-optimizer`, `claude-opus-prompt-optimizer`, `claude-fable-prompt-optimizer`, `unslop`) sont souvent déjà présentes dans un profil personnel : si une version existe déjà, suivre la procédure de mise à jour ci-dessous, qui ne remplace jamais une copie personnalisée.
+Vérifier les chemins réellement utilisés par le client. Copier uniquement les neuf dossiers, après contrôle de leurs empreintes et de l'absence de dossiers existants de même nom. Contrôle des empreintes : `python -B tools/rc_update.py manifest --package package --out <fichier neuf>` doit produire un fichier identique à `manifest.json` ; après la copie, un `preflight` sur le dossier de skills installé, avec `manifest.json` comme manifeste précédent et comme nouveau manifeste, doit classer les neuf skills `already-new` (les autres dossiers du profil ne sont pas lus). Les cinq dépendances (`gpt-prompt-optimizer`, `claude-opus-prompt-optimizer`, `claude-fable-prompt-optimizer`, `unslop`, `gemini-neon-prompt-optimizer`) sont souvent déjà présentes dans un profil personnel : si une version existe déjà, suivre la procédure de mise à jour ci-dessous, qui ne remplace jamais une copie personnalisée.
 
 La prise en compte des skills par une nouvelle conversation doit ensuite être constatée dans le client concerné. Unslop reste en invocation explicite (`allow_implicit_invocation: false`).
 
@@ -29,16 +30,19 @@ Le manifeste précédent doit être celui de la version réellement installée :
 
 ### Distributions et transitions
 
-L'outil connaît quatre distributions, définies dans son code ; un manifeste ne peut ni en ajouter ni changer les rôles :
+L'outil connaît cinq distributions, définies dans son code ; un manifeste ne peut ni en ajouter ni changer les rôles :
 
 | Distribution | Skills | Manifeste |
 |---|---|---|
 | `rc-core` | trois skills RC | format absent ou `rc-update-manifest/1` (31 octobre, v7) |
 | `rc-core-with-dependencies` | trois skills RC et trois dépendances | `rc-update-manifest/2` (v8 à v9.1.2) |
 | `rc-core-with-dependencies-2` | trois skills RC et quatre dépendances, dont `claude-fable-prompt-optimizer` | `rc-update-manifest/2` (v10) |
-| `rc-core-with-dependencies-3` | quatre skills RC, dont `rc-start-project`, et quatre dépendances | `rc-update-manifest/2` (depuis le 2 décembre 2026) |
+| `rc-core-with-dependencies-3` | quatre skills RC, dont `rc-start-project`, et quatre dépendances | `rc-update-manifest/2` (2 décembre 2026) |
+| `rc-core-with-dependencies-4` | quatre skills RC et cinq dépendances, dont `gemini-neon-prompt-optimizer` | `rc-update-manifest/2` (16 décembre 2026) |
 
 Transitions acceptées : `rc-core` vers `rc-core`, `rc-core` vers `rc-core-with-dependencies`, `rc-core-with-dependencies` vers elle-même, et vers `rc-core-with-dependencies-2` depuis `rc-core`, `rc-core-with-dependencies` et elle-même, et vers `rc-core-with-dependencies-3` depuis les trois précédentes et elle-même. Un retour de v8 à v7 passe par `rollback` du plan appliqué ; l'outil ne retire jamais un skill par simple changement de distribution.
+
+La distribution `rc-core-with-dependencies-4` ajoute `gemini-neon-prompt-optimizer` aux huit skills précédents. Elle accepte les cinq origines, y compris elle-même. Conserver le manifeste installé avant la mise à jour.
 
 ### Décisions par skill
 

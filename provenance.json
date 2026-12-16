@@ -136,8 +136,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "package/rc-coordinate-development/references/program-contract.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
-      "sha256": "cfce327bb6a1c3e28333853d2bd5639a2401fe9cd03d898ec7ea68b128f05211",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
+      "sha256": "68c9d693fb326eddcdbe461bb4a555ce7be47930b22a0758fcb83981b1c2061d",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/program-contract.md",
         "source_group": "rc-stack-v10-20261116",
@@ -153,7 +153,8 @@
           "sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
           "adaptation": "v9.1 edit"
         }
-      }
+      },
+      "bytes": 8347
     },
     {
       "path": "package/rc-coordinate-development/references/separate-relay.md",
@@ -280,9 +281,9 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "sha256": "acb287b61819e2c2be76ae9f621464b12d32e36d74a9a18ecb6a0a3ca8874ef5",
-      "bytes": 14428,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
+      "sha256": "ef1fb50fde0e230ac909df6d1878f3d9dd553603aeb7153b41e139d21bae551f",
+      "bytes": 15047,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "gpt62-optimizer-20261201",
@@ -313,8 +314,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tools/rc_update.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "a8351a0652cd431f01291d137dd45277e2efcd067011867a5b2ff52c8001ae00",
-      "sha256": "155b0ecbf51836dad45987689e0392cee89ea795b6a651c0a7f6f7a8e208d825",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
+      "sha256": "009fd198e734295d1c60e5dad0b31932d18bb78597ab2c4082d2e235b75da107",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "tools/rc_update.py",
         "source_group": "rc-stack-v10-20261116",
@@ -330,7 +331,8 @@
           "sha256": "13dd94554eca8a3bd2737c712b472e0b0e380fd9c476a43d483f3c88d1060e26",
           "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
         }
-      }
+      },
+      "bytes": 59865
     },
     {
       "path": "tests/updater/test_rc_update.py",
@@ -345,8 +347,8 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "tools/validate_package.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "1ca84e30385bd92bdbf93def03a98ec39e37131776c352617e8bc042a816d473",
-      "sha256": "12edede87d17e71100fde15a959555f0f084a363c1751d2023a05baef8ac5814",
-      "adaptation": "v10 edit",
+      "sha256": "0db20a4f68f9dc4d2c4f4eff5e911af5aa18785910b39e9a24f800acb38452ad",
+      "adaptation": "v10 edit; Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "tools/validate_package.py",
         "source_group": "rc-stack-v8-20261109",
@@ -354,7 +356,8 @@
         "source_sha256": "f5b2fa73c9c6bef4883f774b60f5188db2845b39f8a14b1c9fc4d2124aa4846f",
         "sha256": "1ca84e30385bd92bdbf93def03a98ec39e37131776c352617e8bc042a816d473",
         "adaptation": "v8 edit"
-      }
+      },
+      "bytes": 23246
     },
     {
       "path": "tests/state/regression/__init__.py",
@@ -657,8 +660,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tools/check.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
-      "sha256": "2e5b07d9164a42dec2974a08696fd2dfdadc095cec488dc72f188a8ec84641c9",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
+      "sha256": "defc1607f5a0f2bc4d55a558214f1635ce623ef5204fd3d3a4d01126fd0a1681",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "tools/check.py",
         "source_group": "rc-stack-v10-20261116",
@@ -674,15 +677,16 @@
           "sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
           "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
         }
-      }
+      },
+      "bytes": 23747
     },
     {
       "path": "tests/updater/test_rc_update_v8.py",
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tests/updater/test_rc_update_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
-      "sha256": "9b3c54fd9979cd6c2b23c245f08a7fbcc48e1dcc42e0df7fa5aaeaa5c1eb9b37",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
+      "sha256": "b226ab9a5d80fcb70ebd3f432750a9ae22c894c512d358b2f41f323690ee2105",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "tests/updater/test_rc_update_v8.py",
         "source_group": "rc-stack-v10-20261116",
@@ -698,16 +702,17 @@
           "sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
           "adaptation": "v9 edit"
         }
-      }
+      },
+      "bytes": 41797
     },
     {
       "path": "tests/package/test_package_v8.py",
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tests/package/test_package_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-      "sha256": "3c1ebcfb86c3c9a1d344835b9eda6eec632bffb1cf43d4d08591e97c7e89d4ea",
-      "bytes": 52547,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
+      "sha256": "ef29a57be75b994a5438f4e38a09f4e8a6537bd4d6f2af86e1524470d3884a98",
+      "bytes": 52614,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "tests/package/test_package_v8.py",
         "source_group": "gpt62-optimizer-20261201",
@@ -1873,8 +1878,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "README.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "eb7b90eaeba209439bad09bb1b5bbb0c291d136e5b5e53a9e594ba9b70b72b09",
-      "sha256": "ac52c49db4c1c4eddf3baaa3280f6524e4918113721d7476be1ca86164678592",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "47e2c8cdd5cfb5e1772821efafea992e36b0c6ff62ba4ab28f34489cfceaea52",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "README.md",
         "source_group": "rc-stack-v10-20261116",
@@ -1890,15 +1895,16 @@
           "sha256": "61d499802761a72e9273a2a894efe0ba6b08c80100d3561771a6bdc4c7acc355",
           "adaptation": "generic release preparation"
         }
-      }
+      },
+      "bytes": 9805
     },
     {
       "path": "docs/installation.md",
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "docs/installation.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "9434a3145098f7e8ec785a19f76451403144b889434d9b389b50a7f0d5a4edcf",
-      "sha256": "d7fb801c6e21265f8c39100a5682bc0fdfb5a8fed04c25fc59c757b3dbcbe899",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
+      "sha256": "b5ebac9a547d3102200834490b819f7745adfd9cf24152a0209fcd6a5132b660",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "docs/installation.md",
         "source_group": "rc-stack-v10-20261116",
@@ -1914,7 +1920,8 @@
           "sha256": "023bceaa61651e05d34471840fe1b7b4e934bd25524b24997e401a3f5df8810c",
           "adaptation": "generic release preparation"
         }
-      }
+      },
+      "bytes": 9755
     },
     {
       "path": "package/rc-coordinate-development/scripts/rc_launch_guard.py",
@@ -1953,8 +1960,9 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "be580cdd4eb12d1bc50ca4546bcc856b86e53a4d6ca261a8e19505d023e4ee49",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
+      "sha256": "29e2aca687cbc5d9bd593c390985503b8e546c9224cf2cbe5168543eb370053a",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "bytes": 10396
     },
     {
       "path": "package/rc-start-project/references/domain-docs.md",
@@ -1969,8 +1977,9 @@
       "source_group": "start-project-20261202",
       "source": "created for rc-start-project; interview method and glossary/ADR formats adapted from github.com/mattpocock/skills (MIT, commit fe3b143d813e0d9f0b22531e4e4c5f239745d643), see THIRD_PARTY_NOTICES.md",
       "source_sha256": null,
-      "sha256": "e192bc6f3ff1a08f6e0b8ac749c841ed9a7c222fb77e5267e059c64d5d3ec992",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
+      "sha256": "bf01b6b23c8089a51da366a08d1d2d584874fdd724abc2d958c44fda9588e8fa",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "bytes": 7057
     },
     {
       "path": "docs/historique.md",
@@ -2082,9 +2091,9 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tests/updater/test_update_from_previous.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "cca7a0ba0f16c419a58c39c5da3f60a02efb987e10a307ec5904d3f1119c36e9",
-      "sha256": "e64a7572b1d9269d4852c827047f024bd75229356c545d323248a08362c3a358",
-      "bytes": 13640,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12)",
+      "sha256": "7820ccf04c44a5fbb3b9d393e1c3a4d44ccd9a9440b9feecd4cd15ea933e05b6",
+      "bytes": 13672,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
       "previous_record": {
         "path": "tests/updater/test_update_from_previous.py",
         "source_group": "gpt62-optimizer-20261201",
@@ -2413,6 +2422,33 @@
       "sha256": "75ec39c3845d652ca705be8d6a980aac41853208a8d8c48bc4b5c11a4d71b094",
       "bytes": 117978,
       "adaptation": "original"
+    },
+    {
+      "path": "package/gemini-neon-prompt-optimizer/agents/openai.yaml",
+      "source_group": "neon-20261216",
+      "source": "Created in this repository",
+      "source_sha256": "a8d6d5e4bdd066b6566576ec6694589f1af626b0d0a487e3329560573964c407",
+      "sha256": "a8d6d5e4bdd066b6566576ec6694589f1af626b0d0a487e3329560573964c407",
+      "bytes": 432,
+      "adaptation": "original"
+    },
+    {
+      "path": "package/gemini-neon-prompt-optimizer/SKILL.md",
+      "source_group": "neon-20261216",
+      "source": "Created in this repository",
+      "source_sha256": "2e4b66411b2f5ccde16faf0a4d86b49c648de972cfb396e4b928e0381e658a62",
+      "sha256": "2e4b66411b2f5ccde16faf0a4d86b49c648de972cfb396e4b928e0381e658a62",
+      "bytes": 4614,
+      "adaptation": "original"
+    },
+    {
+      "path": "package/gemini-neon-prompt-optimizer/assets/icon.svg",
+      "source_group": "neon-20261216",
+      "source": "package/gpt-prompt-optimizer/assets/icon.svg",
+      "source_sha256": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+      "sha256": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+      "bytes": 1738,
+      "adaptation": "Shared optimizer icon"
     }
   ],
   "v9_reference": {
