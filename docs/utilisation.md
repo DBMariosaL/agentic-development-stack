@@ -151,6 +151,51 @@ Après un second échec identique au lancement, demande au pilote de changer de 
 
 Chaque fin de commande de fond réveille l'agent qui l'a lancée. Un testeur qui lance une commande par vérification se réveille vingt fois en une heure. Demande dans son brief un build, puis un seul lot de contrôles.
 
+## Demander un conseil
+
+Un conseil consulte plusieurs modèles de fournisseurs différents sur la même question, puis te remet une seule recommandation. Il sert quand un seul avis ne te suffit pas : choisir la suite d'un chantier, trancher une décision qui se défait mal, faire essayer une fonctionnalité ou relire un candidat par des regards qui n'ont pas les mêmes angles morts. Il se demande dans n'importe quel fil, avec ou sans programme RC en cours, et l'agent du fil charge alors le skill `rc-council`.
+
+Trois formes, de la plus légère à la plus lourde. L'agent prend la plus légère qui répond à ta demande et te l'annonce.
+
+| Forme | Tu la demandes ainsi | Ce qui se passe |
+|---|---|---|
+| Avis croisés | « Fais un conseil avec Astra medium, Neon high et Fable medium et propose-moi quoi faire d'ici demain. » | Un tour. Chaque modèle lit le même dossier et répond seul. L'agent vérifie ce qui porte leurs avis et synthétise. |
+| Délibération | « Prépare un conseil où ils échangent, je veux une recommandation acceptée par les trois. » | Trois tours : chacun écrit sa position sans voir les autres, répond ensuite aux deux autres, puis vote un texte commun. Un blocage se motive par un risque concret et la phrase qui le lèverait. |
+| Revue croisée | « Fais relire ce candidat par un conseil », « fais essayer cette fonctionnalité par un conseil ». | Chaque modèle relit le même candidat figé sans voir les autres. L'agent recoupe les constats et vérifie chacun contre le code. |
+
+Ce que tu reçois, dans cet ordre : la recommandation et le degré d'accord, l'avis de l'agent du fil donné à part, les faits vérifiés, la façon dont l'accord s'est formé, les désaccords qui restent avec la réserve de chaque membre, ce qui n'a pas été fait, puis la décision qui t'est demandée. Les positions, votes et fils des membres restent consultables.
+
+À savoir avant de le demander :
+
+- **Tu choisis les membres.** Sans précision, l'agent prend trois modèles de trois fournisseurs et te les annonce. Si un modèle manque au catalogue, il te le dit et ne le remplace pas de lui-même.
+- **Le conseil lit, il n'agit pas.** Les membres ne modifient rien et ne lancent aucun test, sauf essai que tu as ouvert explicitement. Une recommandation, même unanime, n'autorise rien : l'agent attend ton accord.
+- **L'agent du fil ne vote pas.** Il prépare un dossier sans y mettre son avis, pour ne pas orienter les réponses, et te donne son avis séparément.
+- **Pas de note qui tranche.** Une note sur dix n'apparaît que si tu la demandes, et elle reste indicative. Un vote porte sur un texte de recommandation, jamais sur l'acceptation d'un code. Deux versions du texte sont votées au plus : au-delà, le désaccord t'est rapporté tel quel.
+- **Le coût.** Trois délégations pour des avis croisés, neuf à douze tours d'agent pour une délibération. Un membre Claude consomme le même quota qu'un pilote Claude.
+- **Pendant un programme avec garde de lancement**, chaque membre est une délégation à inscrire au registre comme les autres. Sans vague ouverte, le garde la refuse et l'agent te le signale.
+
+Le skill reprend le déroulé de deux conseils tenus à la main le 17 décembre 2026 sur un projet réel, l'un en un tour (quatre minutes), l'autre en trois tours avec un blocage levé au second vote (un quart d'heure). Il n'a pas encore été exécuté tel quel, ni essayé dans un programme dont le garde est actif.
+
+## Demander un check visuel
+
+Un check visuel est un point d'avancement que tu lis en quelques secondes : un visuel affiché dans le fil, puis une réponse d'une centaine de mots. Il répond à cinq questions, dans cet ordre : dois-tu intervenir, qu'est-ce qui a changé, qui fait quoi, qu'est-ce qui est prouvé, quelle est la suite. Il se demande dans n'importe quel fil de T3 Code, sur ce fil ou sur un autre, sur un pilote, une vague ou des sous-agents, et l'agent du fil charge alors le skill `check-visuel`.
+
+| Tu écris | Ce que tu reçois |
+|---|---|
+| « Check visuel de l'avancement du pilote depuis le dernier check. » | Ce qui a changé depuis la fin du check précédent, dont l'agent reprend l'heure. |
+| « Où en est ce fil ? Que font ses sous-agents ? » | L'état présent : qui travaille, qui attend, qui a fini. |
+| « Check visuel de la vague en cours. » | L'avancement lot par lot et ce qui reste avant le prochain jalon. |
+
+À savoir avant de le demander :
+
+- **Le check lit, il n'agit pas.** Il n'écrit à aucun des fils observés, ne répond à aucune demande en attente, ne lance, n'arrête et ne relance rien, et n'exécute aucune commande qui écrit. Si une action s'impose, l'agent la recommande et attend ton accord.
+- **Le verdict vient en premier.** Il tient en un mot ou deux : « Attend ta décision », « Bloqué », « À l'arrêt, travail restant », « Avance », « Terminé » ou « Au repos ». Une décision qui t'attend passe avant tout le reste.
+- **Chaque fait porte son statut.** L'agent sépare ce qu'il a vérifié lui-même, ce qu'un acteur a rapporté et ce qui reste inconnu. Une preuve vaut pour la version testée : des tests passés sur PC ne disent rien du téléphone, une branche locale n'est pas `main`.
+- **Le dosage est fixé.** Un bandeau, un verdict, puis deux à quatre blocs choisis parmi dix selon ce qu'il y a à montrer. Le visuel fait 400 à 700 pixels de haut sur ordinateur et reste lisible sur téléphone. Si l'hôte n'affiche pas de visuel, l'agent répond en Markdown avec la même structure.
+- **Le coût.** Aucune délégation. Le check d'un pilote et de ses sous-agents sur une journée a demandé une vingtaine de lectures à l'agent qui l'a essayé.
+
+Le skill reprend la forme des checks demandés à la main les 16 et 17 décembre 2026 sur un projet réel, et la méthode du skill `catch-up` de tstack : constater l'état réel avant de résumer, donner le verdict d'abord, finir par une seule prochaine étape. Un agent GPT-6.3 Astra sans contexte l'a exécuté une fois, le 18 décembre, sur le pilote de ce projet ; ses remarques ont été intégrées. Il n'a pas été essayé avec un exécutant Claude ou Gemini, ni hors de T3 Code.
+
 ## Le garde de lancement
 
 Le pilote doit annoncer au registre chaque agent qu'il s'apprête à lancer. Le garde fourni par la stack, `rc_launch_guard.py`, demande à Codex local ou Claude Code de bloquer le lancement si cette annonce manque. Par exemple, si Astra envoie une revue à Fable sans intention de lancement en attente, l'appel doit être refusé avant la création du délégué.

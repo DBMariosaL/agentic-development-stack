@@ -1,4 +1,4 @@
-"""Tests de distribution v8 de rc_update.py : trois skills RC -> neuf skills, sur profils factices.
+"""Tests de distribution v8 de rc_update.py : trois skills RC -> onze skills, sur profils factices.
 
 Lancer depuis la racine du dépôt :
   python -B tools/check.py                       (avec les autres suites)
@@ -48,7 +48,7 @@ NEW_PKG, NEW_MANIFEST = ROOT / 'package', ROOT / 'manifest.json'
 PREVIOUS = ROOT / 'tests' / 'fixtures' / 'previous'
 # Listes figées ici, indépendantes de l'outil éprouvé (un outil v7 échoue alors cas par cas).
 RC = ('rc-coordinate-development', 'rc-prepare-socle-prompts', 'rc-prepare-supervisor')
-NEW_RC = ('rc-start-project',)  # skill RC absent des profils d'avant : installé comme une dépendance
+NEW_RC = ('rc-start-project', 'rc-council', 'check-visuel')  # skills RC absents des profils d'avant : installés comme une dépendance
 DEPS = ('gpt-prompt-optimizer', 'claude-opus-prompt-optimizer', 'claude-fable-prompt-optimizer', 'unslop', 'gemini-neon-prompt-optimizer')
 ALL = RC + NEW_RC + DEPS
 UNKNOWN = {'rc-coordinate-development/notes-locales.md': b'notes locales\n'}
@@ -207,7 +207,7 @@ class ManifestV2Tests(Base):
     def test_manifest_v2_matches_package(self):
         doc = json.loads(NEW_MANIFEST.read_text(encoding='utf-8'))
         self.assertEqual(doc['format'], 'rc-update-manifest/2')
-        self.assertEqual(doc['distribution'], 'rc-core-with-dependencies-4')
+        self.assertEqual(doc['distribution'], 'rc-core-with-dependencies-6')
         self.assertEqual({s['name']: s['role'] for s in doc['skills']},
                          {**{s: 'rc' for s in RC + NEW_RC}, **{d: 'dependency' for d in DEPS}})
         self.assertEqual(rc_update.compute_manifest(NEW_PKG), self.new)
@@ -219,10 +219,28 @@ class ManifestV2Tests(Base):
         self.assertEqual(out, json.loads(OLD_MANIFEST.read_text(encoding='utf-8')))  # format 1 inchangé
 
     def test_neon_upgrade_preserves_eight_skill_distribution(self):
-        old = {k: v for k, v in self.new.items() if not k.startswith('gemini-neon-prompt-optimizer/')}
+        nine = {k: v for k, v in self.new.items() if not k.startswith(('rc-council/', 'check-visuel/'))}
+        old = {k: v for k, v in nine.items() if not k.startswith('gemini-neon-prompt-optimizer/')}
         self.assertEqual(rc_update.manifest_doc(old)['distribution'], 'rc-core-with-dependencies-3')
-        self.assertEqual(rc_update.transition(old, self.new)[:2],
+        self.assertEqual(rc_update.transition(old, nine)[:2],
                          ('rc-core-with-dependencies-3', 'rc-core-with-dependencies-4'))
+        with self.assertRaises(rc_update.UpdateError):
+            rc_update.transition(nine, old)
+
+    def test_council_upgrade_preserves_nine_skill_distribution(self):
+        ten = {k: v for k, v in self.new.items() if not k.startswith('check-visuel/')}
+        old = {k: v for k, v in ten.items() if not k.startswith('rc-council/')}
+        self.assertEqual(rc_update.manifest_doc(old)['distribution'], 'rc-core-with-dependencies-4')
+        self.assertEqual(rc_update.transition(old, ten)[:2],
+                         ('rc-core-with-dependencies-4', 'rc-core-with-dependencies-5'))
+        with self.assertRaises(rc_update.UpdateError):
+            rc_update.transition(ten, old)
+
+    def test_check_visuel_upgrade_preserves_ten_skill_distribution(self):
+        old = {k: v for k, v in self.new.items() if not k.startswith('check-visuel/')}
+        self.assertEqual(rc_update.manifest_doc(old)['distribution'], 'rc-core-with-dependencies-5')
+        self.assertEqual(rc_update.transition(old, self.new)[:2],
+                         ('rc-core-with-dependencies-5', 'rc-core-with-dependencies-6'))
         with self.assertRaises(rc_update.UpdateError):
             rc_update.transition(self.new, old)
 
@@ -278,12 +296,12 @@ class ManifestV2Tests(Base):
 
 
 class PlanV8Tests(Base):
-    def test_three_to_nine_plan(self):
+    def test_three_to_eleven_plan(self):
         before = self.trees()
         code, out = self.preflight(cli=True)
         self.assertEqual(code, 0, out)
         self.assertEqual(self.trees(), before)  # le préflight n'écrit rien dans les cibles
-        self.assertEqual(out['distributions'], {'previous': 'rc-core', 'new': 'rc-core-with-dependencies-4'})
+        self.assertEqual(out['distributions'], {'previous': 'rc-core', 'new': 'rc-core-with-dependencies-6'})
         plan = self.plan_doc()
         self.assertEqual(plan['format'], 'rc-update-plan/2')
         expected = {}

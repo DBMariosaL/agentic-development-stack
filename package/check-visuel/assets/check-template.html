@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check visuel · gabarit</title>
+<!--
+  Gabarit du skill check-visuel. Données fictives.
+  Il montre TOUS les blocs pour qu'on puisse les copier. Un check réel garde
+  « bandeau » et « verdict », puis deux à quatre autres blocs choisis selon
+  references/grammaire-visuelle.md. Reprendre la feuille de style telle quelle.
+  État d'un élément : classe ok, run, warn, bad ou idle, toujours doublée d'un symbole.
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 var(--font-sans);color:var(--foreground);
+  --soft:color-mix(in srgb,var(--foreground) 68%,var(--background));
+  --faint:color-mix(in srgb,var(--foreground) 14%,var(--background))}
+.ok{--c:var(--success)}.run{--c:var(--info)}.warn{--c:var(--warning)}.bad{--c:var(--destructive)}.idle{--c:var(--soft)}
+section{margin:18px 0 0}
+h1{font-size:21px;line-height:1.22;letter-spacing:-.02em;margin:9px 0 5px;font-weight:680}
+h2{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);font-weight:650;margin:0 0 7px}
+p{margin:0;color:var(--soft);font-size:13px}
+b{font-weight:650;color:var(--foreground)}
+i{font-style:normal}
+ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+time,small,.num{font-variant-numeric:tabular-nums}
+
+/* bandeau */
+.meta{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:650}
+
+/* verdict */
+.verdict{margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;padding:3px 10px 3px 8px;
+  border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.pill i{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--c);
+  color:var(--background);font-size:10px;font-weight:800;line-height:1}
+
+/* à toi */
+.you{border-left:3px solid var(--warning);background:color-mix(in srgb,var(--warning) 9%,transparent);
+  border-radius:0 var(--radius) var(--radius) 0;padding:11px 14px}
+.you h2{color:var(--foreground)}
+.you div+div{margin-top:9px;padding-top:9px;border-top:1px solid var(--faint)}
+.you b{display:block;font-size:14px}
+.you em{font-style:normal;font-weight:650;color:var(--foreground)}
+
+/* qui fait quoi */
+.actors li{display:grid;grid-template-columns:18px 150px 1fr auto;gap:2px 10px;align-items:baseline;
+  padding:7px 0;border-top:1px solid var(--faint);font-size:13px}
+.actors li>i{color:var(--c);font-weight:800;text-align:center}
+.actors small{font-size:11px;color:var(--soft);font-weight:500;margin-left:5px}
+.actors span{color:var(--soft)}
+.actors time{color:var(--soft);font-size:12px;white-space:nowrap}
+.actors .sub{margin-left:8px;padding-left:12px;border-left:2px solid var(--faint);grid-template-columns:18px 128px 1fr auto}
+
+/* chiffres */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.tiles div{border-top:3px solid var(--c,var(--faint));padding-top:7px}
+.tiles b{display:block;font-size:21px;letter-spacing:-.02em;line-height:1.15}
+.tiles b small{font-size:13px;color:var(--soft);font-weight:600;letter-spacing:0}
+.tiles span{display:block;font-size:12px;color:var(--soft);line-height:1.3;margin-top:2px}
+
+/* avancement */
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.steps div{font-size:11px;color:var(--soft);line-height:1.25}
+.steps div::before{content:"";display:block;height:8px;border-radius:3px;margin-bottom:5px;background:var(--c,var(--faint))}
+.steps .run::before{background:repeating-linear-gradient(-45deg,var(--c) 0 5px,color-mix(in srgb,var(--c) 45%,transparent) 5px 10px)}
+.legend{margin-top:7px}
+
+/* depuis le dernier check */
+.timeline li{display:grid;grid-template-columns:54px 18px 1fr;gap:0 8px;align-items:baseline;padding:5px 0;font-size:13px}
+.timeline time{color:var(--soft);font-size:12px;text-align:right}
+.timeline li>i{color:var(--c);font-weight:800;text-align:center}
+.timeline p{font-size:13px}
+
+/* focus */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.head b{font-size:15px}
+.head span{font-size:12px;color:var(--soft)}
+.bars{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px 12px;margin:12px 0 10px;font-size:13px}
+.bars span{color:var(--soft)}
+.bar{height:10px;border-radius:4px;background:var(--faint);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--c)}
+
+/* preuve */
+.scroll{overflow-x:auto}
+.proof{border-collapse:collapse;width:100%;font-size:13px}
+.proof th{font-size:11px;font-weight:600;color:var(--soft);text-align:center;padding:0 6px 5px;line-height:1.2}
+.proof td{padding:7px 6px;border-top:1px solid var(--faint);text-align:center;line-height:1}
+.proof td:first-child{text-align:left;font-weight:600;padding-left:0}
+.proof i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--c,var(--faint));vertical-align:middle}
+.proof .full{background:var(--c)}
+.proof .half{background:linear-gradient(90deg,var(--c) 50%,transparent 50%)}
+
+/* suite */
+.next{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+.next dt{font-weight:650;white-space:nowrap}
+.next dd{color:var(--soft)}
+
+@media(max-width:480px){
+  h1{font-size:19px}
+  .meta{font-size:10px}
+  .actors li,.actors .sub{grid-template-columns:18px 1fr auto}
+  .actors time{grid-area:1/3}
+  .actors span{grid-area:2/2/3/4}
+  .steps div{font-size:0}
+  .timeline li{grid-template-columns:46px 16px 1fr;gap:0 6px}
+  .next{grid-template-columns:1fr;gap:1px}
+  .next dd{margin-bottom:7px}
+}
+</style>
+<body>
+
+<!-- BLOC bandeau · toujours · cible à gauche, fenêtre observée à droite, heure locale du lecteur -->
+<header class="meta"><span>Portail clients / Pilote</span><span>17 déc. · 9 h 05 → 14 h 40</span></header>
+
+<!-- BLOC verdict · toujours · une pastille d'état, une phrase de résultat, une ligne de portée -->
+<section class="verdict warn">
+  <span class="pill"><i>!</i>Attend ta décision</span>
+  <h1>La recherche est livrée. Le paiement attend ton choix de prestataire.</h1>
+  <p>Trois lots sur six sont acceptés. Rien n’est encore sur la branche principale.</p>
+</section>
+
+<!-- BLOC à toi · seulement si quelque chose attend le lecteur · trois demandes au plus, la plus bloquante d'abord -->
+<section class="you">
+  <h2>À toi</h2>
+  <div><b>Choisir le prestataire de paiement</b>
+    <p>Le lot Paiement est suspendu depuis 13 h 10. <em>Conseillé :</em> le prestataire A, déjà couvert par les tests.</p></div>
+</section>
+
+<!-- BLOC qui fait quoi · dès qu'il y a deux acteurs · une ligne par fil ou sous-agent, enfants en retrait (classe sub) -->
+<section>
+  <h2>Qui fait quoi</h2>
+  <ul class="actors">
+    <li class="warn"><i>!</i><b>Pilote <small>Opus 5.5</small></b><span>attend ta réponse sur le paiement</span><time>depuis 13 h 10</time></li>
+    <li class="sub run"><i>●</i><b>Paiement <small>Astra</small></b><span>écrit le formulaire, sans le prestataire</span><time>actif à 14 h 37</time></li>
+    <li class="sub run"><i>●</i><b>Relecteur <small>Neon</small></b><span>relit l’export PDF</span><time>depuis 14 h 20</time></li>
+    <li class="sub ok"><i>✓</i><b>Recherche <small>Astra</small></b><span>a livré, lot relu et accepté</span><time>fini à 11 h 52</time></li>
+  </ul>
+</section>
+
+<!-- BLOC chiffres · deux à quatre mesures qui résument la période · chaque nombre dit ce qu'il compte -->
+<section class="tiles">
+  <div class="ok"><b>212 <small>/ 212</small></b><span>tests de la recherche réussis</span></div>
+  <div class="run"><b>3 <small>/ 6</small></b><span>lots acceptés</span></div>
+  <div class="warn"><b>1</b><span>décision en attente</span></div>
+</section>
+
+<!-- BLOC avancement · seulement s'il existe un plan dénombrable (lots, vagues, étapes) · un segment par élément -->
+<section>
+  <h2>Avancement · 6 lots</h2>
+  <div class="steps">
+    <div class="ok">Comptes</div><div class="ok">Fiches</div><div class="ok">Recherche</div>
+    <div class="run">Export PDF</div><div class="warn">Paiement</div><div>Relances</div>
+  </div>
+  <p class="legend"><b>3</b> acceptés · <b>1</b> en relecture · <b>1</b> suspendu · <b>1</b> à venir</p>
+</section>
+
+<!-- BLOC depuis le dernier check · trois à cinq faits datés, du plus ancien au plus récent -->
+<section>
+  <h2>Depuis le dernier check</h2>
+  <ol class="timeline">
+    <li class="ok"><time>10 h 20</time><i>✓</i><p><b>Recherche : 212 tests réussis sur 212.</b> Tests automatiques, sur le PC.</p></li>
+    <li class="ok"><time>11 h 52</time><i>✓</i><p><b>Recherche acceptée.</b> Le relecteur n’a relevé aucun défaut bloquant.</p></li>
+    <li class="warn"><time>13 h 10</time><i>!</i><p><b>Paiement suspendu.</b> Deux prestataires possibles, le mandat ne tranche pas.</p></li>
+    <li class="run"><time>14 h 20</time><i>→</i><p><b>Export PDF remis au relecteur.</b> Verdict attendu vers 15 h.</p></li>
+  </ol>
+</section>
+
+<!-- BLOC focus · un seul, pour LE fait marquant · barres avant/après ici, ou un schéma de deux ou trois boîtes -->
+<section class="card">
+  <div class="head"><b>Recherche · temps de réponse</b><span>5 000 fiches fictives, sur le PC</span></div>
+  <div class="bars">
+    <span>Avant</span><div class="bar idle"><i style="width:100%"></i></div><b class="num">840 ms</b>
+    <span>Après</span><div class="bar ok"><i style="width:23%"></i></div><b class="num">190 ms</b>
+  </div>
+  <p>Quatre fois plus rapide grâce à un index. À confirmer sur les données réelles.</p>
+</section>
+
+<!-- BLOC preuve · quand « ça marche » n'a pas le même sens partout · colonnes du moins au plus réel, quatre au plus · rond plein : prouvé, demi : en cours, vide : pas encore -->
+<section>
+  <h2>Ce qui est prouvé, et où</h2>
+  <div class="scroll"><table class="proof">
+    <tr><th></th><th>Tests automatiques</th><th>Essai réel</th><th>Branche principale</th></tr>
+    <tr><td>Recherche</td><td class="ok"><i class="full"></i></td><td><i></i></td><td><i></i></td></tr>
+    <tr><td>Export PDF</td><td class="run"><i class="half"></i></td><td><i></i></td><td><i></i></td></tr>
+    <tr><td>Paiement</td><td><i></i></td><td><i></i></td><td><i></i></td></tr>
+  </table></div>
+</section>
+
+<!-- BLOC suite · un à trois jalons : quand ou à quelle condition, puis ce qui se passe -->
+<section>
+  <h2>Suite</h2>
+  <dl class="next">
+    <dt>Dès ta réponse</dt><dd>Le pilote relance le lot Paiement.</dd>
+    <dt>Vers 15 h</dt><dd>Verdict du relecteur sur l’export PDF.</dd>
+    <dt>Ensuite</dt><dd>Contrôle complet des quatre lots, puis demande d’intégration.</dd>
+  </dl>
+</section>
+
+</body>
+</html>

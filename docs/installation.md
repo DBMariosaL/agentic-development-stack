@@ -1,16 +1,16 @@
-# Installer ou mettre à jour les neuf skills
+# Installer ou mettre à jour les onze skills
 
 La création de ce dépôt n'installe rien dans les profils actifs. Une installation demande un mandat couvrant les profils visés et une frontière de vague stable : un acteur en cours peut encore lire les anciennes instructions.
 
 ## Première installation
 
-Les neuf dossiers sous `package/` sont les dossiers de skills complets. Selon le profil utilisé, les racines habituelles sous Windows sont :
+Les onze dossiers sous `package/` sont les dossiers de skills complets. Selon le profil utilisé, les racines habituelles sous Windows sont :
 
 - Codex : `%USERPROFILE%\.codex\skills` ;
 - Claude Code : `%USERPROFILE%\.claude\skills` ;
 - Antigravity dans T3 : `%USERPROFILE%\.gemini\config\skills` (utiliser le dossier réel).
 
-Vérifier les chemins réellement utilisés par le client. Copier uniquement les neuf dossiers, après contrôle de leurs empreintes et de l'absence de dossiers existants de même nom. Contrôle des empreintes : `python -B tools/rc_update.py manifest --package package --out <fichier neuf>` doit produire un fichier identique à `manifest.json` ; après la copie, un `preflight` sur le dossier de skills installé, avec `manifest.json` comme manifeste précédent et comme nouveau manifeste, doit classer les neuf skills `already-new` (les autres dossiers du profil ne sont pas lus). Les cinq dépendances (`gpt-prompt-optimizer`, `claude-opus-prompt-optimizer`, `claude-fable-prompt-optimizer`, `unslop`, `gemini-neon-prompt-optimizer`) sont souvent déjà présentes dans un profil personnel : si une version existe déjà, suivre la procédure de mise à jour ci-dessous, qui ne remplace jamais une copie personnalisée.
+Vérifier les chemins réellement utilisés par le client. Copier uniquement les onze dossiers, après contrôle de leurs empreintes et de l'absence de dossiers existants de même nom. Contrôle des empreintes : `python -B tools/rc_update.py manifest --package package --out <fichier neuf>` doit produire un fichier identique à `manifest.json` ; après la copie, un `preflight` sur le dossier de skills installé, avec `manifest.json` comme manifeste précédent et comme nouveau manifeste, doit classer les onze skills `already-new` (les autres dossiers du profil ne sont pas lus). Les cinq dépendances (`gpt-prompt-optimizer`, `claude-opus-prompt-optimizer`, `claude-fable-prompt-optimizer`, `unslop`, `gemini-neon-prompt-optimizer`) sont souvent déjà présentes dans un profil personnel : si une version existe déjà, suivre la procédure de mise à jour ci-dessous, qui ne remplace jamais une copie personnalisée.
 
 La prise en compte des skills par une nouvelle conversation doit ensuite être constatée dans le client concerné. Unslop reste en invocation explicite (`allow_implicit_invocation: false`).
 
@@ -30,7 +30,7 @@ Le manifeste précédent doit être celui de la version réellement installée :
 
 ### Distributions et transitions
 
-L'outil connaît cinq distributions, définies dans son code ; un manifeste ne peut ni en ajouter ni changer les rôles :
+L'outil connaît sept distributions, définies dans son code ; un manifeste ne peut ni en ajouter ni changer les rôles :
 
 | Distribution | Skills | Manifeste |
 |---|---|---|
@@ -39,15 +39,17 @@ L'outil connaît cinq distributions, définies dans son code ; un manifeste ne p
 | `rc-core-with-dependencies-2` | trois skills RC et quatre dépendances, dont `claude-fable-prompt-optimizer` | `rc-update-manifest/2` (v10) |
 | `rc-core-with-dependencies-3` | quatre skills RC, dont `rc-start-project`, et quatre dépendances | `rc-update-manifest/2` (2 décembre 2026) |
 | `rc-core-with-dependencies-4` | quatre skills RC et cinq dépendances, dont `gemini-neon-prompt-optimizer` | `rc-update-manifest/2` (16 décembre 2026) |
+| `rc-core-with-dependencies-5` | cinq skills RC, dont `rc-council`, et cinq dépendances | `rc-update-manifest/2` (18 décembre 2026) |
+| `rc-core-with-dependencies-6` | six skills RC, dont `check-visuel`, et cinq dépendances | `rc-update-manifest/2` (18 décembre 2026) |
 
 Transitions acceptées : `rc-core` vers `rc-core`, `rc-core` vers `rc-core-with-dependencies`, `rc-core-with-dependencies` vers elle-même, et vers `rc-core-with-dependencies-2` depuis `rc-core`, `rc-core-with-dependencies` et elle-même, et vers `rc-core-with-dependencies-3` depuis les trois précédentes et elle-même. Un retour de v8 à v7 passe par `rollback` du plan appliqué ; l'outil ne retire jamais un skill par simple changement de distribution.
 
-La distribution `rc-core-with-dependencies-4` ajoute `gemini-neon-prompt-optimizer` aux huit skills précédents. Elle accepte les cinq origines, y compris elle-même. Conserver le manifeste installé avant la mise à jour.
+La distribution `rc-core-with-dependencies-4` ajoute `gemini-neon-prompt-optimizer` aux huit skills précédents. Elle accepte les cinq premières origines, y compris elle-même. La distribution `rc-core-with-dependencies-5` ajoute `rc-council` aux neuf skills précédents et accepte les six origines, y compris elle-même ; aucun retour de -5 vers -4 par changement de distribution. La distribution `rc-core-with-dependencies-6` ajoute `check-visuel` aux dix skills précédents et accepte les sept origines, y compris elle-même ; aucun retour de -6 vers -5 ou -4 par changement de distribution. Conserver le manifeste installé avant la mise à jour.
 
 ### Décisions par skill
 
 - Skills RC : règles inchangées depuis la v7. Copie de la version précédente : mise à jour ; déjà à jour : rien ; fichier personnalisé : conflit ; fichiers manquants ou versions mélangées : profil refusé.
-- Skill RC absent du manifeste précédent (`rc-start-project` depuis une version antérieure) : traité selon les règles des dépendances ci-dessous : installé s'il est absent ou si son dossier est vide, laissé tel quel s'il est déjà identique au paquet, en conflit sans écriture pour toute autre copie.
+- Skill RC absent du manifeste précédent (`rc-start-project`, `rc-council` ou `check-visuel` depuis une version antérieure) : traité selon les règles des dépendances ci-dessous : installé s'il est absent ou si son dossier est vide, laissé tel quel s'il est déjà identique au paquet, en conflit sans écriture pour toute autre copie.
 - Dépendances : absente ou dossier vide : installation (`install`) ; identique : aucune écriture (`already-new`) ; copie exacte de la version précédente du manifeste : mise à jour ; personnalisée, partielle ou dossier existant sans fichier géré : conflit, sans écriture.
 - Une ancienne copie de `claude-fable-prompt-optimizer` peut déjà exister dans un profil : la mise à jour depuis une version à trois dépendances la classe en conflit sans l'écraser ; pour installer la version du paquet, son propriétaire écarte lui-même ce dossier hors de la racine de skills avant le préflight. Sans cet accord, la copie reste en place et la migration reste partielle.
 - Fichiers inconnus dans un dossier de skill : conservés (`preserve-unknown`) ; un fichier inconnu à la place d'un chemin géré (même chemin à la casse près, ou dossier d'un fichier géré) fait refuser le profil. Dossiers hors de la distribution : ni lus ni modifiés.

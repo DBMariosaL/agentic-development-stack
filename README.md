@@ -10,7 +10,7 @@ Trois idées tiennent la stack :
 
 ## Démarrer
 
-1. Installe les neuf skills du dossier `package/` dans ton profil ([installation](docs/installation.md)).
+1. Installe les onze skills du dossier `package/` dans ton profil ([installation](docs/installation.md)).
 2. Dans un fil neuf de ton projet, écris : « Utilise `rc-start-project` pour démarrer ce projet ».
 3. Réponds aux questions. Chacune arrive avec une réponse conseillée.
 
@@ -109,7 +109,15 @@ Tout ce qui suit se décide à l'entretien et s'écrit dans le mandat. La colonn
 
 Ces choix concernent les nouveaux mandats. Si le mandat le prévoit, Claude Fable 5.2 `high` peut conseiller le pilote sur un désaccord persistant ou une décision critique. Tous deux partagent le quota Claude. La revue reste indépendante.
 
-## Les neuf skills
+## Demander un conseil
+
+Dans n'importe quel fil, avec ou sans programme en cours, tu peux écrire « fais un conseil avec Astra medium, Neon high et Fable medium sur… ». L'agent du fil charge `rc-council` : il prépare un dossier neutre, consulte en lecture seule des modèles de fournisseurs différents, vérifie lui-même ce qui porte leurs avis et te remet une seule recommandation, avec les désaccords qui restent. Trois formes existent : des avis croisés en un tour, une délibération en trois tours avec vote sur un texte commun, et la revue croisée d'un candidat ou d'une fonctionnalité. Le conseil ne décide rien à ta place et n'autorise rien : [mode d'emploi](docs/utilisation.md#demander-un-conseil).
+
+## Demander un check visuel
+
+Dans n'importe quel fil, tu peux écrire « check visuel de l'avancement du pilote depuis le dernier check ». L'agent du fil charge `check-visuel` : il relit l'état réel du fil visé et de ses sous-agents, puis affiche un visuel qui se lit en quelques secondes. Tu y vois si tu dois intervenir, ce qui a changé, qui fait quoi, ce qui est prouvé et la suite prévue. Une réponse d'une centaine de mots l'accompagne. Le check est en lecture seule : il ne lance, n'arrête et ne relance rien, et n'écrit à aucun des fils observés : [mode d'emploi](docs/utilisation.md#demander-un-check-visuel).
+
+## Les onze skills
 
 | Skill | Usage |
 |---|---|
@@ -117,6 +125,8 @@ Ces choix concernent les nouveaux mandats. Si le mandat le prévoit, Claude Fabl
 | `rc-coordinate-development` | Piloter : choisir le travail prêt, lancer les vagues, faire relire, accepter, poursuivre. |
 | `rc-prepare-socle-prompts` | Écrire les mandats des champions et tenir l'`AGENTS.md` court du projet. |
 | `rc-prepare-supervisor` | Écrire le mandat d'un superviseur séparé, quand il est imposé. |
+| `rc-council` | Tenir un conseil de plusieurs modèles sur une décision, une suite à donner ou un candidat, et remettre une recommandation. |
+| `check-visuel` | Montrer en un visuel où en sont un fil, un pilote ou des sous-agents, sans rien lancer ni modifier. |
 | `gpt-prompt-optimizer` | Filtre : un texte destiné à un modèle GPT. |
 | `claude-opus-prompt-optimizer` | Filtre : un texte destiné à Claude Opus. |
 | `claude-fable-prompt-optimizer` | Filtre : un texte destiné à Claude Fable. |
@@ -127,7 +137,7 @@ Le script `rc_state.py` tient le registre du programme et `rc_footprint.py` mesu
 
 ## Où en est la stack
 
-Les essais des configurations précédentes comprennent un projet réel de cinq vagues sur trois jours, plusieurs campagnes sur de petits programmes et deux entretiens de démarrage le 3 décembre 2026. La nouvelle répartition Opus, Astra et Neon reste à éprouver sur un programme complet, notamment pour la contre-revue du mandat et le passage de relais entre pilotes.
+Les essais des configurations précédentes comprennent un projet réel de cinq vagues sur trois jours, plusieurs campagnes sur de petits programmes et deux entretiens de démarrage le 3 décembre 2026. La nouvelle répartition Opus, Astra et Neon reste à éprouver sur un programme complet, notamment pour la contre-revue du mandat et le passage de relais entre pilotes. Le skill `rc-council`, ajouté le 18 décembre 2026, est écrit d'après deux conseils tenus à la main la veille ; il n'a pas encore été exécuté tel quel. Le skill `check-visuel`, ajouté le même jour, reprend la forme des checks demandés à la main les 16 et 17 décembre sur un projet réel ; un agent sans contexte l'a exécuté une fois de bout en bout sur ce projet, sans essai comparatif.
 
 La [qualification](docs/qualification.md) dit ce qui a été essayé, avec quoi et dans quelles limites. L'[historique](docs/historique.md) garde l'histoire des versions, les configurations de modèles essayées et l'organisation du dépôt.
 
@@ -143,4 +153,4 @@ La commande vérifie les empreintes du paquet et lance toutes les suites de test
 
 ## Licence
 
-MIT : [LICENSE](LICENSE). `unslop` est adapté de pstack de Lauren Tan (Poteto), et `rc-start-project` reprend la méthode d'entretien et les formats de glossaire et de fiche de décision des skills de Matt Pocock ; leurs notices sont dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT : [LICENSE](LICENSE). `unslop` est adapté de pstack de Lauren Tan (Poteto), `rc-start-project` reprend la méthode d'entretien et les formats de glossaire et de fiche de décision des skills de Matt Pocock, et `rc-council` adapte le skill `council` de tstack de Theo Browne ; leurs notices sont dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). `check-visuel` reprend la méthode du skill `catch-up` du même tstack, sans en copier de fichier ; la notice le précise.

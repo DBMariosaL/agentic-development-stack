@@ -1,6 +1,6 @@
 {
   "format": "rc-update-manifest/2",
-  "distribution": "rc-core-with-dependencies-4",
+  "distribution": "rc-core-with-dependencies-6",
   "skills": [
     {
       "name": "rc-coordinate-development",
@@ -16,6 +16,14 @@
     },
     {
       "name": "rc-start-project",
+      "role": "rc"
+    },
+    {
+      "name": "rc-council",
+      "role": "rc"
+    },
+    {
+      "name": "check-visuel",
       "role": "rc"
     },
     {
@@ -40,6 +48,26 @@
     }
   ],
   "files": [
+    {
+      "path": "check-visuel/SKILL.md",
+      "sha256": "84b1357591dd3cabcbe91f7ea66dafdbf1dfdfacc69d684a332e487870821740",
+      "bytes": 11120
+    },
+    {
+      "path": "check-visuel/agents/openai.yaml",
+      "sha256": "eab70c955f895d23fd9dd64b62b326e64ea044ed728c52d9e6903f101a272e98",
+      "bytes": 260
+    },
+    {
+      "path": "check-visuel/assets/check-template.html",
+      "sha256": "667288210c2d080a93c0be5b0083cef98ca1a38eebc81469ee28abcdcac143de",
+      "bytes": 10899
+    },
+    {
+      "path": "check-visuel/references/grammaire-visuelle.md",
+      "sha256": "840ea706303d1dd7396c7f162d47e4828bc8ae6dfc1e6ba9a2e03302a2fa7979",
+      "bytes": 7899
+    },
     {
       "path": "claude-fable-prompt-optimizer/SKILL.md",
       "sha256": "c6d9093f22e3263a2f8c73477fbac53352667e6a4bc519743c706c7988913006",
@@ -356,6 +384,21 @@
       "bytes": 160960
     },
     {
+      "path": "rc-council/SKILL.md",
+      "sha256": "59beb300c2bb2d5dcabd2d8b4468c9999d3f8e64b6cbd7355798afe8e728e678",
+      "bytes": 12979
+    },
+    {
+      "path": "rc-council/agents/openai.yaml",
+      "sha256": "45f9ab0a7bb52e4b38bb9cd39c5037443c2a4ca7d9acb0ed63f6c8b08685a980",
+      "bytes": 291
+    },
+    {
+      "path": "rc-council/references/briefs.md",
+      "sha256": "7772ff75fe87caeaf11808c802f377e135954fc1b002503688c0f4996fa505b1",
+      "bytes": 9808
+    },
+    {
       "path": "rc-prepare-socle-prompts/SKILL.md",
       "sha256": "c823fb0262c9d80e9f22395b84cad66813687993c3298006bd661aa6068886cb",
       "bytes": 7831
@@ -426,5 +469,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "1469f3e46625074dcb14a5f6d4fd53231bba537cccfcc90918f90cb9dc5479fc"
+  "digest": "e78722faa5b694cd7b8df333a6a55d2a4ce9406f25e23a7357b0978ac226b046"
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "RC — conseil multimodèle"
+  short_description: "Recouper les avis de modèles différents"
+  default_prompt: "Utilise $rc-council pour tenir un conseil entre plusieurs modèles sur cette question et me remettre une seule recommandation, avec les désaccords."

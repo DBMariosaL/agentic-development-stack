@@ -281,9 +281,9 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "sha256": "ef1fb50fde0e230ac909df6d1878f3d9dd553603aeb7153b41e139d21bae551f",
-      "bytes": 15047,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
+      "bytes": 16330,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "gpt62-optimizer-20261201",
@@ -314,8 +314,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tools/rc_update.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "a8351a0652cd431f01291d137dd45277e2efcd067011867a5b2ff52c8001ae00",
-      "sha256": "009fd198e734295d1c60e5dad0b31932d18bb78597ab2c4082d2e235b75da107",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "sha256": "030a3c171440ab51c3e2bc65a3fcd492c3fa7010ce3c2ea73f0ccd08fd525888",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "tools/rc_update.py",
         "source_group": "rc-stack-v10-20261116",
@@ -332,7 +332,7 @@
           "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
         }
       },
-      "bytes": 59865
+      "bytes": 60789
     },
     {
       "path": "tests/updater/test_rc_update.py",
@@ -660,8 +660,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tools/check.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
-      "sha256": "defc1607f5a0f2bc4d55a558214f1635ce623ef5204fd3d3a4d01126fd0a1681",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "tools/check.py",
         "source_group": "rc-stack-v10-20261116",
@@ -678,15 +678,15 @@
           "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
         }
       },
-      "bytes": 23747
+      "bytes": 23786
     },
     {
       "path": "tests/updater/test_rc_update_v8.py",
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tests/updater/test_rc_update_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
-      "sha256": "b226ab9a5d80fcb70ebd3f432750a9ae22c894c512d358b2f41f323690ee2105",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "sha256": "c5493062cd53cbf8a5315c2d59636e41997f71aac55403d5b1fe3bff69d95e2d",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "tests/updater/test_rc_update_v8.py",
         "source_group": "rc-stack-v10-20261116",
@@ -703,16 +703,16 @@
           "adaptation": "v9 edit"
         }
       },
-      "bytes": 41797
+      "bytes": 43032
     },
     {
       "path": "tests/package/test_package_v8.py",
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tests/package/test_package_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-      "sha256": "ef29a57be75b994a5438f4e38a09f4e8a6537bd4d6f2af86e1524470d3884a98",
+      "sha256": "2fe824406e5fdd5dff28911f4d4b2fc859939d25fb3c26670055bd2a9e0b614f",
       "bytes": 52614,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "tests/package/test_package_v8.py",
         "source_group": "gpt62-optimizer-20261201",
@@ -1862,8 +1862,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "THIRD_PARTY_NOTICES.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "be595f8bbe82b56af12f143cad2d63abd1ffb7e420cb3176c4f048a9dadcfb0a",
-      "sha256": "25004fe873517530278d194fc6fb002c69aa454d8f140e32d6061e4b2c7b79b5",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02",
+      "sha256": "92a9ed6dc3ccd91d9ba70cc0dc2ff4ba6ff8f1ae0548317ba4874e93f46614ae",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "THIRD_PARTY_NOTICES.md",
         "source_group": "rc-stack-generic-v9.1.2-20261112",
@@ -1878,8 +1878,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "README.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "eb7b90eaeba209439bad09bb1b5bbb0c291d136e5b5e53a9e594ba9b70b72b09",
-      "sha256": "47e2c8cdd5cfb5e1772821efafea992e36b0c6ff62ba4ab28f34489cfceaea52",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "sha256": "154aead049ef3f8d34b6e112f4a3511f0a8b1f2e6076b47104d6fd143e74a608",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "README.md",
         "source_group": "rc-stack-v10-20261116",
@@ -1896,15 +1896,15 @@
           "adaptation": "generic release preparation"
         }
       },
-      "bytes": 9805
+      "bytes": 12016
     },
     {
       "path": "docs/installation.md",
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "docs/installation.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "9434a3145098f7e8ec785a19f76451403144b889434d9b389b50a7f0d5a4edcf",
-      "sha256": "b5ebac9a547d3102200834490b819f7745adfd9cf24152a0209fcd6a5132b660",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "sha256": "3ed7201564be8f78f4df5d5caac7ca899b61882996e2e1ea45a1d19464628cb6",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "docs/installation.md",
         "source_group": "rc-stack-v10-20261116",
@@ -1921,7 +1921,7 @@
           "adaptation": "generic release preparation"
         }
       },
-      "bytes": 9755
+      "bytes": 10493
     },
     {
       "path": "package/rc-coordinate-development/scripts/rc_launch_guard.py",
@@ -1986,16 +1986,16 @@
       "source_group": "readme-refonte-20261203",
       "source": "sections moved out of README.md when it was shortened",
       "source_sha256": null,
-      "sha256": "6ac6423c4a35cd087e49ba9562c05599ba1184ddc24d4105c44330f9681f269e",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12)"
+      "sha256": "37ea0cb2a060ba65d2b7d584ad02ea86738c8e1281c271e5639e9a67b0137737",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18"
     },
     {
       "path": "docs/utilisation.md",
       "source_group": "usage-guide-20261202",
       "source": "authored on 2026-12-02 from a field report on a fifteen-day project",
       "source_sha256": null,
-      "sha256": "ca868e18792fc2e542ddc68ae74e04aa6596c4ec6c3893ef8583d00a69db4c43",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
+      "sha256": "f3c28830575e83ddb4d3f84681fdf1231059c414f6a4209c9331d7d458db5cfe",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18"
     },
     {
       "path": "docs/dependencies.md",
@@ -2091,9 +2091,9 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "tests/updater/test_update_from_previous.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "cca7a0ba0f16c419a58c39c5da3f60a02efb987e10a307ec5904d3f1119c36e9",
-      "sha256": "7820ccf04c44a5fbb3b9d393e1c3a4d44ccd9a9440b9feecd4cd15ea933e05b6",
-      "bytes": 13672,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "sha256": "cd888f7767b6c12d11a42422af9a92b14dc5888c11249e59d38c22e17f628a3f",
+      "bytes": 13740,
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
       "previous_record": {
         "path": "tests/updater/test_update_from_previous.py",
         "source_group": "gpt62-optimizer-20261201",
@@ -2449,6 +2449,69 @@
       "sha256": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
       "bytes": 1738,
       "adaptation": "Shared optimizer icon"
+    },
+    {
+      "path": "package/rc-council/agents/openai.yaml",
+      "source_group": "council-20261218",
+      "source": "created for rc-council from two councils held by hand on 2026-12-17; cross-review form adapted from github.com/t3dotgg/tstack skills/council (MIT, commit b4260d887cf22bd26617cdf86847138577d46414), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "45f9ab0a7bb52e4b38bb9cd39c5037443c2a4ca7d9acb0ed63f6c8b08685a980",
+      "bytes": 291,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-council/references/briefs.md",
+      "source_group": "council-20261218",
+      "source": "created for rc-council from two councils held by hand on 2026-12-17; cross-review form adapted from github.com/t3dotgg/tstack skills/council (MIT, commit b4260d887cf22bd26617cdf86847138577d46414), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "7772ff75fe87caeaf11808c802f377e135954fc1b002503688c0f4996fa505b1",
+      "bytes": 9808,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-council/SKILL.md",
+      "source_group": "council-20261218",
+      "source": "created for rc-council from two councils held by hand on 2026-12-17; cross-review form adapted from github.com/t3dotgg/tstack skills/council (MIT, commit b4260d887cf22bd26617cdf86847138577d46414), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "59beb300c2bb2d5dcabd2d8b4468c9999d3f8e64b6cbd7355798afe8e728e678",
+      "bytes": 12979,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/check-visuel/agents/openai.yaml",
+      "source_group": "check-visuel-20261218",
+      "source": "created for check-visuel from the visual progress checks requested by hand on 2026-12-16 and 2026-12-17; method adapted from github.com/t3dotgg/tstack skills/catch-up (MIT, commit b4260d887cf22bd26617cdf86847138577d46414), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "eab70c955f895d23fd9dd64b62b326e64ea044ed728c52d9e6903f101a272e98",
+      "bytes": 260,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/check-visuel/assets/check-template.html",
+      "source_group": "check-visuel-20261218",
+      "source": "created for check-visuel from the visual progress checks requested by hand on 2026-12-16 and 2026-12-17; method adapted from github.com/t3dotgg/tstack skills/catch-up (MIT, commit b4260d887cf22bd26617cdf86847138577d46414), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "667288210c2d080a93c0be5b0083cef98ca1a38eebc81469ee28abcdcac143de",
+      "bytes": 10899,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/check-visuel/references/grammaire-visuelle.md",
+      "source_group": "check-visuel-20261218",
+      "source": "created for check-visuel from the visual progress checks requested by hand on 2026-12-16 and 2026-12-17; method adapted from github.com/t3dotgg/tstack skills/catch-up (MIT, commit b4260d887cf22bd26617cdf86847138577d46414), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "840ea706303d1dd7396c7f162d47e4828bc8ae6dfc1e6ba9a2e03302a2fa7979",
+      "bytes": 7899,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/check-visuel/SKILL.md",
+      "source_group": "check-visuel-20261218",
+      "source": "created for check-visuel from the visual progress checks requested by hand on 2026-12-16 and 2026-12-17; method adapted from github.com/t3dotgg/tstack skills/catch-up (MIT, commit b4260d887cf22bd26617cdf86847138577d46414), see THIRD_PARTY_NOTICES.md",
+      "source_sha256": null,
+      "sha256": "84b1357591dd3cabcbe91f7ea66dafdbf1dfdfacc69d684a332e487870821740",
+      "bytes": 11120,
+      "adaptation": "new"
     }
   ],
   "v9_reference": {
@@ -2489,7 +2552,11 @@
     "unslop_license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
     "unslop_original_revision": "unknown; upstream observed for licence and attribution, not a claim of byte identity",
     "license": "MIT",
-    "owner_declaration_fable": "2026-11-16: claude-fable-prompt-optimizer created by owner"
+    "owner_declaration_fable": "2026-11-16: claude-fable-prompt-optimizer created by owner",
+    "council_upstream": "https://github.com/t3dotgg/tstack/tree/main/skills/council",
+    "council_license": "MIT, Copyright (c) 2026 Theo Browne",
+    "council_license_url": "https://github.com/t3dotgg/tstack/blob/main/LICENSE",
+    "council_license_sha256": "8095f9a9f97d074131f6a2ce09b952d12c18b36f09f4e5df0517c4e64e82c851"
   },
   "v9_1_2_reference": {
     "accepted_snapshot": "v9.1.2",

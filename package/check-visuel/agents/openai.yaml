@@ -1,0 +1,4 @@
+interface:
+  display_name: "RC — check visuel"
+  short_description: "Point d'avancement visuel sur un fil et ses sous-agents"
+  default_prompt: "Utilise $check-visuel pour me montrer où en est ce fil et ce que font ses sous-agents depuis le dernier check."
