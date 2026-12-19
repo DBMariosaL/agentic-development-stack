@@ -405,6 +405,7 @@ def validate_wave2(doc, directory=None, check_paths=False, self_path=None):
                         f'{name}: no documentary review sha256 matches the local artifact (its reviews cover other bytes)')
     env = doc.get('envelope')
     errors.extend([] if env is None else field_errors(env, 'envelope', (('reason', TEXT),)))
+    errors.extend(_envelope_round_errors(env, _list_field(doc, 'decisions')))
     require(isinstance(doc.get('actors'), list) and len(actors) == len(doc['actors']), 'actors must be a list of objects')
     for index, actor in enumerate(actors):
         require(text(actor.get('role')) and text(actor.get('correlation')) and member(sval(actor, 'status'), ACTOR_STATUSES)
@@ -1009,6 +1010,7 @@ def check_evolution(old, new, owner_change=False, before=None):
                 errors.append('candidate seq cannot decrease or disappear')
             elif nc.get('seq') == oc.get('seq') and nc != oc:
                 errors.append('a frozen candidate is immutable; freeze a new seq')
+        errors.extend(_check_envelope_evolution(old, new))
     elif k == 'program':
         oo = {o['id']: o for o in _items(old.get('outcomes')) if text(o.get('id'))}
         no = {o['id']: o for o in _items(new.get('outcomes')) if text(o.get('id'))}
@@ -1028,6 +1030,170 @@ MOTIVE_MIN = 3
 def meaningful(value):
     """At least three letters or decimal digits: the tool checks that a motive says something, never its worth."""
     return isinstance(value, str) and sum(ch.isalpha() or ch.isdecimal() for ch in value) >= MOTIVE_MIN
+
+
+# ---------------------------------------------------------------- opt-in review bound
+
+ROUND_LIMIT = ((lambda v: type(v) is int and v >= 1), 'integer >= 1')
+ROUND_FIELDS = (('max_candidate_rounds', ((lambda v: v is None or ROUND_LIMIT[0](v)), 'null or ' + ROUND_LIMIT[1])),
+                ('overrides', ((lambda v: v is None or isinstance(v, list)), 'null or list of objects')))
+MOTIVE = (meaningful, f'text with at least {MOTIVE_MIN} letters or decimal digits')
+OVERRIDE_FIELDS = (('authority', MOTIVE), ('reason', MOTIVE), ('new_limit', ((lambda v: type(v) is int), 'integer')))
+
+
+def _list_field(mapping, key):
+    """The list held under key, or [] when the mapping or the value has another shape."""
+    value = mapping.get(key) if isinstance(mapping, dict) else None
+    return value if isinstance(value, list) else []
+
+
+def _bounded_limit(env):
+    """envelope.max_candidate_rounds when the wave opted into a bound (an integer >= 1, never a bool), else None:
+    without it the envelope stays free, reason and every other key included."""
+    limit = env.get('max_candidate_rounds') if isinstance(env, dict) else None
+    return limit if ROUND_LIMIT[0](limit) else None
+
+
+def _override_decision(entry):
+    """The exact decisions line that traces one override: compact JSON, so two different overrides never share a
+    line and the line never holds a raw line break. Call it on a well-formed entry only."""
+    payload = {'limit': entry['new_limit'], 'authority': entry['authority'], 'reason': entry['reason']}
+    return 'envelope-override:' + json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
+
+
+def _evaluated_seqs(reviews):
+    """Candidate seqs that hold at least one done review: the rounds a bound counts, each seq once."""
+    return {r['candidate_seq'] for r in _items(reviews)
+            if type(r.get('candidate_seq')) is int and sval(r, 'status') == 'done'}
+
+
+def _envelope_round_errors(env, decisions):
+    """Shape of the opt-in review bound. Overrides are checked only on a bounded wave: each one raises the limit
+    and is traced by its exact line in decisions."""
+    if not isinstance(env, dict):
+        return []  # the envelope type has its own message
+    declared = {'max_candidate_rounds': None, 'overrides': None, **env}  # an absent key reads as null
+    limit = _bounded_limit(env)
+    if limit is None:
+        return field_errors(declared, 'envelope', ROUND_FIELDS[:1])
+    errors = field_errors(declared, 'envelope', ROUND_FIELDS[1:])
+    for index, entry in enumerate(_list_field(env, 'overrides')):
+        label = f'envelope.overrides[{index}]'
+        problems = field_errors(entry, label, OVERRIDE_FIELDS)
+        if not problems:
+            line = _override_decision(entry)
+            if entry['new_limit'] <= limit:
+                problems.append(f'{label}.new_limit: expected an integer above {limit} (each override raises the '
+                                f'limit), got {entry["new_limit"]}')
+            if line not in decisions:
+                problems.append(f'{label}: decisions must hold its exact line {line}')
+            limit = max(limit, entry['new_limit'])
+        errors.extend(problems)
+    return errors
+
+
+def _check_envelope_evolution(old, new):
+    """Rules of a bounded wave between two versions: done reviews of evaluated candidates stay, the bound and the
+    recorded overrides are immutable, a new override brings its decisions line in the same write, and a new
+    candidate freeze is refused once the evaluated rounds reach the limit in force before the write."""
+    old_env = old.get('envelope')
+    new_env = new.get('envelope')
+    old_limit = _bounded_limit(old_env)
+    new_limit = _bounded_limit(new_env)
+    if (old_limit, new_limit) == (None, None):
+        return []
+    old_eval = _evaluated_seqs(old.get('reviews'))
+    new_eval = _evaluated_seqs(new.get('reviews'))
+    new_overrides = _list_field(new_env, 'overrides')
+    old_overrides = _list_field(old_env, 'overrides') if old_limit is not None else []
+    old_decisions, new_decisions = _list_field(old, 'decisions'), _list_field(new, 'decisions')
+    errors = []
+    if old_eval - new_eval:
+        errors.append(f'evaluated candidate_seq {", ".join(map(str, sorted(old_eval - new_eval)))} cannot be removed '
+                      'on a bounded wave (envelope.max_candidate_rounds): keep at least one done review of each '
+                      'evaluated candidate')
+    if old_limit not in (None, new_limit):
+        return errors + [f'envelope.max_candidate_rounds is immutable once set ({old_limit}): it cannot be changed, '
+                         'set to null or removed; raise the limit with a new envelope.overrides entry']
+    if not _exact_json_equal(new_overrides[:len(old_overrides)], old_overrides):
+        errors.append('envelope.overrides: recorded overrides are immutable; only append a new entry at the end')
+    for entry in new_overrides[len(old_overrides):]:
+        if not field_errors(entry, 'envelope.overrides', OVERRIDE_FIELDS):  # a malformed entry is left to validation
+            line = _override_decision(entry)
+            if line not in new_decisions or line in old_decisions:
+                errors.append('envelope.overrides: a new override needs its exact line added to decisions in the '
+                              f'same write, never a line the state already held: {line}')
+    oc, nc = old.get('candidate'), new.get('candidate')
+    if isinstance(nc, dict) and type(nc.get('seq')) is int and (
+            not isinstance(oc, dict) or (type(oc.get('seq')) is int and nc['seq'] > oc['seq'])):
+        # Limit in force before this write: the last recorded override, else the bound (new_limit equals old_limit
+        # here, or is the bound this very write sets). An override added by this write does not count yet.
+        limits = [new_limit] + [e['new_limit'] for e in _items(old_overrides[-1:]) if type(e.get('new_limit')) is int]
+        prior_eval = old_eval | {s for s in new_eval if s < nc['seq']}
+        if len(prior_eval) >= limits[-1]:
+            errors.append(f'envelope.max_candidate_rounds: {len(prior_eval)} evaluated candidate rounds reach the '
+                          f'limit {limits[-1]}, candidate seq {nc["seq"]} cannot be frozen; first record, in a write '
+                          'of its own, an envelope.overrides entry {authority, reason, new_limit} with its exact '
+                          'JSON line in decisions: envelope-override:{"limit":<new_limit>,"authority":"...",'
+                          '"reason":"..."}')
+    return errors
+
+
+# ---------------------------------------------------------------- size warnings
+
+ENVELOPE_WARN_BYTES = 8192  # compact UTF-8 bytes of one wave envelope
+OUTCOME_WARN_BYTES = 16384  # compact UTF-8 bytes of one outcome
+OUTCOMES_TOTAL_WARN_BYTES = 262144  # compact UTF-8 bytes of the whole outcomes list
+SIZE_ADVICE = {
+    'envelope_size': 'keep in envelope what bounds the wave; move reports, logs and review texts to files named in '
+                     'artifacts',
+    'outcome_size': 'keep in the outcome what the index needs; move its history and reports to its wave or to a '
+                    'file it references',
+    'outcomes_total_size': 'every resume reads the whole outcomes list: move the detail of closed outcomes to their '
+                           'waves or to files they reference'}
+
+
+def _compact_bytes(value):
+    """UTF-8 size of the compact JSON of a value; a lone surrogate that strict JSON admits is counted escaped."""
+    return len(json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8', errors='backslashreplace'))
+
+
+def _size_warning(kind, target, value, threshold):
+    size = _compact_bytes(value)
+    return [{'kind': kind, 'target': target, 'compact_bytes': size, 'threshold_bytes': threshold,
+             'advice': SIZE_ADVICE[kind]}] if size > threshold else []
+
+
+def _referenced_waves(doc, directory):
+    """Documents of the waves an index references, by the first state_ref that names each file: read once per
+    resolved file, inside the index directory only, an unreadable file being skipped as index_drifts does."""
+    out, seen, base = {}, set(), Path(directory).resolve()
+    for o in _items(doc.get('outcomes')):
+        ref = o.get('state_ref')
+        if local_path(ref):
+            target = (base / ref.replace('\\', '/')).resolve()
+            try:
+                if target not in seen and base in target.parents:
+                    out[ref] = load(target)
+            except (OSError, ValueError):
+                pass
+            seen.add(target)
+    return out
+
+
+def _size_warnings(doc, waves=None):
+    """Sizes worth a look, never a refusal: the envelope of each wave that is not terminal (waves maps a state_ref
+    to its document; without it, doc itself under the target 'envelope'), each outcome of an index and its whole
+    outcomes list. Only a size strictly above its threshold is reported."""
+    out = []
+    for target, wave in (waves or {'envelope': doc}).items():
+        if kind_of(wave) == 'wave2' and sval(wave.get('state'), 'phase') not in TERMINAL_PHASES:
+            out += _size_warning('envelope_size', target, wave.get('envelope'), ENVELOPE_WARN_BYTES)
+    if kind_of(doc) == 'program':
+        for o in _items(doc.get('outcomes')):
+            out += _size_warning('outcome_size', o.get('id'), o, OUTCOME_WARN_BYTES)
+        out += _size_warning('outcomes_total_size', 'outcomes', doc.get('outcomes'), OUTCOMES_TOTAL_WARN_BYTES)
+    return out
 
 
 def drifted_artifacts(doc, directory, closing=False):
@@ -1627,6 +1793,9 @@ def cmd_check(args):
         result['drifted_artifacts'] = drifted
     if kind_of(doc) in CLOSED_KEYS:
         result['unknown_keys'] = unknown_keys(doc)
+        warnings = _size_warnings(doc, _referenced_waves(doc, path.parent))
+        if warnings:
+            result['size_warnings'] = warnings
     return result, bool(errors)
 
 
@@ -1678,7 +1847,7 @@ def cmd_resume(args):
     jpath = program_path.parent / 'journal.jsonl'
     successor = 'a successor first takes the file with claim --takeover --evidence'
     actions, waves, ops, known = [], [], [], {}
-    shared = {}
+    shared, loaded = {}, {}
     for o in _items(doc.get('outcomes')):
         ref = o.get('state_ref')
         if text(ref) and local_path(ref) and (program_path.parent / ref).resolve().is_file():
@@ -1687,6 +1856,7 @@ def cmd_resume(args):
     for target, group in shared.items():
         wave = group['wave'] = load(target)
         ref, ids = group['ref'], [o.get('id') for o in group['outcomes']]
+        loaded[ref] = wave  # read once here, measured by the size warnings below
         state = wave.get('state') if isinstance(wave.get('state'), dict) else {}
         phase = group['phase'] = sval(state, 'phase')
         group['ident'] = wave_identity(target, jpath)
@@ -1779,10 +1949,12 @@ def cmd_resume(args):
     if errors:
         actions.insert(0, 'consistency errors must be reconciled before using this summary to launch anything')
     actions = list(dict.fromkeys(actions))  # same text once, first position kept
+    warnings = _size_warnings(doc, loaded)
     return {'owner': doc.get('owner'), 'status': sval(doc, 'status'), 'revision': doc.get('revision'),
             'last_milestone': doc.get('last_milestone'), 'ready': view, 'waves': waves,
             'unapplied_events': unapplied, 'uncertain_operations': uncertain, 'journal_entries': len(journal),
-            'closure_pending': closure_pending, 'consistency_errors': errors, 'actions': actions, 'limits': LIMITS}, \
+            'closure_pending': closure_pending, 'consistency_errors': errors, 'actions': actions,
+            **({'size_warnings': warnings} if warnings else {}), 'limits': LIMITS}, \
         bool(errors or uncertain)
 
 
@@ -1889,7 +2061,10 @@ INIT_TEMPLATES = {
                    'default null: text or null (both text when status is done or not_required), '
                    'candidate_seq: null (documentary review) or the seq of a frozen candidate, 1 to the current seq}',
         'decisions': 'default []: list of strings',
-        'envelope': 'default null: null or {reason: text, ...}',
+        'envelope': 'default null: null or {reason: text, ...}; optional max_candidate_rounds: integer >= 1, immutable '
+                    'once set, bounds the candidates that hold a done review; optional overrides: list of '
+                    '{authority, reason, new_limit}, append-only, each with its exact line in decisions: '
+                    'envelope-override:{"limit":<new_limit>,"authority":"...","reason":"..."}',
         'state': {'next_action': 'required: nonempty text', 'blockers': 'default []: list of strings',
                   'consumed': 'default {}: object artifact -> {version: text, sha256: 64 hex}'}},
 }

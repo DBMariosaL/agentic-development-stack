@@ -380,8 +380,8 @@
     },
     {
       "path": "rc-coordinate-development/scripts/rc_state.py",
-      "sha256": "f2db1067e33132ff203fe17bbc56b7fe09ced1da71a9e973a089c70a5ceb7391",
-      "bytes": 162560
+      "sha256": "6a5b358d16afb4e483a0da5d087c3be7344385b7c2ce7c73b719b2f24370a0a2",
+      "bytes": 172941
     },
     {
       "path": "rc-council/SKILL.md",
@@ -469,5 +469,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "265eaf34ddb5a8387354efe5f376d939be7e0744f17278caaedd0f2bc2b4cbc0"
+  "digest": "8091425d9868e887b5edaa9e9453722882fb22ef359d2c4f73b909365226fb13"
 }
