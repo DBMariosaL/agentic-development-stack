@@ -193,9 +193,9 @@
       "source_group": "v11-simplification-r3",
       "source": "package/rc-coordinate-development/scripts/rc_state.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
-      "sha256": "6a5b358d16afb4e483a0da5d087c3be7344385b7c2ce7c73b719b2f24370a0a2",
-      "bytes": 172941,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19)",
+      "sha256": "cbf4987feb87cfd3cc93ae3d041d17b5195816060ec866f464a4669a8fb4d68b",
+      "bytes": 178405,
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/scripts/rc_state.py",
         "source_group": "rc-stack-v10-20261116",
@@ -290,9 +290,9 @@
       "source_group": "v11-simplification-r3",
       "source": "manifest.json at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
-      "sha256": "31120ed6ced7dff07f755e1dca2d919d410d5bdeaca8bb70e0c53c3ff7bf5819",
+      "sha256": "be76dabf2a77d6a6455b664626ff44773a58771bcd43d58e2b3d437274905784",
       "bytes": 16330,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19)",
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19)",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -677,9 +677,9 @@
       "source_group": "v11-simplification-r3",
       "source": "tools/check.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
-      "sha256": "589a9baecbdf3d5a977eb4aea9b13e12e6c265082f0fc1b9ea73c04f4cbff540",
+      "sha256": "2544bcf60f545fa6b0390745823bc2a2b2da678134a3e37114c77ef19b54e01e",
       "bytes": 23786,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19)",
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19)",
       "previous_record": {
         "path": "tools/check.py",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -2103,6 +2103,15 @@
       "source_sha256": null,
       "sha256": "f0a6cc94ab1c43cff1cfe6c5d0011f42edb2117fd7d910e116a203e2cf446c8e",
       "bytes": 28920,
+      "adaptation": "new"
+    },
+    {
+      "path": "tests/state/test_rc_state_v11_transition.py",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-3)",
+      "source_sha256": null,
+      "sha256": "e018cde6f368d73d058cf696b02e7cfa8d5886aede1befd6195b68418188e363",
+      "bytes": 29923,
       "adaptation": "new"
     },
     {

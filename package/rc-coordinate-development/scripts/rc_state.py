@@ -10,6 +10,7 @@ import argparse
 import contextlib
 import copy
 import datetime
+import functools
 import hashlib
 import importlib.util
 import json
@@ -330,13 +331,99 @@ def _program_back_reference(wave_path, program_path):
     return False
 
 
+def _require(errors, cond, msg):
+    if not cond:
+        errors.append(msg)
+
+
+def _wave_member_errors(doc, actors, errors):
+    """Actor and intent rules of a v2 wave, read from the document alone; returns its intents."""
+    require = functools.partial(_require, errors)
+    require(isinstance(doc.get('actors'), list) and len(actors) == len(doc['actors']), 'actors must be a list of objects')
+    for index, actor in enumerate(actors):
+        require(text(actor.get('role')) and text(actor.get('correlation')) and member(sval(actor, 'status'), ACTOR_STATUSES)
+                and (actor.get('ref') is None or text(actor.get('ref')))
+                and (actor.get('target') is None or text(actor.get('target'))),
+                f'actors[{index}]: role, correlation, status, ref(text|null), target(text|null) required')
+    where = documentary_only(doc)
+    if where:
+        for index, actor in enumerate(actors):
+            require(sval(actor, 'status') not in LIVE_ACTOR or documentary_role(actor.get('role'))
+                    or migrated_legacy(doc, actor),
+                    f'actors[{index}]: live actor with role {actor.get("role")!r} in a wave {where}: only role '
+                    '"reviewer" (documentary review) may be live; record its end with status and evidence, '
+                    'or authorize and pass launched first')
+    correlations = [a.get('correlation') for a in actors if text(a.get('correlation'))]
+    for corr in sorted({c for c in correlations if correlations.count(c) > 1}):
+        first = next(a for a in actors if a.get('correlation') == corr)
+        errors.append(f'duplicate actor correlation {corr}: actor {corr} already exists (role {first.get("role")!r}, '
+                      f'status {first.get("status")!r}; a confirmed launch resolution, intent resolve or write '
+                      '--resolve-intent, creates it): change it with {"op":"update","path":"actors","match":'
+                      f'{{"correlation":{json.dumps(corr, ensure_ascii=False)}}},"value":{{...}}}}, never append it again')
+    intents = _items(doc.get('intents'))
+    require(isinstance(doc.get('intents'), list) and len(intents) == len(doc['intents']), 'intents must be a list of objects')
+    seen, pending_targets = set(), set()
+    for index, intent in enumerate(intents):
+        label = f'intents[{index}]'
+        ok = (text(intent.get('correlation')) and member(intent.get('op'), INTENT_OPS)
+              and text(intent.get('target')) and member(sval(intent, 'status'), INTENT_STATUSES))
+        require(ok, label + ': correlation, op, target, status required')
+        if not ok:
+            continue
+        require(intent['correlation'] not in seen, label + ': duplicate correlation')
+        seen.add(intent['correlation'])
+        if intent['status'] == 'confirmed':
+            require(text(intent.get('result_ref')) or text(intent.get('evidence')),
+                    label + ': confirmed intent requires result_ref, or an evidence of what was observed')
+        if intent['status'] == 'pending':
+            key = (intent['op'], intent['target'])
+            require(key not in pending_targets, label + ': second pending intent for the same op/target')
+            pending_targets.add(key)
+    return intents
+
+
+def _wave_phase_errors(doc, state, phase, actors, intents, frozen, errors):
+    """Review, wait and closing rules of a v2 wave, read from the document alone; frozen is its well-formed
+    candidate, or None."""
+    require = functools.partial(_require, errors)
+    reviews = _items(doc.get('reviews'))
+    for index, review in enumerate(doc.get('reviews') if isinstance(doc.get('reviews'), list) else []):
+        if not isinstance(review, dict):
+            continue
+        seq = review.get('candidate_seq')
+        top = frozen['seq'] if frozen is not None else 0
+        require(seq is None or (type(seq) is int and 1 <= seq <= top),
+                f'reviews[{index}].candidate_seq: expected null or the seq of a frozen candidate (1 to {top}), got '
+                + (repr(seq) if type(seq) is int else got(seq)))
+    if member(phase, WAITLIKE):
+        require(_wait_shape(state.get('waiting')),
+                f'{phase} requires state.waiting {{kind, detail, trigger, resume, from}}')
+    else:
+        require(state.get('waiting') is None, 'state.waiting must be null outside blocked and waiting phases')
+    live_targets = [a.get('target') for a in actors if sval(a, 'status') in LIVE_ACTOR and text(a.get('target'))]
+    require(len(live_targets) == len(set(live_targets)), 'two live actors on the same target')
+    if member(phase, TERMINAL_PHASES):
+        live = [a.get('correlation') for a in actors if sval(a, 'status') in LIVE_ACTOR]
+        require(not live, f'{phase} with live or unknown actors (reconcile them first): ' + ', '.join(map(str, live)))
+        pending = [i.get('correlation') for i in intents if sval(i, 'status') == 'pending']
+        require(not pending, f'{phase} with unresolved intents: ' + ', '.join(map(str, pending)))
+    if phase in {'completed', 'completed_partial'}:
+        require(isinstance(doc.get('candidate'), dict), f'{phase} requires a frozen candidate')
+        if frozen is not None:
+            covering = [r for r in reviews if r.get('candidate_seq') == frozen['seq'] and r.get('artifact') == frozen['artifact']
+                        and isinstance(r.get('sha256'), str) and r['sha256'].lower() == frozen['sha256'].lower()]
+            require(bool(covering) and all(member(sval(r, 'status'), v1.DISPOSED_STATUSES) for r in covering),
+                    f'{phase} requires disposed reviews of candidate artifact {frozen["artifact"]} '
+                    f'with its sha256 on candidate_seq {frozen["seq"]}')
+    if phase in {'failed', 'completed_partial'}:
+        require(isinstance(doc.get('decisions'), list) and any(text(d) for d in doc['decisions']),
+                'failed requires a recorded cause and resumption condition in decisions' if phase == 'failed' else
+                'completed_partial requires the unqualified scope named in decisions')
+
+
 def validate_wave2(doc, directory=None, check_paths=False, self_path=None):
     errors = []
-
-    def require(cond, msg):
-        if not cond:
-            errors.append(msg)
-
+    require = functools.partial(_require, errors)
     if not isinstance(doc, dict):
         return ['wave must be an object']
     state = doc.get('state') if isinstance(doc.get('state'), dict) else {}
@@ -406,79 +493,8 @@ def validate_wave2(doc, directory=None, check_paths=False, self_path=None):
     env = doc.get('envelope')
     errors.extend([] if env is None else field_errors(env, 'envelope', (('reason', TEXT),)))
     errors.extend(_envelope_round_errors(env, _list_field(doc, 'decisions')))
-    require(isinstance(doc.get('actors'), list) and len(actors) == len(doc['actors']), 'actors must be a list of objects')
-    for index, actor in enumerate(actors):
-        require(text(actor.get('role')) and text(actor.get('correlation')) and member(sval(actor, 'status'), ACTOR_STATUSES)
-                and (actor.get('ref') is None or text(actor.get('ref')))
-                and (actor.get('target') is None or text(actor.get('target'))),
-                f'actors[{index}]: role, correlation, status, ref(text|null), target(text|null) required')
-    where = documentary_only(doc)
-    if where:
-        for index, actor in enumerate(actors):
-            require(sval(actor, 'status') not in LIVE_ACTOR or documentary_role(actor.get('role'))
-                    or migrated_legacy(doc, actor),
-                    f'actors[{index}]: live actor with role {actor.get("role")!r} in a wave {where}: only role '
-                    '"reviewer" (documentary review) may be live; record its end with status and evidence, '
-                    'or authorize and pass launched first')
-    correlations = [a.get('correlation') for a in actors if text(a.get('correlation'))]
-    for corr in sorted({c for c in correlations if correlations.count(c) > 1}):
-        first = next(a for a in actors if a.get('correlation') == corr)
-        errors.append(f'duplicate actor correlation {corr}: actor {corr} already exists (role {first.get("role")!r}, '
-                      f'status {first.get("status")!r}; a confirmed launch resolution, intent resolve or write '
-                      '--resolve-intent, creates it): change it with {"op":"update","path":"actors","match":'
-                      f'{{"correlation":{json.dumps(corr, ensure_ascii=False)}}},"value":{{...}}}}, never append it again')
-    intents = _items(doc.get('intents'))
-    require(isinstance(doc.get('intents'), list) and len(intents) == len(doc['intents']), 'intents must be a list of objects')
-    seen, pending_targets = set(), set()
-    for index, intent in enumerate(intents):
-        label = f'intents[{index}]'
-        ok = (text(intent.get('correlation')) and member(intent.get('op'), INTENT_OPS)
-              and text(intent.get('target')) and member(sval(intent, 'status'), INTENT_STATUSES))
-        require(ok, label + ': correlation, op, target, status required')
-        if not ok:
-            continue
-        require(intent['correlation'] not in seen, label + ': duplicate correlation')
-        seen.add(intent['correlation'])
-        if intent['status'] == 'confirmed':
-            require(text(intent.get('result_ref')) or text(intent.get('evidence')),
-                    label + ': confirmed intent requires result_ref, or an evidence of what was observed')
-        if intent['status'] == 'pending':
-            key = (intent['op'], intent['target'])
-            require(key not in pending_targets, label + ': second pending intent for the same op/target')
-            pending_targets.add(key)
-    reviews = _items(doc.get('reviews'))
-    for index, review in enumerate(doc.get('reviews') if isinstance(doc.get('reviews'), list) else []):
-        if not isinstance(review, dict):
-            continue
-        seq = review.get('candidate_seq')
-        top = cand['seq'] if cand_ok and isinstance(cand, dict) else 0
-        require(seq is None or (type(seq) is int and 1 <= seq <= top),
-                f'reviews[{index}].candidate_seq: expected null or the seq of a frozen candidate (1 to {top}), got '
-                + (repr(seq) if type(seq) is int else got(seq)))
-    if member(phase, WAITLIKE):
-        require(_wait_shape(state.get('waiting')),
-                f'{phase} requires state.waiting {{kind, detail, trigger, resume, from}}')
-    else:
-        require(state.get('waiting') is None, 'state.waiting must be null outside blocked and waiting phases')
-    live_targets = [a.get('target') for a in actors if sval(a, 'status') in LIVE_ACTOR and text(a.get('target'))]
-    require(len(live_targets) == len(set(live_targets)), 'two live actors on the same target')
-    if member(phase, TERMINAL_PHASES):
-        live = [a.get('correlation') for a in actors if sval(a, 'status') in LIVE_ACTOR]
-        require(not live, f'{phase} with live or unknown actors (reconcile them first): ' + ', '.join(map(str, live)))
-        pending = [i.get('correlation') for i in intents if sval(i, 'status') == 'pending']
-        require(not pending, f'{phase} with unresolved intents: ' + ', '.join(map(str, pending)))
-    if phase in {'completed', 'completed_partial'}:
-        require(isinstance(cand, dict), f'{phase} requires a frozen candidate')
-        if cand_ok and isinstance(cand, dict):
-            covering = [r for r in reviews if r.get('candidate_seq') == cand['seq'] and r.get('artifact') == cand['artifact']
-                        and isinstance(r.get('sha256'), str) and r['sha256'].lower() == cand['sha256'].lower()]
-            require(bool(covering) and all(member(sval(r, 'status'), v1.DISPOSED_STATUSES) for r in covering),
-                    f'{phase} requires disposed reviews of candidate artifact {cand["artifact"]} '
-                    f'with its sha256 on candidate_seq {cand["seq"]}')
-    if phase in {'failed', 'completed_partial'}:
-        require(isinstance(doc.get('decisions'), list) and any(text(d) for d in doc['decisions']),
-                'failed requires a recorded cause and resumption condition in decisions' if phase == 'failed' else
-                'completed_partial requires the unqualified scope named in decisions')
+    intents = _wave_member_errors(doc, actors, errors)
+    _wave_phase_errors(doc, state, phase, actors, intents, cand if cand_ok and isinstance(cand, dict) else None, errors)
     return errors
 
 
@@ -490,6 +506,16 @@ def _suspended(doc):
         if string_list(dec.get('suspends')):
             out.update(dec['suspends'])
     return out
+
+
+def _outcome_resources(by_id, oid):
+    values = by_id[oid].get('resources')
+    return {r for r in values if isinstance(r, str)} if isinstance(values, list) else set()
+
+
+def _outcome_wave(by_id, oid):
+    ref = by_id[oid].get('state_ref')
+    return os.path.normcase(posixpath.normpath(ref.replace('\\', '/'))) if text(ref) else None
 
 
 def ready_view(doc):
@@ -511,11 +537,7 @@ def ready_view(doc):
             waiting[o['id']] = 'depends_on ' + ', '.join(unmet)
         if status == 'pending' and not o.get('waiting_on') and o['id'] not in suspended and not unmet:
             ready.append(o['id'])
-
-    def res(oid):
-        values = by_id[oid].get('resources')
-        return {r for r in values if isinstance(r, str)} if isinstance(values, list) else set()
-
+    res, wave_of = functools.partial(_outcome_resources, by_id), functools.partial(_outcome_wave, by_id)
     conflicts = []
     for i, a in enumerate(ready):
         for b in ready[i + 1:]:
@@ -524,11 +546,6 @@ def ready_view(doc):
         for holder in admitted:
             if res(a) & res(holder):
                 conflicts.append({'kind': 'ready-admitted', 'outcomes': [a, holder], 'resources': sorted(res(a) & res(holder))})
-
-    def wave_of(oid):
-        ref = by_id[oid].get('state_ref')
-        return os.path.normcase(posixpath.normpath(ref.replace('\\', '/'))) if text(ref) else None
-
     for i, a in enumerate(admitted):  # two admitted outcomes of the same wave share its resources by design
         for b in admitted[i + 1:]:
             if res(a) & res(b) and (wave_of(a) is None or wave_of(a) != wave_of(b)):
@@ -538,16 +555,128 @@ def ready_view(doc):
             'note': 'Declared resources only; reserve real resources yourself. Do not use this view while consistency errors exist.'}
 
 
+def _program_listing_errors(doc, errors):
+    """Skill, status, outcome list and pending decision rules of a program, read from the document alone; returns its
+    outcomes by id and its pending decisions."""
+    require = functools.partial(_require, errors)
+    skills = doc.get('skills_consumed')
+    bad_skills = [i for i, s in enumerate(skills) if not (isinstance(s, dict) and text(s.get('name'))
+                                                           and digest(s.get('sha256'))
+                                                           and ('tree_sha256' not in s or digest(s['tree_sha256'])))] \
+        if isinstance(skills, list) else None
+    if bad_skills != []:
+        errors.append('skills_consumed must list {name, sha256 (64 hex)}: ' +
+                      (f'got {got(skills, "skills_consumed" in doc)}' if bad_skills is None
+                       else f'invalid item at [{bad_skills[0]}]'))
+    errors.extend('invalid program status: ' + m for m in
+                  field_errors(doc, '', (('status', _one_of(PROGRAM_STATUSES)),)))
+    require(text(doc.get('status_reason')),
+            f'status_reason required: expected nonempty text, got {got(doc.get("status_reason"), "status_reason" in doc)}')
+    raw_outcomes = doc.get('outcomes')
+    outcomes = _items(raw_outcomes)
+    require(isinstance(raw_outcomes, list) and outcomes and len(outcomes) == len(raw_outcomes),
+            'outcomes: expected nonempty list of objects, got ' + list_shape(raw_outcomes, 'outcomes' in doc))
+    errors.extend(f'outcomes[{i}].id: expected nonempty text, got {got(o.get("id"), "id" in o)}'
+                  for i, o in enumerate(outcomes) if not text(o.get('id')))
+    ids = [o['id'] for o in outcomes if text(o.get('id'))]
+    require(len(ids) == len(set(ids)), 'duplicate outcome ID')
+    by_id = {o['id']: o for o in outcomes if text(o.get('id'))}
+    raw_decisions = doc.get('decisions_pending')
+    decisions = _items(raw_decisions)
+    require(isinstance(raw_decisions, list) and len(decisions) == len(raw_decisions),
+            'decisions_pending: expected list of objects, got ' + list_shape(raw_decisions, 'decisions_pending' in doc,
+                                                                             empty_ok=True))
+    for index, dec in enumerate(decisions):
+        errors.extend(field_errors(dec, f'decisions_pending[{index}]', (
+            ('id', TEXT), ('question', TEXT), ('option', (text, 'nonempty text (a concrete option)')),
+            ('effects', TEXT), ('suspends', ((lambda v: string_list(v) and all(x in by_id for x in v)),
+                                             'list of known outcome ids, empty when it suspends nothing')))))
+    return by_id, decisions
+
+
+def _closure_shape(closure):
+    return isinstance(closure, dict) and text(closure.get('source')) and text(closure.get('remaining'))
+
+
+def _outcome_field_errors(oid, o, by_id, suspended, errors):
+    """Rules of one outcome read from the program alone; returns its valid dependencies."""
+    require = functools.partial(_require, errors)
+    st = sval(o, 'status')
+    require(member(st, OUTCOME_STATUSES), f'{oid}: invalid status: ' +
+            '; '.join(field_errors(o, 'outcomes.' + oid, (('status', _one_of(OUTCOME_STATUSES)),))))
+    require(text(o.get('outcome')) and text(o.get('next_action')), f'{oid}: outcome and next_action required: ' +
+            '; '.join(field_errors(o, 'outcomes.' + oid, (('outcome', TEXT), ('next_action', TEXT)))))
+    deps = o.get('depends_on')
+    valid_deps = string_list(deps) and all(d in by_id for d in deps)
+    require(valid_deps, f'{oid}: depends_on: expected list of known outcome ids, got '
+            + (f'unknown {sorted(set(deps) - set(by_id))}' if string_list(deps) else got(deps, 'depends_on' in o, True)))
+    deps = deps if valid_deps else []
+    require(string_list(o.get('resources')),
+            f'{oid}: resources must be a list of strings, got {got(o.get("resources"), "resources" in o, items=True)}')
+    ref = o.get('state_ref')
+    require(ref is None or local_path(ref), f'{oid}: state_ref must be null or a local relative path')
+    if st == 'admitted':
+        require(text(ref), f'{oid}: admitted requires state_ref')
+    if st in {'accepted', 'accepted_partial'} and not text(ref):
+        require(_closure_shape(o.get('closure')),
+                f'{oid}: {st} requires state_ref (its closed wave) or, accepted outside any wave, '
+                'closure {source, remaining} naming that acceptance')
+    if st in {'admitted', 'accepted', 'accepted_partial'}:
+        for dep in deps:
+            require(sval(by_id[dep], 'status') == 'accepted', f'{oid}: {st} while dependency {dep} is not accepted')
+    if st in {'accepted_partial', 'abandoned', 'failed'}:
+        require(_closure_shape(o.get('closure')),
+                f'{oid}: {st} requires closure {{source, remaining}}')
+    wait = o.get('waiting_on')
+    errors.extend([] if wait is None else field_errors(wait, f'outcomes.{oid}.waiting_on', (
+        ('kind', _one_of(WAIT_KINDS)), ('detail', TEXT), ('trigger', TEXT))))
+    is_human = isinstance(wait, dict) and wait.get('kind') == 'human'
+    if is_human:
+        require(oid in suspended, f'{oid}: human wait requires a pending decision that suspends it')
+    if oid in suspended:
+        require(is_human, f'{oid}: suspended by a pending decision but waiting_on is not human')
+    if st in CLOSED_OUTCOMES:
+        require(wait is None, f'{oid}: closed outcome cannot wait')
+    return deps
+
+
+def _program_closing_errors(doc, by_id, suspended, decisions, graph, partial_waves, errors):
+    """Program rules judged once every outcome is read: partial waves, dependency cycle, status and milestone."""
+    require = functools.partial(_require, errors)
+    status = sval(doc, 'status')
+    for ref, members in partial_waves.values():  # partiality is carried by at least one outcome not fully accepted
+        if all(st == 'accepted' for _, st in members):
+            require(False, f'{", ".join(oid for oid, _ in members)}: contradictory state: wave {ref} is '
+                    'completed_partial but every outcome referencing it is fully accepted; record as accepted_partial '
+                    '(with its closure) the outcome that carries the unqualified scope')
+    require(not v1.cyclic_groups(graph), 'outcome dependency cycle')
+    view = ready_view(doc)
+    for oid in suspended & set(by_id):
+        require(sval(by_id[oid], 'status') not in CLOSED_OUTCOMES, f'{oid}: decision suspends a closed outcome')
+    if member(status, {'waiting_human', 'waiting_quota', 'waiting_runtime'}):
+        require(not view['ready'], f'{status} while outcomes are ready: ' + ', '.join(view['ready']))
+        unwaited = [o for o in view['admitted'] if not by_id[o].get('waiting_on')]
+        require(not unwaited, f'{status} while admitted outcomes are not waiting: ' + ', '.join(unwaited))
+    if status == 'waiting_human':
+        require(bool(decisions), 'waiting_human requires decisions_pending')
+    if status == 'completed':
+        open_ = [o for o, v in by_id.items() if sval(v, 'status') not in CLOSED_OUTCOMES]
+        require(not open_, 'completed with open outcomes: ' + ', '.join(open_))
+        require(not [d for d in decisions if d.get('suspends')], 'completed with pending decisions that suspend outcomes')
+    if status == 'active':
+        moving = view['ready'] or [o for o in view['admitted'] if not by_id[o].get('waiting_on')]
+        require(bool(moving), 'active without ready or unwaited admitted outcomes: declare a waiting status, stopped or completed')
+    milestone = doc.get('last_milestone')
+    errors.extend([] if milestone is None else
+                  field_errors(milestone, 'last_milestone', tuple((k, TEXT) for k in ('at', 'summary', 'ref'))))
+
+
 def validate_program(doc, directory=None, check_paths=False, self_path=None, closures=None, previous=None):
     """With closures (a list), an outcome still admitted on a terminal wave is appended there as
     (outcome id, state_ref, phase, resolved wave path) instead of being an error: the expected window before the
     index records it."""
     errors = []
-
-    def require(cond, msg):
-        if not cond:
-            errors.append(msg)
-
+    require = functools.partial(_require, errors)
     if not isinstance(doc, dict):
         return ['program must be an object']
     require(doc.get('schema') == PROGRAM_SCHEMA, 'schema must be ' + PROGRAM_SCHEMA)
@@ -565,86 +694,16 @@ def validate_program(doc, directory=None, check_paths=False, self_path=None, clo
             check_mandate(doc, directory)
         except StateError as exc:
             errors.append(str(exc))
-    skills = doc.get('skills_consumed')
-    bad_skills = [i for i, s in enumerate(skills) if not (isinstance(s, dict) and text(s.get('name'))
-                                                           and digest(s.get('sha256'))
-                                                           and ('tree_sha256' not in s or digest(s['tree_sha256'])))] \
-        if isinstance(skills, list) else None
-    if bad_skills != []:
-        errors.append('skills_consumed must list {name, sha256 (64 hex)}: ' +
-                      (f'got {got(skills, "skills_consumed" in doc)}' if bad_skills is None
-                       else f'invalid item at [{bad_skills[0]}]'))
-    status = sval(doc, 'status')
-    errors.extend('invalid program status: ' + m for m in
-                  field_errors(doc, '', (('status', _one_of(PROGRAM_STATUSES)),)))
-    require(text(doc.get('status_reason')),
-            f'status_reason required: expected nonempty text, got {got(doc.get("status_reason"), "status_reason" in doc)}')
-    raw_outcomes = doc.get('outcomes')
-    outcomes = _items(raw_outcomes)
-    require(isinstance(raw_outcomes, list) and outcomes and len(outcomes) == len(raw_outcomes),
-            'outcomes: expected nonempty list of objects, got ' + list_shape(raw_outcomes, 'outcomes' in doc))
-    ids = [o.get('id') for o in outcomes]
-    errors.extend(f'outcomes[{i}].id: expected nonempty text, got {got(o.get("id"), "id" in o)}'
-                  for i, o in enumerate(outcomes) if not text(o.get('id')))
-    ids = [i for i in ids if text(i)]
-    require(len(ids) == len(set(ids)), 'duplicate outcome ID')
-    by_id = {o['id']: o for o in outcomes if text(o.get('id'))}
+    by_id, decisions = _program_listing_errors(doc, errors)
     prior = {o['id']: o for o in _items(previous.get('outcomes')) if text(o.get('id'))} if previous is not None else {}
     graph = {i: set() for i in by_id}
-    raw_decisions = doc.get('decisions_pending')
-    decisions = _items(raw_decisions)
-    require(isinstance(raw_decisions, list) and len(decisions) == len(raw_decisions),
-            'decisions_pending: expected list of objects, got ' + list_shape(raw_decisions, 'decisions_pending' in doc,
-                                                                             empty_ok=True))
-    for index, dec in enumerate(decisions):
-        errors.extend(field_errors(dec, f'decisions_pending[{index}]', (
-            ('id', TEXT), ('question', TEXT), ('option', (text, 'nonempty text (a concrete option)')),
-            ('effects', TEXT), ('suspends', ((lambda v: string_list(v) and all(x in by_id for x in v)),
-                                             'list of known outcome ids, empty when it suspends nothing')))))
     suspended = _suspended(doc)
     base = Path(directory).resolve() if directory is not None else None
     program_path = Path(self_path).resolve() if self_path is not None else None
     partial_waves = {}
     for oid, o in by_id.items():
-        st = sval(o, 'status')
-        require(member(st, OUTCOME_STATUSES), f'{oid}: invalid status: ' +
-                '; '.join(field_errors(o, 'outcomes.' + oid, (('status', _one_of(OUTCOME_STATUSES)),))))
-        require(text(o.get('outcome')) and text(o.get('next_action')), f'{oid}: outcome and next_action required: ' +
-                '; '.join(field_errors(o, 'outcomes.' + oid, (('outcome', TEXT), ('next_action', TEXT)))))
-        deps = o.get('depends_on')
-        valid_deps = string_list(deps) and all(d in by_id for d in deps)
-        require(valid_deps, f'{oid}: depends_on: expected list of known outcome ids, got '
-                + (f'unknown {sorted(set(deps) - set(by_id))}' if string_list(deps) else got(deps, 'depends_on' in o, True)))
-        deps = deps if valid_deps else []
-        graph[oid].update(deps)
-        require(string_list(o.get('resources')),
-                f'{oid}: resources must be a list of strings, got {got(o.get("resources"), "resources" in o, items=True)}')
-        ref = o.get('state_ref')
-        require(ref is None or local_path(ref), f'{oid}: state_ref must be null or a local relative path')
-        if st == 'admitted':
-            require(text(ref), f'{oid}: admitted requires state_ref')
-        if st in {'accepted', 'accepted_partial'} and not text(ref):
-            closure = o.get('closure')
-            require(isinstance(closure, dict) and text(closure.get('source')) and text(closure.get('remaining')),
-                    f'{oid}: {st} requires state_ref (its closed wave) or, accepted outside any wave, '
-                    'closure {source, remaining} naming that acceptance')
-        if st in {'admitted', 'accepted', 'accepted_partial'}:
-            for dep in deps:
-                require(sval(by_id[dep], 'status') == 'accepted', f'{oid}: {st} while dependency {dep} is not accepted')
-        if st in {'accepted_partial', 'abandoned', 'failed'}:
-            closure = o.get('closure')
-            require(isinstance(closure, dict) and text(closure.get('source')) and text(closure.get('remaining')),
-                    f'{oid}: {st} requires closure {{source, remaining}}')
-        wait = o.get('waiting_on')
-        errors.extend([] if wait is None else field_errors(wait, f'outcomes.{oid}.waiting_on', (
-            ('kind', _one_of(WAIT_KINDS)), ('detail', TEXT), ('trigger', TEXT))))
-        is_human = isinstance(wait, dict) and wait.get('kind') == 'human'
-        if is_human:
-            require(oid in suspended, f'{oid}: human wait requires a pending decision that suspends it')
-        if oid in suspended:
-            require(is_human, f'{oid}: suspended by a pending decision but waiting_on is not human')
-        if st in CLOSED_OUTCOMES:
-            require(wait is None, f'{oid}: closed outcome cannot wait')
+        graph[oid].update(_outcome_field_errors(oid, o, by_id, suspended, errors))
+        st, ref = sval(o, 'status'), o.get('state_ref')
         if base is not None and text(ref) and local_path(ref):
             target = (base / ref.replace('\\', '/')).resolve()
             if not (target.is_file() and base in target.parents):
@@ -679,31 +738,7 @@ def validate_program(doc, directory=None, check_paths=False, self_path=None, clo
                 require(False, f'{oid}: contradictory state: outcome {st} but wave is {wphase}')
             if wphase == 'completed_partial':
                 partial_waves.setdefault(target, (ref, []))[1].append((oid, st))
-    for ref, members in partial_waves.values():  # partiality is carried by at least one outcome not fully accepted
-        if all(st == 'accepted' for _, st in members):
-            require(False, f'{", ".join(oid for oid, _ in members)}: contradictory state: wave {ref} is '
-                    'completed_partial but every outcome referencing it is fully accepted; record as accepted_partial '
-                    '(with its closure) the outcome that carries the unqualified scope')
-    require(not v1.cyclic_groups(graph), 'outcome dependency cycle')
-    view = ready_view(doc)
-    for oid in suspended & set(by_id):
-        require(sval(by_id[oid], 'status') not in CLOSED_OUTCOMES, f'{oid}: decision suspends a closed outcome')
-    if member(status, {'waiting_human', 'waiting_quota', 'waiting_runtime'}):
-        require(not view['ready'], f'{status} while outcomes are ready: ' + ', '.join(view['ready']))
-        unwaited = [o for o in view['admitted'] if not by_id[o].get('waiting_on')]
-        require(not unwaited, f'{status} while admitted outcomes are not waiting: ' + ', '.join(unwaited))
-    if status == 'waiting_human':
-        require(bool(decisions), 'waiting_human requires decisions_pending')
-    if status == 'completed':
-        open_ = [o for o, v in by_id.items() if sval(v, 'status') not in CLOSED_OUTCOMES]
-        require(not open_, 'completed with open outcomes: ' + ', '.join(open_))
-        require(not [d for d in decisions if d.get('suspends')], 'completed with pending decisions that suspend outcomes')
-    if status == 'active':
-        moving = view['ready'] or [o for o in view['admitted'] if not by_id[o].get('waiting_on')]
-        require(bool(moving), 'active without ready or unwaited admitted outcomes: declare a waiting status, stopped or completed')
-    milestone = doc.get('last_milestone')
-    errors.extend([] if milestone is None else
-                  field_errors(milestone, 'last_milestone', tuple((k, TEXT) for k in ('at', 'summary', 'ref'))))
+    _program_closing_errors(doc, by_id, suspended, decisions, graph, partial_waves, errors)
     return errors
 
 
@@ -730,6 +765,17 @@ quoting and ops files; a path names object keys only, never a list index):
 update merges value into the single item whose fields equal match; it refuses zero or several matches.
 remove deletes the single item that holds every match key with exactly that JSON value (true is not 1, a missing
 key is not null) and keeps the order of the others; it takes no value and refuses zero or several matches.
+
+ops and a wave phase change in one revision (wave.json only; --transition takes the options of transition):
+  write FILE --actor A --expect-revision N --transition preparing [--next-action TEXT]
+        --ops '[{"op":"set","path":"program_ref","value":"../../program.json"}]'
+  write FILE --actor A --expect-revision N --transition ready
+        --ops '[{"op":"set","path":"state.launch_ready","value":true}]'
+  write FILE --actor A --expect-revision N --transition blocked --waiting-kind dependency --detail "input missing"
+        --trigger "input delivered" --resume "resume preparing"
+  The phase change applies after the ops, under the rules of transition. With --transition, ops leave state,
+  state.phase and state.waiting to it, and --next-action prevails over a state.next_action set by the ops.
+  --ops may be omitted. A launch-context change in the same write still resets state.launch_ready to false.
 
 actor return in one command (signal receipt, intent resolution and application in a single revision):
   write FILE --actor A --expect-revision N --resolve-intent CORR --status confirmed --result-ref R
@@ -2088,6 +2134,16 @@ def init_template(kind):
                     'identifier. Later changes go through claim, write, transition, intent.'}
 
 
+def _differs(a, b):
+    return type(a) is not type(b) or a != b
+
+
+def _need(missing, obj, prefix, keys):
+    obj = {} if obj is None else obj
+    if isinstance(obj, dict):
+        missing.extend(f'{prefix}.{k}' for k in keys if k not in obj)
+
+
 def build_initial(kind, spec, actor, role):
     """Complete a partial spec with structural fields; refuse missing business fields by name."""
     if not isinstance(spec, dict):
@@ -2107,24 +2163,17 @@ def build_initial(kind, spec, actor, role):
                   'state': ({'blockers': [], 'consumed': {}},
                             {'phase': 'planning', 'owner': owner, 'launch_ready': False, 'waiting': None,
                              'runtime_refs': None})}
-    def differs(a, b):
-        return type(a) is not type(b) or a != b
-    fixed = [k for k, v in managed.items() if k in spec and differs(spec[k], v)]
+    fixed = [k for k, v in managed.items() if k in spec and _differs(spec[k], v)]
     fixed += ['migrated_from'] if 'migrated_from' in spec else []
     for key, (_, values) in nested.items():
         part = spec.get(key)
         if isinstance(part, dict):
-            fixed += [f'{key}.{k}' for k, v in values.items() if k in part and differs(part[k], v)]
+            fixed += [f'{key}.{k}' for k, v in values.items() if k in part and _differs(part[k], v)]
     if fixed:
         raise StateError('init sets these fields itself; remove them from the spec: ' + ', '.join(fixed) +
                          f' (see init --template {kind})')
     missing = []
-
-    def need(obj, prefix, keys):
-        obj = {} if obj is None else obj
-        if isinstance(obj, dict):
-            missing.extend(f'{prefix}.{k}' for k in keys if k not in obj)
-
+    need = functools.partial(_need, missing)
     if kind == 'program':
         need(spec.get('mandate'), 'mandate', ('ref', 'scope', 'exclusions', 'end_criteria'))
         if 'outcomes' not in spec:
@@ -2349,22 +2398,49 @@ def read_ops(args):
     return ops
 
 
+TRANSITION_PATHS = ('state', 'state.phase', 'state.waiting')
+
+
+def _refuse_transition_paths(ops):
+    """With write --transition, the phase and its wait belong to the transition: ops are checked for form first,
+    as apply_ops does, then refused on those paths."""
+    for op in ops:
+        if not isinstance(op, dict) or not member(op.get('op'), {'set', 'append', 'update', 'remove'}) or not text(op.get('path')):
+            raise StateError(f'invalid op: {op!r}')
+        if op['path'] in TRANSITION_PATHS or op['path'].startswith('state.waiting.'):
+            raise StateError(f'refused: {op["path"]} is set by --transition in this write; drop that op, or change '
+                             'the phase in a separate transition')
+
+
+def _write_mutate(args, ops, effects, doc):
+    mid = resolve_intent(doc, args.resolve_intent, args, effects) if args.resolve_intent else doc
+    if args.transition:
+        wave_only(mid, 'transition')
+        _refuse_transition_paths(ops or [])
+    new = apply_ops(mid, ops) if ops else mid
+    if args.transition:
+        new = apply_ops(new, _transition_ops(new, args.transition, args))
+    created = [k for k in unknown_keys(new) if k not in unknown_keys(doc)]
+    if created:
+        raise StateError(f'refused: unknown key {", ".join(created)}: the {kind_of(doc)} format does not define it. '
+                         'A path joins object keys with ".", never "/" (state.next_action, not state/next_action); '
+                         'see write --help and init --template')
+    errors = check_evolution(mid, new, before=doc) if ops or args.transition else []
+    if errors:
+        raise StateError('refused: ' + '; '.join(errors))
+    return new
+
+
+def _write_detail(args):
+    """Journal detail of a write: its historical shape, an object naming the transition when one is asked."""
+    resolved = {'correlation': args.resolve_intent, 'status': args.status} if args.resolve_intent else {}
+    if args.transition:
+        return {'reason': args.reason, 'transition': args.transition, **resolved}
+    return {'reason': args.reason, **resolved} if resolved else args.reason
+
+
 def cmd_write(args):
     effects = {}
-
-    def mutate(doc):
-        mid = resolve_intent(doc, args.resolve_intent, args, effects) if args.resolve_intent else doc
-        new = apply_ops(mid, ops) if ops else mid
-        created = [k for k in unknown_keys(new) if k not in unknown_keys(doc)]
-        if created:
-            raise StateError(f'refused: unknown key {", ".join(created)}: the {kind_of(doc)} format does not define it. '
-                             'A path joins object keys with ".", never "/" (state.next_action, not state/next_action); '
-                             'see write --help and init --template')
-        errors = check_evolution(mid, new, before=doc) if ops else []
-        if errors:
-            raise StateError('refused: ' + '; '.join(errors))
-        return new
-
     event, applies = None, args.applies_event
     if args.record_event:
         event, _ = cmd_event(argparse.Namespace(file=args.file, actor=args.actor, id=args.record_event, kind=args.kind,
@@ -2373,11 +2449,10 @@ def cmd_write(args):
         if event['classification'] not in {'new', 'unapplied'} or event.get('wave_phase') in TERMINAL_PHASES:
             return {'event': event, 'written': None}, True
         applies = args.record_event
-    detail = {'reason': args.reason, 'correlation': args.resolve_intent, 'status': args.status} \
-        if args.resolve_intent else args.reason
     try:
-        ops = read_ops(args)
-        result = guarded_write(args.file, args.actor, args.expect_revision, mutate, detail=detail, applies_event=applies)
+        mutate = functools.partial(_write_mutate, args, read_ops(args), effects)
+        result = guarded_write(args.file, args.actor, args.expect_revision, mutate, detail=_write_detail(args),
+                               applies_event=applies)
     except OpenOperation as exc:
         if event is None:
             raise
@@ -2394,37 +2469,37 @@ def cmd_write(args):
     return dict(result, event=event) if event else result, False
 
 
+def _claim_mutate(args, previous, doc):
+    try:
+        current, malformed = owner_ref(doc), False
+    except MalformedOwner:
+        current, malformed = previous_owner(doc), True
+    previous['owner'] = current
+    if (malformed or current not in (None, args.actor)) and not (args.takeover and text(args.evidence)):
+        raise StateError(f'owner is {current}; takeover requires --takeover and --evidence '
+                         'of a confirmed stop or recorded transfer')
+    owner = {'role': args.role, 'ref': args.actor}
+    if kind_of(doc) == 'program':
+        if isinstance(doc.get('owner'), dict) and doc['owner'].get('role') == 'onboarding':
+            check_mandate(doc, Path(args.file).parent)
+        milestone = doc.get('last_milestone')
+        if isinstance(milestone, dict) and (current != args.actor or args.takeover):
+            summary = sval(milestone, 'summary') or ''
+            if summary.startswith(('relais en cours, corrélation ', 'revue globale en cours, corrélation ')):
+                milestone.update(at=now(), summary=f'Prise par {args.actor}, reçu à rapprocher · {summary}')
+        doc['owner'] = owner
+    elif isinstance(doc.get('state'), dict):
+        doc['state']['owner'] = owner
+    else:
+        raise StateError(f'state must be an object, got {got(doc.get("state"), "state" in doc)}: restore the last '
+                         'known version of this file; no owner can be recorded in it')
+    return doc
+
+
 def cmd_claim(args):
     previous = {}
-
-    def mutate(doc):
-        try:
-            current, malformed = owner_ref(doc), False
-        except MalformedOwner:
-            current, malformed = previous_owner(doc), True
-        previous['owner'] = current
-        if (malformed or current not in (None, args.actor)) and not (args.takeover and text(args.evidence)):
-            raise StateError(f'owner is {current}; takeover requires --takeover and --evidence '
-                             'of a confirmed stop or recorded transfer')
-        owner = {'role': args.role, 'ref': args.actor}
-        if kind_of(doc) == 'program':
-            if isinstance(doc.get('owner'), dict) and doc['owner'].get('role') == 'onboarding':
-                check_mandate(doc, Path(args.file).parent)
-            milestone = doc.get('last_milestone')
-            if isinstance(milestone, dict) and (current != args.actor or args.takeover):
-                summary = sval(milestone, 'summary') or ''
-                if summary.startswith(('relais en cours, corrélation ', 'revue globale en cours, corrélation ')):
-                    milestone.update(at=now(), summary=f'Prise par {args.actor}, reçu à rapprocher · {summary}')
-            doc['owner'] = owner
-        elif isinstance(doc.get('state'), dict):
-            doc['state']['owner'] = owner
-        else:
-            raise StateError(f'state must be an object, got {got(doc.get("state"), "state" in doc)}: restore the last '
-                             'known version of this file; no owner can be recorded in it')
-        return doc
-
-    result = guarded_write(args.file, args.actor, args.expect_revision, mutate, kind='claim',
-                           detail={'evidence': args.evidence, 'takeover': bool(args.takeover)},
+    result = guarded_write(args.file, args.actor, args.expect_revision, functools.partial(_claim_mutate, args, previous),
+                           kind='claim', detail={'evidence': args.evidence, 'takeover': bool(args.takeover)},
                            owner_check=False, owner_change=True)
     result.update(owner=args.actor, previous_owner=previous.get('owner'))
     return result, False
@@ -2439,25 +2514,31 @@ def wave_only(doc, command):
                           'transition on the wave.json'))
 
 
-def cmd_transition(args):
-    def mutate(doc):
-        wave_only(doc, 'transition')
-        state = doc['state']
-        current = sval(state, 'phase')
-        ops = [{'op': 'set', 'path': 'state.phase', 'value': args.to}]
-        if args.to in WAITLIKE:
-            origin = current if current in ACTIVE_FROM_WAIT else wait_origin(state)
-            ops.append({'op': 'set', 'path': 'state.waiting', 'value': {
-                'kind': args.waiting_kind, 'detail': args.detail, 'trigger': args.trigger,
-                'resume': args.resume, 'from': origin}})
-        else:
-            ops.append({'op': 'set', 'path': 'state.waiting', 'value': None})
-        if args.next_action:
-            ops.append({'op': 'set', 'path': 'state.next_action', 'value': args.next_action})
-        return apply_ops(doc, ops)
+def _transition_ops(doc, to_phase, args):
+    """Ops of a wave phase change: the phase, its wait (origin kept while waiting) and the optional next action."""
+    wave_only(doc, 'transition')
+    state = doc['state']
+    current = sval(state, 'phase')
+    ops = [{'op': 'set', 'path': 'state.phase', 'value': to_phase}]
+    if to_phase in WAITLIKE:
+        origin = current if current in ACTIVE_FROM_WAIT else wait_origin(state)
+        ops.append({'op': 'set', 'path': 'state.waiting', 'value': {
+            'kind': args.waiting_kind, 'detail': args.detail, 'trigger': args.trigger,
+            'resume': args.resume, 'from': origin}})
+    else:
+        ops.append({'op': 'set', 'path': 'state.waiting', 'value': None})
+    if args.next_action:
+        ops.append({'op': 'set', 'path': 'state.next_action', 'value': args.next_action})
+    return ops
 
-    return guarded_write(args.file, args.actor, args.expect_revision, mutate, kind='transition',
-                         detail={'to': args.to}, applies_event=args.applies_event), False
+
+def _transition_mutate(args, doc):
+    return apply_ops(doc, _transition_ops(doc, args.to, args))
+
+
+def cmd_transition(args):
+    return guarded_write(args.file, args.actor, args.expect_revision, functools.partial(_transition_mutate, args),
+                         kind='transition', detail={'to': args.to}, applies_event=args.applies_event), False
 
 
 def resolve_intent(doc, correlation, args, effects):
@@ -2499,33 +2580,35 @@ def resolve_intent(doc, correlation, args, effects):
     return doc
 
 
+def _intent_add_mutate(args, doc):
+    wave_only(doc, 'intent')
+    if not isinstance(doc.get('intents'), list):
+        raise StateError(f'intents must be a list, got {got(doc.get("intents"), "intents" in doc)}: '
+                         'repair it with write --ops (set intents) before adding one')
+    for intent in _items(doc['intents']):
+        if intent.get('correlation') == args.correlation:
+            raise StateError(f'correlation {args.correlation} already used ({intent.get("status")}); '
+                             'reconcile it, then use a new attempt suffix')
+        if sval(intent, 'status') == 'pending' and intent.get('op') == args.op and intent.get('target') == args.target:
+            raise StateError(f'pending intent {intent["correlation"]} for the same {args.op} {args.target}: reconcile first')
+    if args.op == 'launch':
+        for actor in _items(doc.get('actors')):
+            if actor.get('target') == args.target and sval(actor, 'status') in LIVE_ACTOR:
+                raise StateError(f'actor {actor.get("correlation")} on {args.target} is {actor.get("status")}: '
+                                 'reconcile or record its end before another launch')
+    doc['intents'].append({'correlation': args.correlation, 'op': args.op, 'target': args.target,
+                           'status': 'pending', 'result_ref': None, 'created_at': now()})
+    return doc
+
+
 def cmd_intent(args):
+    effects = {}
     if args.action == 'add':
-        def mutate(doc):
-            wave_only(doc, 'intent')
-            if not isinstance(doc.get('intents'), list):
-                raise StateError(f'intents must be a list, got {got(doc.get("intents"), "intents" in doc)}: '
-                                 'repair it with write --ops (set intents) before adding one')
-            for intent in _items(doc['intents']):
-                if intent.get('correlation') == args.correlation:
-                    raise StateError(f'correlation {args.correlation} already used ({intent.get("status")}); '
-                                     'reconcile it, then use a new attempt suffix')
-                if sval(intent, 'status') == 'pending' and intent.get('op') == args.op and intent.get('target') == args.target:
-                    raise StateError(f'pending intent {intent["correlation"]} for the same {args.op} {args.target}: reconcile first')
-            if args.op == 'launch':
-                for actor in _items(doc.get('actors')):
-                    if actor.get('target') == args.target and sval(actor, 'status') in LIVE_ACTOR:
-                        raise StateError(f'actor {actor.get("correlation")} on {args.target} is {actor.get("status")}: '
-                                         'reconcile or record its end before another launch')
-            doc['intents'].append({'correlation': args.correlation, 'op': args.op, 'target': args.target,
-                                   'status': 'pending', 'result_ref': None, 'created_at': now()})
-            return doc
+        mutate = functools.partial(_intent_add_mutate, args)
         detail = {'correlation': args.correlation, 'op': args.op}
     else:
-        def mutate(doc):
-            return resolve_intent(doc, args.correlation, args, effects)
+        mutate = functools.partial(resolve_intent, correlation=args.correlation, args=args, effects=effects)
         detail = {'correlation': args.correlation, 'status': args.status}
-    effects = {}
     result = guarded_write(args.file, args.actor, args.expect_revision, mutate, kind='intent', detail=detail)
     return dict(result, **effects), False
 
@@ -2757,6 +2840,18 @@ def cmd_ack(args):
                          detail=args.reason, applies_event=args.id), False
 
 
+def _collect_skill_files(folder, files, parent):
+    for child in parent.iterdir():
+        if _is_link(child.lstat()):
+            raise StateError(f'link or reparse point in skill: {child}')
+        if child.is_dir():
+            if child.name != '__pycache__':
+                _collect_skill_files(folder, files, child)
+        elif child.suffix != '.pyc':
+            check_state_file(child)
+            files[child.relative_to(folder).as_posix()] = sha256_file(child)
+
+
 def skill_identity(root, name):
     if not local_path(name) or name in {'.', '..'} or '/' in name or '\\' in name:
         raise StateError(f'invalid skill name: {name}')
@@ -2765,19 +2860,7 @@ def skill_identity(root, name):
     check_ancestors(entry)
     check_state_file(entry)
     files = {}
-
-    def collect(parent):
-        for child in parent.iterdir():
-            if _is_link(child.lstat()):
-                raise StateError(f'link or reparse point in skill: {child}')
-            if child.is_dir():
-                if child.name != '__pycache__':
-                    collect(child)
-            elif child.suffix != '.pyc':
-                check_state_file(child)
-                files[child.relative_to(folder).as_posix()] = sha256_file(child)
-
-    collect(folder)
+    _collect_skill_files(folder, files, folder)
     data = json.dumps(files, sort_keys=True, separators=(',', ':')).encode('ascii')
     return {'name': name, 'sha256': files['SKILL.md'], 'tree_sha256': hashlib.sha256(data).hexdigest()}
 
@@ -2836,7 +2919,8 @@ def build_parser():
     p.add_argument('source')
     p.add_argument('dest')
     p.set_defaults(func=cmd_migrate)
-    specs = (('write', cmd_write, 'apply set/append/update ops under owner+revision'),
+    specs = (('write', cmd_write, 'apply set/append/update/remove ops under owner+revision, with an optional '
+                                  'wave phase change (--transition)'),
              ('claim', cmd_claim, 'set owner (takeover needs evidence)'),
              ('transition', cmd_transition, 'change wave phase along allowed transitions'),
              ('intent', cmd_intent, 'add a pending intent before a call, or resolve it'),
@@ -2870,6 +2954,13 @@ def build_parser():
                                 'applying it')
             p.add_argument('--kind', help='signal kind, with --record-event')
             p.add_argument('--candidate-seq', type=int, help='with --record-event')
+            p.add_argument('--transition', choices=sorted(WAVE_V2_PHASES),
+                           help='also change the wave phase in this write, after the ops, as transition --to does')
+            p.add_argument('--waiting-kind', choices=sorted(WAVE_WAIT_KINDS), help='with --transition to a wait')
+            p.add_argument('--detail', help='with --transition to a wait')
+            p.add_argument('--trigger', help='with --transition to a wait')
+            p.add_argument('--resume', help='with --transition to a wait')
+            p.add_argument('--next-action', help='with --transition: state.next_action, prevailing over the ops')
         elif name == 'claim':
             p.add_argument('--role', required=True)
             p.add_argument('--takeover', action='store_true')
@@ -2905,6 +2996,27 @@ def build_parser():
     return parser
 
 
+def _write_usage_error(args):
+    """Message for a write whose options do not pair, or None."""
+    waits = sum(value is not None for value in (args.waiting_kind, args.detail, args.trigger, args.resume))
+    if args.ops is None and args.ops_file is None and not args.resolve_intent and not args.transition:
+        return 'write needs --ops, --ops-file, --resolve-intent or --transition'
+    if bool(args.resolve_intent) != bool(args.status) or \
+            (not args.resolve_intent and (args.result_ref or args.role or args.model or args.evidence)):
+        return ('--resolve-intent goes with --status; --result-ref, --evidence, --role and --model need '
+                '--resolve-intent')
+    if bool(args.record_event) != bool(args.kind) or (args.candidate_seq is not None and not args.record_event):
+        return '--record-event goes with --kind; --candidate-seq needs --record-event'
+    if args.record_event and args.applies_event:
+        return '--record-event already applies the event it records; drop --applies-event'
+    if not args.transition and (waits or args.next_action is not None):
+        return '--waiting-kind, --detail, --trigger, --resume and --next-action need --transition'
+    if waits != (4 if args.transition in WAITLIKE else 0):
+        return ('write --transition takes --waiting-kind, --detail, --trigger and --resume together for a waiting or '
+                'blocked phase, and none of them for another phase')
+    return None
+
+
 def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -2916,16 +3028,9 @@ def main(argv=None):
         if args.action == 'resolve' and not args.status:
             parser.error('intent resolve needs --status')
     if args.command == 'write':
-        if args.ops is None and args.ops_file is None and not args.resolve_intent:
-            parser.error('write needs --ops, --ops-file or --resolve-intent')
-        if bool(args.resolve_intent) != bool(args.status) or \
-                (not args.resolve_intent and (args.result_ref or args.role or args.model or args.evidence)):
-            parser.error('--resolve-intent goes with --status; --result-ref, --evidence, --role and --model need '
-                         '--resolve-intent')
-        if bool(args.record_event) != bool(args.kind) or (args.candidate_seq is not None and not args.record_event):
-            parser.error('--record-event goes with --kind; --candidate-seq needs --record-event')
-        if args.record_event and args.applies_event:
-            parser.error('--record-event already applies the event it records; drop --applies-event')
+        message = _write_usage_error(args)
+        if message:
+            parser.error(message)
     if args.command == 'init':
         if args.template and any((args.file, args.kind, args.actor, args.role, args.spec, args.replace_invalid)):
             parser.error('init --template only prints a template; it takes no FILE or other option')
