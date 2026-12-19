@@ -610,12 +610,14 @@ class ApplyV8Tests(Base):
             self.assertEqual(self.apply()[0], 1)
         journal = self.state / self.plan_doc()['plan_id'] / 'journal.jsonl'
         with journal.open('ab') as stream:
-            stream.write('{"seq": 999, "event": "é'.encode('utf-8')[:-1])  # arrêt du système pendant l'ajout
+            stream.write('{"seq": 999999, "event": "é'.encode('utf-8')[:-1])  # arrêt du système pendant l'ajout
         code, out = self.resume()
         self.assertEqual(code, 0, out)
         for t in self.targets:
             self.assert_new(t)
-        self.assertNotIn(999, [e['seq'] for e in self.journal()])
+        entries = self.journal()
+        self.assertEqual([e['seq'] for e in entries], list(range(1, len(entries) + 1)))
+        self.assertNotIn(999999, [e['seq'] for e in entries])
 
     def test_apply_stopped_before_journal(self):
         initial = self.snapshot()

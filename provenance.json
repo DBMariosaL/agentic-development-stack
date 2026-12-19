@@ -724,28 +724,36 @@
     },
     {
       "path": "tests/updater/test_rc_update_v8.py",
-      "source_group": "launch-guard-and-start-project-20261202",
-      "source": "tests/updater/test_rc_update_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-      "source_sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
-      "sha256": "c5493062cd53cbf8a5315c2d59636e41997f71aac55403d5b1fe3bff69d95e2d",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
+      "source_group": "v11-simplification-r3",
+      "source": "tests/updater/test_rc_update_v8.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "c5493062cd53cbf8a5315c2d59636e41997f71aac55403d5b1fe3bff69d95e2d",
+      "sha256": "388855fa266625604c5b42a07628aa1e051b5ed310f5786f9dce26f79531b701",
+      "adaptation": "R3-5: raise torn-journal sentinel seq from 999 to 999999 and assert contiguous 1..N after package growth to 90 files (2026-12-19)",
       "previous_record": {
         "path": "tests/updater/test_rc_update_v8.py",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "tests/updater/test_rc_update_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-        "source_sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
-        "sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
-        "adaptation": "v10 edit",
+        "source_group": "launch-guard-and-start-project-20261202",
+        "source": "tests/updater/test_rc_update_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+        "source_sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
+        "sha256": "c5493062cd53cbf8a5315c2d59636e41997f71aac55403d5b1fe3bff69d95e2d",
+        "adaptation": "launch guard and rc-start-project edits of 2026-12-02; Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
         "previous_record": {
           "path": "tests/updater/test_rc_update_v8.py",
-          "source_group": "rc-stack-v9-20261110",
-          "source": "tests/updater/test_rc_update_v8.py (v8, commit 22b05e22c4ab9001d4d8bb14cbce8ddbf8dddeeb) edited for v9",
-          "source_sha256": "ec0f8504a3e9d54fd0be8a159ecaa90018db252286e47e53d366ddd43bcf53eb",
-          "sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
-          "adaptation": "v9 edit"
+          "source_group": "rc-stack-v10-20261116",
+          "source": "tests/updater/test_rc_update_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+          "source_sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
+          "sha256": "65920b386fe101e40360990ac7a053535c560ed2198028f3d8394de1f3125bc5",
+          "adaptation": "v10 edit",
+          "previous_record": {
+            "path": "tests/updater/test_rc_update_v8.py",
+            "source_group": "rc-stack-v9-20261110",
+            "source": "tests/updater/test_rc_update_v8.py (v8, commit 22b05e22c4ab9001d4d8bb14cbce8ddbf8dddeeb) edited for v9",
+            "source_sha256": "ec0f8504a3e9d54fd0be8a159ecaa90018db252286e47e53d366ddd43bcf53eb",
+            "sha256": "a492df0be2fd3e2ec4fc952b9372b6fc48fa72620a2e8851a059b50b8d12a048",
+            "adaptation": "v9 edit"
+          }
         }
       },
-      "bytes": 43032
+      "bytes": 43152
     },
     {
       "path": "tests/package/test_package_v8.py",
