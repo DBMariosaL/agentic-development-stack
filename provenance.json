@@ -207,26 +207,34 @@
     },
     {
       "path": "package/rc-coordinate-development/scripts/rc_state.py",
-      "source_group": "v11-simplification-r3",
-      "source": "package/rc-coordinate-development/scripts/rc_state.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
-      "source_sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
-      "sha256": "e4aa9cc4f623209d6bcd53b23693117f0a4a53b9c16646b859db6cadac238be4",
-      "bytes": 178475,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-5 v2: restrict _referenced_waves to program in cmd_check (A1-01/N1-01) and clarify WRITE_EXAMPLES for nonempty --next-action and before-launch reset (A1-05) (2026-12-19)",
+      "source_group": "v11-simplification-r4",
+      "source": "package/rc-coordinate-development/scripts/rc_state.py at 7c96be063f8070eb35832ca790a943986cca2112",
+      "source_sha256": "e4aa9cc4f623209d6bcd53b23693117f0a4a53b9c16646b859db6cadac238be4",
+      "sha256": "a11e7f6e6b7fe896fd222ce11124eeec8983d716d4cbf699444f9c69c3a0055a",
+      "bytes": 178725,
+      "adaptation": "R4-2: participating_journals computes wave_identity once per journal holding a prepare and resolves each listed reference once per call, same journals and same order of diagnostics; _invalid_op shared by apply_ops and _refuse_transition_paths (A1-07); write --next-action help says if nonempty (A2-02) (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/scripts/rc_state.py",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "package/rc-coordinate-development/scripts/rc_state.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-        "source_sha256": "b9057d7c0d1968d7588d08a9ec178532a0a87ede7df54d4c897d1ab8a0cfa4e5",
-        "sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
-        "adaptation": "v10 edit; RC handover, guard and candidate checks (2026-12-12)",
+        "source_group": "v11-simplification-r3",
+        "source": "package/rc-coordinate-development/scripts/rc_state.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+        "source_sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
+        "sha256": "e4aa9cc4f623209d6bcd53b23693117f0a4a53b9c16646b859db6cadac238be4",
+        "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-5 v2: restrict _referenced_waves to program in cmd_check (A1-01/N1-01) and clarify WRITE_EXAMPLES for nonempty --next-action and before-launch reset (A1-05) (2026-12-19)",
         "previous_record": {
           "path": "package/rc-coordinate-development/scripts/rc_state.py",
-          "source_group": "rc-stack-generic-v9.1.2-20261112",
-          "source": "package/rc-coordinate-development/scripts/rc_state.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-          "source_sha256": "8bb47630d09f197f52a7cb0ae6e216092da5d5643530b5b043ededa5f1ca2b81",
-          "sha256": "b9057d7c0d1968d7588d08a9ec178532a0a87ede7df54d4c897d1ab8a0cfa4e5",
-          "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+          "source_group": "rc-stack-v10-20261116",
+          "source": "package/rc-coordinate-development/scripts/rc_state.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+          "source_sha256": "b9057d7c0d1968d7588d08a9ec178532a0a87ede7df54d4c897d1ab8a0cfa4e5",
+          "sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
+          "adaptation": "v10 edit; RC handover, guard and candidate checks (2026-12-12)",
+          "previous_record": {
+            "path": "package/rc-coordinate-development/scripts/rc_state.py",
+            "source_group": "rc-stack-generic-v9.1.2-20261112",
+            "source": "package/rc-coordinate-development/scripts/rc_state.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+            "source_sha256": "8bb47630d09f197f52a7cb0ae6e216092da5d5643530b5b043ededa5f1ca2b81",
+            "sha256": "b9057d7c0d1968d7588d08a9ec178532a0a87ede7df54d4c897d1ab8a0cfa4e5",
+            "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+          }
         }
       }
     },
@@ -304,40 +312,48 @@
     },
     {
       "path": "manifest.json",
-      "source_group": "v11-simplification-r3",
-      "source": "manifest.json at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
-      "source_sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
-      "sha256": "d3f11744288348760589f9a765e1b7d0c8e56d5c88f9a675451629067b37e727",
+      "source_group": "v11-simplification-r4",
+      "source": "manifest.json at 7c96be063f8070eb35832ca790a943986cca2112",
+      "source_sha256": "d3f11744288348760589f9a765e1b7d0c8e56d5c88f9a675451629067b37e727",
+      "sha256": "31e99e6d1eab26604660b3b7a34a4ce2601564a2cb5ac8a86474fad85c6c2298",
       "bytes": 17651,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: six annexes added, startup files and engine.md updated (2026-12-19); R3-5 v2: regenerate manifest for 91 files including write-transition.md (2026-12-19)",
+      "adaptation": "R4-2: regenerate manifest for rc_state.py (2026-12-19)",
       "previous_record": {
         "path": "manifest.json",
-        "source_group": "launch-guard-and-start-project-20261202",
-        "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-        "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-        "sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
-        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
+        "source_group": "v11-simplification-r3",
+        "source": "manifest.json at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+        "source_sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
+        "sha256": "d3f11744288348760589f9a765e1b7d0c8e56d5c88f9a675451629067b37e727",
+        "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: six annexes added, startup files and engine.md updated (2026-12-19); R3-5 v2: regenerate manifest for 91 files including write-transition.md (2026-12-19)",
         "previous_record": {
           "path": "manifest.json",
-          "source_group": "gpt62-optimizer-20261201",
-          "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
-          "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
-          "sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-          "adaptation": "GPT-6.2 optimizer update",
+          "source_group": "launch-guard-and-start-project-20261202",
+          "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+          "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
+          "sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
+          "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
           "previous_record": {
             "path": "manifest.json",
-            "source_group": "rc-stack-v10-20261116",
-            "source": "manifest.json (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-            "source_sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
-            "sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
-            "adaptation": "v10 edit",
+            "source_group": "gpt62-optimizer-20261201",
+            "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
+            "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+            "sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
+            "adaptation": "GPT-6.2 optimizer update",
             "previous_record": {
               "path": "manifest.json",
-              "source_group": "rc-stack-generic-v9.1.2-20261112",
-              "source": "manifest.json (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-              "source_sha256": "b57501e9de8c7d236375e77af76c1a954c918b8a8a9145f6f92d766150b8aeb7",
-              "sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
-              "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+              "source_group": "rc-stack-v10-20261116",
+              "source": "manifest.json (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+              "source_sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
+              "sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+              "adaptation": "v10 edit",
+              "previous_record": {
+                "path": "manifest.json",
+                "source_group": "rc-stack-generic-v9.1.2-20261112",
+                "source": "manifest.json (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+                "source_sha256": "b57501e9de8c7d236375e77af76c1a954c918b8a8a9145f6f92d766150b8aeb7",
+                "sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
+                "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+              }
             }
           }
         }
@@ -691,33 +707,41 @@
     },
     {
       "path": "tools/check.py",
-      "source_group": "v11-simplification-r3",
-      "source": "tools/check.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
-      "source_sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
-      "sha256": "873d39a09dabfffe0f816874af74791ac6c58abfec3e53462a61f8ea687cd098",
+      "source_group": "v11-simplification-r4",
+      "source": "tools/check.py at 7c96be063f8070eb35832ca790a943986cca2112",
+      "source_sha256": "873d39a09dabfffe0f816874af74791ac6c58abfec3e53462a61f8ea687cd098",
+      "sha256": "abd6950309b7da37e3031365986b11d4b3a365d30f6e35a3095890570bfc10b2",
       "bytes": 23785,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: READING_BUDGET 2930 and T3_READING_BUDGET 470 (sum 3400), package collection 52 (2026-12-19); R3-5 v2: EXPECTED state 329 -> 330 for A1-01 regression test (2026-12-19)",
+      "adaptation": "R4-2: EXPECTED state 330 -> 338 for tests/state/test_rc_state_v11_perf.py (2026-12-19)",
       "previous_record": {
         "path": "tools/check.py",
-        "source_group": "launch-guard-and-start-project-20261202",
-        "source": "tools/check.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-        "source_sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
-        "sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
-        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
+        "source_group": "v11-simplification-r3",
+        "source": "tools/check.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+        "source_sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
+        "sha256": "873d39a09dabfffe0f816874af74791ac6c58abfec3e53462a61f8ea687cd098",
+        "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: READING_BUDGET 2930 and T3_READING_BUDGET 470 (sum 3400), package collection 52 (2026-12-19); R3-5 v2: EXPECTED state 329 -> 330 for A1-01 regression test (2026-12-19)",
         "previous_record": {
           "path": "tools/check.py",
-          "source_group": "rc-stack-v10-20261116",
-          "source": "tools/check.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-          "source_sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
-          "sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
-          "adaptation": "v10 edit",
+          "source_group": "launch-guard-and-start-project-20261202",
+          "source": "tools/check.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+          "source_sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
+          "sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
+          "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
           "previous_record": {
             "path": "tools/check.py",
-            "source_group": "rc-stack-generic-v9.1.2-20261112",
-            "source": "tools/check.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-            "source_sha256": "17d27a51851f126f0f16c84295a25e878f857f12be1f60f3a8cf137f859461f2",
-            "sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
-            "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+            "source_group": "rc-stack-v10-20261116",
+            "source": "tools/check.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+            "source_sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
+            "sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
+            "adaptation": "v10 edit",
+            "previous_record": {
+              "path": "tools/check.py",
+              "source_group": "rc-stack-generic-v9.1.2-20261112",
+              "source": "tools/check.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+              "source_sha256": "17d27a51851f126f0f16c84295a25e878f857f12be1f60f3a8cf137f859461f2",
+              "sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
+              "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+            }
           }
         }
       }
@@ -2226,6 +2250,15 @@
       "source_sha256": null,
       "sha256": "89e78e53ff3e39cfdcc831d252c79466dd1102fe8af763f87847ff6307403a31",
       "bytes": 30009,
+      "adaptation": "new"
+    },
+    {
+      "path": "tests/state/test_rc_state_v11_perf.py",
+      "source_group": "v11-simplification-r4",
+      "source": "created for v11 (R4-2)",
+      "source_sha256": null,
+      "sha256": "52851b21a6d71107b2e6133b5b9f3f586bb5096121cab405a0d58afb780d8e0b",
+      "bytes": 12486,
       "adaptation": "new"
     },
     {

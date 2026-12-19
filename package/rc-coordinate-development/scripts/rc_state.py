@@ -865,13 +865,17 @@ def _exact_json_equal(a, b):
     return type(a) is type(b) and a == b
 
 
+def _invalid_op(op):
+    return not isinstance(op, dict) or not member(op.get('op'), {'set', 'append', 'update', 'remove'}) or not text(op.get('path'))
+
+
 def apply_ops(doc, ops):
     """Apply set/append/update/remove operations; owner, revision and schema are tool-managed."""
     result = copy.deepcopy(doc)
     if not isinstance(ops, list) or not ops:
         raise StateError('ops must be a nonempty list')
     for op in ops:
-        if not isinstance(op, dict) or not member(op.get('op'), {'set', 'append', 'update', 'remove'}) or not text(op.get('path')):
+        if _invalid_op(op):
             raise StateError(f'invalid op: {op!r}')
         path = op['path']
         for managed in MANAGED_PATHS:
@@ -1658,11 +1662,20 @@ def participating_journals(path, doc):
     path = Path(path).resolve()
     found = {journal_path(path, doc), local_journal(path)}
     own_tree = {folder / 'journal.jsonl' for folder in path.parents}
+    resolved = {}
     for j in list(found):
+        ident = None
         for e in read_journal(j):
-            if e.get('kind') == 'prepare' and e.get('wave') == wave_identity(path, j):
-                listed = {(path.parent / x).resolve() for x in e.get('journals') or []}
-                found.update(x for x in listed & own_tree if x.is_file())
+            if e.get('kind') == 'prepare':
+                if ident is None:
+                    ident = wave_identity(path, j)
+                if e.get('wave') == ident:
+                    listed = set()
+                    for x in e.get('journals') or []:
+                        if x not in resolved:
+                            resolved[x] = (path.parent / x).resolve()
+                        listed.add(resolved[x])
+                    found.update(x for x in listed & own_tree if x.is_file())
     return sorted(found, key=str)
 
 
@@ -2405,7 +2418,7 @@ def _refuse_transition_paths(ops):
     """With write --transition, the phase and its wait belong to the transition: ops are checked for form first,
     as apply_ops does, then refused on those paths."""
     for op in ops:
-        if not isinstance(op, dict) or not member(op.get('op'), {'set', 'append', 'update', 'remove'}) or not text(op.get('path')):
+        if _invalid_op(op):
             raise StateError(f'invalid op: {op!r}')
         if op['path'] in TRANSITION_PATHS or op['path'].startswith('state.waiting.'):
             raise StateError(f'refused: {op["path"]} is set by --transition in this write; drop that op, or change '
@@ -2960,7 +2973,7 @@ def build_parser():
             p.add_argument('--detail', help='with --transition to a wait')
             p.add_argument('--trigger', help='with --transition to a wait')
             p.add_argument('--resume', help='with --transition to a wait')
-            p.add_argument('--next-action', help='with --transition: state.next_action, prevailing over the ops')
+            p.add_argument('--next-action', help='with --transition: state.next_action, prevailing over the ops if nonempty')
         elif name == 'claim':
             p.add_argument('--role', required=True)
             p.add_argument('--takeover', action='store_true')
