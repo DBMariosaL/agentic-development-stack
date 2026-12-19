@@ -55,7 +55,16 @@ a process that a test starts does not see an inherited PYTHONPATH, but it does n
 -S. The interpreter installation, standard library and site-packages, is trusted:
 summary.json records which executable ran. check.py installs nothing and opens no network
 connection itself.
+
+--jobs N (default 1) runs up to N test steps at a time, longest first (LPT_ORDER); structure
+always runs after them, alone. Every step, structure included, gets its own TMPDIR, TMP and
+TEMP folder below the results folder, so no two steps share a temporary folder. Results and
+printed lines keep the order of STEPS whatever the order in which the steps end, and the copy
+and the fixture roots are checked once every step has ended. A step that cannot be started or
+read is recorded as failed (runner error) and the other steps still run.
 """
+import argparse
+import concurrent.futures
 import datetime
 import hashlib
 import json
@@ -67,17 +76,23 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {'state': 338, 'updater-v7': 30, 'updater-v8': 42, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 52, 'footprint': 20}
+EXPECTED = {'state': 338, 'updater-v7': 30, 'updater-v8': 42, 'updater-from-v8': 10, 'updater-from-v9': 10, 'updater-from-v9.1': 10, 'updater-from-v9.1.1': 10, 'updater-from-v9.1.2': 10, 'package': 57, 'footprint': 20}
 READING = ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md')
 READING_BUDGET = 2930
 T3_READING_BUDGET = 470
 # Every step in run order; all_passed requires exactly these results, in this order.
 STEPS = list(EXPECTED) + ['structure']
+# Test steps at a time unless --jobs says otherwise; 1 keeps the run sequential.
+DEFAULT_JOBS = 1
+# Submission order under --jobs > 1: longest measured step first (R1 durations); any other step follows.
+LPT_ORDER = ('updater-v8', 'package', 'updater-from-v9.1', 'updater-from-v9.1.1', 'updater-from-v8',
+             'updater-from-v9', 'updater-from-v9.1.2', 'footprint', 'state', 'updater-v7')
 # Skips accepted only off Windows (NTFS junction tests), as Class.method; none is accepted on Windows.
 NON_NT_SKIPS = {
     'updater-v7': {'GuardTests.test_reparse_point_refused', 'GuardTests.test_reparse_target_root_refused'},
@@ -303,8 +318,109 @@ def judge(name, exit_code, results, root=ROOT):
     return not reasons, reasons
 
 
-def run_steps(copy, out, base, summary):
-    """Run every step in the copy, judge it, record it; returns the fixture roots used."""
+def _safe_log_digest(log_path):
+    """(path, sha256, problem) of a step log; an absent log gives three None, an unreadable one a problem."""
+    try:
+        if not log_path.is_file():
+            return None, None, None
+        return str(log_path), sha_file(log_path), None
+    except OSError as exc:
+        return str(log_path), None, f'log unreadable: {exc!r}'
+
+
+def _tmp_env(folder):
+    """One temporary folder for the three variables tempfile reads; TMPDIR comes first there."""
+    return {'TMPDIR': str(folder), 'TMP': str(folder), 'TEMP': str(folder)}
+
+
+def _run_one_step(spec, base_env, out, copy):
+    """Run and judge one test step in its own temporary folder; returns (name, entry, line).
+
+    Safe to call from a worker thread: it neither changes summary nor prints. An error while
+    running the step becomes a failed entry; KeyboardInterrupt and SystemExit are not caught."""
+    idx, name, command, cwd, extra, results_path = spec
+    log_path = out / (name + '.txt')
+    step_tmp = out / 'tmp' / f's{idx}'
+    step_env = {**base_env, **extra, **_tmp_env(step_tmp)}
+    environment = {k: step_env[k] for k in ENV_KEYS if k in step_env}
+    t0 = time.monotonic()
+    try:
+        cwd.mkdir(parents=True, exist_ok=True)
+        step_tmp.mkdir(parents=True, exist_ok=True)
+        with log_path.open('w', encoding='utf-8') as log:
+            proc = subprocess.run(command, cwd=cwd, env=step_env, stdout=log, stderr=subprocess.STDOUT, check=False)
+        results = read_results(results_path)
+        passed, reasons = judge(name, proc.returncode, results, copy)
+        log_name, log_sha, log_err = _safe_log_digest(log_path)
+        if log_err:
+            passed = False
+            reasons.append(log_err)
+        entry = {
+            'step': name, 'command': command, 'cwd': str(cwd), 'exit_code': proc.returncode,
+            'environment': environment, 'log': log_name, 'log_sha256': log_sha,
+            'results_file': str(results_path) if results_path.is_file() else None,
+            'tests_run': results.get('tests_run') if results else None,
+            'expected': EXPECTED[name],
+            'skipped': results.get('skipped') if results else None,
+            'passed': passed, 'reasons': reasons, 'duration_sec': round(time.monotonic() - t0, 3)}
+    except Exception as exc:
+        log_name, log_sha, log_err = _safe_log_digest(log_path)
+        reasons = [f'runner error: {exc!r}'] + ([log_err] if log_err else [])
+        entry = {
+            'step': name, 'command': command, 'cwd': str(cwd), 'exit_code': None,
+            'environment': environment, 'log': log_name, 'log_sha256': log_sha,
+            'results_file': None, 'tests_run': None, 'expected': EXPECTED[name], 'skipped': None,
+            'passed': False, 'reasons': reasons, 'duration_sec': round(time.monotonic() - t0, 3)}
+    return name, entry, name + ': ' + ('passed' if entry['passed'] else 'FAILED ' + '; '.join(reasons))
+
+
+def _run_structure(py, base_env, out, copy, distribution):
+    """Run tools/validate_package.py on the copy, alone, once the test steps have ended; returns (entry, line)."""
+    st_log = out / 'structure.txt'
+    st_tmp = out / 'tmp' / 'st'
+    st_env = {**base_env, **_tmp_env(st_tmp)}
+    command = [*py, str(copy / 'tools/validate_package.py'), str(copy / 'package'),
+               '--output', str(out / 'structure.json'), '--provenance', str(copy / 'provenance.json')]
+    t0 = time.monotonic()
+    try:
+        st_tmp.mkdir(parents=True, exist_ok=True)
+        with st_log.open('w', encoding='utf-8') as log:
+            proc = subprocess.run(command, cwd=copy, env=st_env, stdout=log, stderr=subprocess.STDOUT, check=False)
+        structure = read_results(out / 'structure.json')
+        reasons = []
+        if proc.returncode:
+            reasons.append(f'exit code {proc.returncode}')
+        if structure is None or structure['failed'] or not structure['passed']:
+            reasons.append('structural checks failed or absent')
+        elif {f['path'] for f in structure['files']} != {e['path'] for e in json.loads(
+                (copy / 'manifest.json').read_text(encoding='utf-8'))['files']}:
+            reasons.append('validated files differ from manifest')
+        elif structure['distribution'] != distribution:
+            reasons.append('validated distribution differs from manifest')
+        log_name, log_sha, log_err = _safe_log_digest(st_log)
+        if log_err:
+            reasons.append(log_err)
+        entry = {
+            'step': 'structure', 'command': command, 'cwd': str(copy), 'exit_code': proc.returncode,
+            'log': log_name, 'log_sha256': log_sha,
+            'checks_passed': structure['passed'] if structure else None,
+            'checks_failed': structure['failed'] if structure else None,
+            'passed': not reasons, 'reasons': reasons, 'duration_sec': round(time.monotonic() - t0, 3)}
+    except Exception as exc:
+        log_name, log_sha, log_err = _safe_log_digest(st_log)
+        reasons = [f'runner error: {exc!r}'] + ([log_err] if log_err else [])
+        entry = {
+            'step': 'structure', 'command': command, 'cwd': str(copy), 'exit_code': None,
+            'log': log_name, 'log_sha256': log_sha, 'checks_passed': None, 'checks_failed': None,
+            'passed': False, 'reasons': reasons, 'duration_sec': round(time.monotonic() - t0, 3)}
+    return entry, 'structure: ' + ('passed' if entry['passed'] else 'FAILED ' + '; '.join(reasons))
+
+
+def run_steps(copy, out, base, summary, jobs=DEFAULT_JOBS):
+    """Run every step in the copy, judge it, record it; returns the fixture roots used.
+
+    With jobs > 1 the test steps run jobs at a time, submitted in LPT_ORDER; every one ends
+    before any result is recorded or printed, in the order of STEPS. structure runs last."""
     from_steps = [n for n in EXPECTED if n.startswith('updater-from-')]
     roots = {k: base / k for k in ('f', 'g', 'p')}
     roots.update({n: base / f'h{i}' for i, n in enumerate(from_steps)})
@@ -313,7 +429,6 @@ def run_steps(copy, out, base, summary):
     py = [sys.executable, '-I', '-S', '-B']
     env = {**{k: v for k, v in os.environ.items() if not k.upper().startswith('PYTHON')},
            'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONIOENCODING': 'utf-8',
-           'TMP': str(out / 'tmp'), 'TEMP': str(out / 'tmp'),
            'RC_STATE_PACKAGE': str(copy / 'package'),
            'RC_UPDATE_LOT': str(copy),
            'RC_UPDATE_PREVIOUS': str(copy / 'tests/fixtures/previous'),
@@ -343,49 +458,50 @@ def run_steps(copy, out, base, summary):
                        str(copy / 'tests/footprint'), str(out / 'footprint.json')],
          copy, {}, out / 'footprint.json'),
     ]
-    for name, command, cwd, extra, results_path in steps:
-        step_env = {**env, **extra}
-        cwd.mkdir(parents=True, exist_ok=True)
-        with (out / (name + '.txt')).open('w', encoding='utf-8') as log:
-            proc = subprocess.run(command, cwd=cwd, env=step_env, stdout=log, stderr=subprocess.STDOUT, check=False)
-        results = read_results(results_path)
-        passed, reasons = judge(name, proc.returncode, results, copy)
-        summary['results'].append({
-            'step': name, 'command': command, 'cwd': str(cwd), 'exit_code': proc.returncode,
-            'environment': {k: step_env[k] for k in ENV_KEYS if k in step_env},
-            'log': str(out / (name + '.txt')), 'log_sha256': sha_file(out / (name + '.txt')),
-            'results_file': str(results_path) if results_path.is_file() else None,
-            'tests_run': results.get('tests_run') if results else None,
-            'expected': EXPECTED[name],
-            'skipped': results.get('skipped') if results else None,
-            'passed': passed, 'reasons': reasons})
-        print(name + ': ' + ('passed' if passed else 'FAILED ' + '; '.join(reasons)), flush=True)
-    command = [*py, str(copy / 'tools/validate_package.py'), str(copy / 'package'),
-               '--output', str(out / 'structure.json'), '--provenance', str(copy / 'provenance.json')]
-    with (out / 'structure.txt').open('w', encoding='utf-8') as log:
-        proc = subprocess.run(command, cwd=copy, env=env, stdout=log, stderr=subprocess.STDOUT, check=False)
-    structure = read_results(out / 'structure.json')
-    reasons = []
-    if proc.returncode:
-        reasons.append(f'exit code {proc.returncode}')
-    if structure is None or structure['failed'] or not structure['passed']:
-        reasons.append('structural checks failed or absent')
-    elif {f['path'] for f in structure['files']} != {e['path'] for e in json.loads(
-            (copy / 'manifest.json').read_text(encoding='utf-8'))['files']}:
-        reasons.append('validated files differ from manifest')
-    elif structure['distribution'] != summary['candidate']['distribution']:
-        reasons.append('validated distribution differs from manifest')
-    summary['results'].append({
-        'step': 'structure', 'command': command, 'cwd': str(copy), 'exit_code': proc.returncode,
-        'log': str(out / 'structure.txt'), 'log_sha256': sha_file(out / 'structure.txt'),
-        'checks_passed': structure['passed'] if structure else None,
-        'checks_failed': structure['failed'] if structure else None,
-        'passed': not reasons, 'reasons': reasons})
-    print('structure: ' + ('passed' if not reasons else 'FAILED ' + '; '.join(reasons)), flush=True)
+    specs = [(idx, *step) for idx, step in enumerate(steps)]
+    if jobs == 1:
+        for spec in specs:
+            _, entry, line = _run_one_step(spec, env, out, copy)
+            summary['results'].append(entry)
+            print(line, flush=True)
+    else:
+        rank = {name: i for i, name in enumerate(LPT_ORDER)}
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=min(jobs, len(specs)))
+        try:
+            # sorted is stable: a step absent from LPT_ORDER keeps its place among the others, after them.
+            futures = {spec[1]: pool.submit(_run_one_step, spec, env, out, copy)
+                       for spec in sorted(specs, key=lambda spec: rank.get(spec[1], len(rank)))}
+            concurrent.futures.wait(futures.values())
+        finally:
+            # Reached with steps still queued only when the wait itself is interrupted: they are not started.
+            pool.shutdown(wait=True, cancel_futures=True)
+        for spec in specs:
+            # result() raises here what a worker did not catch, KeyboardInterrupt and SystemExit included.
+            _, entry, line = futures[spec[1]].result()
+            summary['results'].append(entry)
+            print(line, flush=True)
+    entry, line = _run_structure(py, env, out, copy, summary['candidate']['distribution'])
+    summary['results'].append(entry)
+    print(line, flush=True)
     return roots
 
 
-def main():
+def _jobs(value):
+    try:
+        jobs = int(value)
+    except ValueError:
+        jobs = 0
+    if jobs < 1:
+        raise argparse.ArgumentTypeError(f'{value!r} is not an integer >= 1')
+    return jobs
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Run the offline repository checks on a verified copy.')
+    parser.add_argument('--jobs', type=_jobs, default=DEFAULT_JOBS, metavar='N',
+                        help='test steps run at a time, an integer >= 1 (default: %(default)s); '
+                             'structure always runs after them')
+    jobs = parser.parse_args(argv).jobs
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out = ROOT / '.local' / (stamp + '-' + uuid.uuid4().hex[:8])
     out.mkdir(parents=True)
@@ -393,7 +509,7 @@ def main():
     summary = {'started_at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'git': git_state(),
                'environment': {'python': platform.python_version(), 'executable': sys.executable,
                                'os': f'{platform.system()} {platform.release()} ({platform.version()})'},
-               'expected_collections': EXPECTED, 'copy': None, 'results': []}
+               'expected_collections': EXPECTED, 'jobs': jobs, 'copy': None, 'results': []}
     # Short fixture roots outside the clone keep NTFS paths below the legacy 260-character limit.
     base = Path(os.environ.get('RC_CHECK_FIXTURES_ROOT') or tempfile.gettempdir()).resolve()
     base = base / ('rcchk-' + uuid.uuid4().hex[:6])
@@ -412,7 +528,7 @@ def main():
             print(f'preflight: FAILED fixture root {base} is too long for 260-character paths; '
                   'set RC_CHECK_FIXTURES_ROOT to a shorter absolute folder', flush=True)
         elif not problems:
-            roots = run_steps(copy, out, base, summary)
+            roots = run_steps(copy, out, base, summary, jobs)
             drift = changed(copy, inputs)
             if drift:
                 problems.append({'check': 'copy_changed', 'paths': drift})

@@ -13,15 +13,19 @@ import sys
 sys.dont_write_bytecode = True
 
 import codecs  # noqa: E402
+import concurrent.futures  # noqa: E402
 import contextlib  # noqa: E402
 import ctypes  # noqa: E402
+import functools  # noqa: E402
 import hashlib  # noqa: E402
 import importlib.util  # noqa: E402
+import io  # noqa: E402
 import json  # noqa: E402
 import marshal  # noqa: E402
 import os  # noqa: E402
 import shutil  # noqa: E402
 import subprocess  # noqa: E402
+import threading  # noqa: E402
 import unittest  # noqa: E402
 from pathlib import Path  # noqa: E402
 from unittest import mock  # noqa: E402
@@ -844,6 +848,300 @@ class CheckPreflightTests(Base):
         log = (out / 'state.txt').read_text(encoding='utf-8')
         for marker in ('PYC FORGE CHARGE', 'MODULE HORS PROVENANCE', 'SITECUSTOMIZE CHARGE'):
             self.assertNotIn(marker, log)
+
+
+# Corps des étapes synthétiques de CheckJobsTests. Chaque étape ouvre un vrai dossier temporaire et écrit
+# dans son journal le parent réel de ce dossier, les trois variables lues par tempfile et RC_UPDATE_FROM.
+_JOBS_PROBE = """import json, os, pathlib, tempfile, time
+with tempfile.TemporaryDirectory() as _folder:
+    print('PROBE ' + json.dumps({'parent': str(pathlib.Path(_folder).resolve().parent),
+                                 'from': os.environ.get('RC_UPDATE_FROM'),
+                                 **{k: os.environ.get(k) for k in ('TMPDIR', 'TMP', 'TEMP')}}), flush=True)
+"""
+_JOBS_SUITE = """import unittest
+
+
+class Synthetic(unittest.TestCase):
+    pass
+
+
+for _i in range(COUNT):
+    setattr(Synthetic, f'test_{_i:03d}', lambda self: None)
+"""
+# Barrière bornée entre deux enfants : chacun publie son départ puis attend celui de l'autre, 5 s au plus.
+_JOBS_BARRIER = """_gate = os.environ.get('RC_JOBS_BARRIER')
+if _gate:
+    _gate = pathlib.Path(_gate)
+    (_gate / 'started_ME').write_text(str(time.monotonic_ns()), encoding='utf-8')
+    _limit = time.monotonic() + 5.0
+    while not (_gate / 'started_OTHER').exists() and time.monotonic() < _limit:
+        time.sleep(0.02)
+    (_gate / 'status_ME').write_text('ok' if (_gate / 'started_OTHER').exists() else 'timeout', encoding='utf-8')
+"""
+# Effets demandés à l'étape package : un octet ajouté en fin du check.py de la copie, un résidu dans sa racine.
+_JOBS_EFFECTS = """if os.environ.get('RC_JOBS_DRIFT'):
+    with open(pathlib.Path(__file__).resolve().parents[2] / 'tools' / 'check.py', 'ab') as _script:
+        _script.write(b'\\n')
+if os.environ.get('RC_JOBS_LEFT'):
+    (pathlib.Path(os.environ['RC_PACKAGE_FIXTURES']) / 'left').write_text('x', encoding='utf-8')
+"""
+_JOBS_V7 = """import hashlib, sys
+
+
+def digest(path):
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+
+
+ids = [f'test_{i:03d}' for i in range(COUNT)]
+pathlib.Path(sys.argv[sys.argv.index('--results-out') + 1]).write_text(json.dumps({
+    'tests_run': len(ids), 'collected': ids, 'failures': [], 'errors': [], 'skipped': [],
+    'inputs': {'module_sha256': digest(os.environ['RC_UPDATE_MODULE']),
+               'new_manifest_sha256': digest(pathlib.Path(os.environ['RC_UPDATE_CANDIDATE']) / 'manifest.json')}}),
+    encoding='utf-8')
+"""
+_JOBS_STRUCTURE = """import sys
+provenance = pathlib.Path(sys.argv[sys.argv.index('--provenance') + 1])
+if not provenance.is_file():
+    sys.exit(1)
+manifest = json.loads((provenance.parent / 'manifest.json').read_text(encoding='utf-8'))
+pathlib.Path(sys.argv[sys.argv.index('--output') + 1]).write_text(json.dumps({
+    'passed': 1, 'failed': 0, 'files': [{'path': entry['path']} for entry in manifest['files']],
+    'distribution': manifest.get('distribution', 'rc-core')}), encoding='utf-8')
+"""
+
+
+class CheckJobsTests(Base):
+    """R4-3 : check.py --jobs sur un mini-dépôt complet, dix étapes synthétiques aux comptes déclarés dans
+    EXPECTED et un contrôle structurel factice. Ces essais éprouvent le lanceur, pas les suites réelles."""
+
+    def full_repo(self, name):
+        counts = _load('check_jobs_counts', ROOT / 'tools' / 'check.py').EXPECTED
+
+        def suite(step, extra=''):
+            return _JOBS_PROBE + extra + _JOBS_SUITE.replace('COUNT', str(counts[step]))
+
+        def barrier(me, other):
+            return _JOBS_BARRIER.replace('ME', me).replace('OTHER', other)
+
+        return CheckPreflightTests.mini_repo(self, name, {
+            'tools/rc_update.py': '# synthetic module\n',
+            'tools/validate_package.py': _JOBS_PROBE + _JOBS_STRUCTURE,
+            'tests/fixtures/v7/manifest.json': '{}\n',
+            'tests/state/test_state.py': suite('state'),
+            'tests/updater/test_rc_update.py': _JOBS_PROBE + _JOBS_V7.replace('COUNT', str(counts['updater-v7'])),
+            'tests/updater/test_rc_update_v8.py': suite('updater-v8', barrier('a', 'b')),
+            'tests/updater/test_update_from_previous.py': suite('updater-from-v8', "os.environ['RC_UPDATE_FROM']\n"),
+            'tests/package/test_package.py': suite('package', barrier('b', 'a') + _JOBS_EFFECTS),
+            'tests/footprint/test_footprint.py': suite('footprint')})
+
+    def environment(self, repo, **extra):
+        """Racine de fixtures courte, et un TMPDIR hérité témoin, vide et propre à ce mini-dépôt."""
+        witness = self.dir / (repo.name + '-w')
+        witness.mkdir(exist_ok=True)
+        return {'RC_CHECK_FIXTURES_ROOT': str(FIXTURES), 'TMPDIR': str(witness), **extra}
+
+    def summary_of(self, repo):
+        summaries = list((repo / '.local').glob('*/summary.json'))
+        self.assertEqual(len(summaries), 1)
+        summary = json.loads(summaries[0].read_text(encoding='utf-8'))
+        if summary.get('copy'):  # racines de fixtures laissées par un essai d'erreur
+            self.addCleanup(shutil.rmtree, Path(summary['copy']).parent, ignore_errors=True)
+        return summaries[0].parent, summary
+
+    def run_cli(self, repo, *args, **env):
+        return subprocess.run([sys.executable, '-B', str(repo / 'tools' / 'check.py'), *args], cwd=repo,
+                              env={**os.environ, **self.environment(repo, **env)},
+                              capture_output=True, text=True, encoding='utf-8', timeout=120)
+
+    def run_main(self, repo, jobs, hold=False, faults=None, unreadable=None, **env):
+        """main(['--jobs', n]) du check.py du mini-dépôt, chargé dans ce processus sous un exécuteur observé.
+        hold retient le retour d'updater-v8 jusqu'à la fin de la future de package ; faults lève l'exception
+        donnée dans subprocess.run pour la commande dont un argument finit par la clé ; unreadable rend
+        illisible, pour sha_file, le journal de ce nom."""
+        check = _load('check_jobs_' + repo.name.replace('-', '_'), repo / 'tools' / 'check.py')
+        seen = {'submitted': [], 'completed': [], 'futures': {}, 'waits': [], 'threads': {}}
+        lock, package_done = threading.Lock(), threading.Event()
+
+        class Pool(concurrent.futures.ThreadPoolExecutor):
+            def submit(pool, fn, spec, *args, **kwargs):
+                future = super().submit(fn, spec, *args, **kwargs)
+                name = spec[1]
+                seen['submitted'].append(name)
+                seen['futures'][name] = future
+
+                def done(_future):
+                    with lock:
+                        seen['completed'].append(name)
+                    if name == 'package':
+                        package_done.set()
+                future.add_done_callback(done)
+                return future
+
+        real_step, real_run, real_sha = check._run_one_step, subprocess.run, check.sha_file
+
+        @functools.wraps(real_step)
+        def step(spec, *args, **kwargs):
+            result = real_step(spec, *args, **kwargs)
+            if hold and spec[1] == 'updater-v8':
+                seen['waits'].append(package_done.wait(timeout=5.0))
+            return result
+
+        def run(command, *args, **kwargs):
+            for marker, error in (faults or {}).items():
+                if any(str(arg).endswith(marker) for arg in command):
+                    seen['threads'][marker] = threading.current_thread()
+                    raise error
+            return real_run(command, *args, **kwargs)
+
+        def sha_file(path):
+            if Path(path).name == unreadable:
+                raise PermissionError(13, 'denied')
+            return real_sha(path)
+
+        stdout, code, raised = io.StringIO(), None, None
+        with mock.patch.dict(os.environ, self.environment(repo, **env)), \
+                mock.patch.object(concurrent.futures, 'ThreadPoolExecutor', Pool), \
+                mock.patch.object(check, '_run_one_step', step), mock.patch.object(subprocess, 'run', run), \
+                mock.patch.object(check, 'sha_file', sha_file), contextlib.redirect_stdout(stdout):
+            try:
+                code = check.main(['--jobs', str(jobs)])
+            except KeyboardInterrupt as exc:
+                raised = exc
+        out, summary = self.summary_of(repo)
+        return check, code, raised, stdout.getvalue(), seen, out, summary
+
+    def assert_ordered_and_isolated(self, repo, check, jobs, stdout, out, summary):
+        """Résumé et lignes imprimées dans l'ordre de STEPS, durées, et un dossier temporaire réel par étape."""
+        self.assertEqual(summary['jobs'], jobs)
+        self.assertEqual([r['step'] for r in summary['results']], check.STEPS)
+        self.assertEqual(summary['results'][-1]['step'], 'structure')
+        self.assertEqual([line.split(': ')[0] for line in stdout.splitlines() if line.split(': ')[0] in check.STEPS],
+                         check.STEPS)
+        parents = set()
+        for index, result in enumerate(summary['results']):
+            self.assertIsInstance(result['duration_sec'], (int, float), result['step'])
+            self.assertGreaterEqual(result['duration_sec'], 0, result['step'])
+            folder = out / 'tmp' / ('st' if result['step'] == 'structure' else f's{index}')
+            log = (out / (result['step'] + '.txt')).read_text(encoding='utf-8')
+            probe = json.loads(next(line for line in log.splitlines() if line.startswith('PROBE '))[6:])
+            self.assertTrue(folder.is_dir(), result['step'])
+            self.assertEqual(Path(probe['parent']), folder.resolve(), result['step'])
+            for key in ('TMPDIR', 'TMP', 'TEMP'):
+                self.assertEqual(Path(probe[key]), folder, (result['step'], key))
+            if result['step'].startswith('updater-from-'):
+                self.assertEqual(probe['from'], result['step'][len('updater-from-'):])
+            parents.add(probe['parent'].lower())
+        self.assertEqual(len(parents), len(check.STEPS))  # aucun dossier temporaire partagé
+        self.assertEqual(list((self.dir / (repo.name + '-w')).iterdir()), [])  # TMPDIR hérité resté vide
+        self.assertEqual(summary['inventory_problems'], [])
+        self.assertTrue(all(r['passed'] for r in summary['results']), summary['results'])
+        self.assertTrue(summary['all_passed'])
+        self.assertFalse(Path(summary['copy']).exists())
+
+    def test_jobs_invalid(self):
+        """--jobs refuse zéro, un négatif et un non-entier : code 2, sans trace ni dossier de résultats."""
+        repo = self.full_repo('r')
+        for value in ('0', '-2', 'abc'):
+            with self.subTest(value):
+                proc = self.run_cli(repo, '--jobs', value)
+                self.assertEqual(proc.returncode, 2, proc.stdout + proc.stderr)
+                self.assertNotIn('Traceback', proc.stderr)
+                self.assertFalse((repo / '.local').exists())
+
+    def test_jobs_parallel(self):
+        """D1-06, D2-03 : à 2 puis 3 étapes à la fois, updater-v8 et package tournent ensemble, la future de
+        package finit avant celle d'updater-v8, et le résumé comme les lignes imprimées suivent STEPS."""
+        for jobs in (2, 3):
+            with self.subTest(jobs):
+                repo = self.full_repo(f'r{jobs}')
+                gate = self.dir / f'gate{jobs}'
+                gate.mkdir()
+                check, code, raised, stdout, seen, out, summary = self.run_main(
+                    repo, jobs, hold=True, RC_JOBS_BARRIER=str(gate))
+                self.assertEqual((code, raised), (0, None), stdout)
+                for side in ('a', 'b'):  # les deux enfants se sont vus démarrer : sous-processus concurrents
+                    self.assertEqual((gate / f'status_{side}').read_text(encoding='utf-8'), 'ok', side)
+                self.assertEqual(seen['submitted'], list(check.LPT_ORDER))
+                self.assertEqual(seen['waits'], [True])
+                self.assertEqual(sorted(seen['completed']), sorted(check.LPT_ORDER))
+                self.assertLess(seen['completed'].index('package'), seen['completed'].index('updater-v8'))
+                self.assert_ordered_and_isolated(repo, check, jobs, stdout, out, summary)
+
+    def test_jobs_cli(self):
+        """Le point d'entrée réel accepte --jobs 2 : onze étapes vertes, même ordre, même isolation."""
+        repo = self.full_repo('r')
+        proc = self.run_cli(repo, '--jobs', '2')
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertNotIn('Traceback', proc.stderr)
+        out, summary = self.summary_of(repo)
+        check = _load('check_jobs_cli', repo / 'tools' / 'check.py')
+        self.assert_ordered_and_isolated(repo, check, 2, proc.stdout, out, summary)
+
+    def test_jobs_drift(self):
+        """D1-08 : sous --jobs 2, la copie intacte ne signale rien et un octet ajouté par une étape est nommé."""
+        for label, env, problems in (
+                ('aucune dérive', {}, []),
+                ('octet ajouté', {'RC_JOBS_DRIFT': '1'}, [{'check': 'copy_changed', 'paths': ['tools/check.py']}])):
+            with self.subTest(label):
+                repo = self.full_repo('r' + str(len(env)))
+                check, code, raised, stdout, seen, out, summary = self.run_main(repo, 2, **env)
+                self.assertEqual((code, raised), (1 if problems else 0, None), stdout)
+                self.assertEqual(summary['jobs'], 2)
+                self.assertEqual(summary['inventory_problems'], problems)
+                self.assertEqual([r['step'] for r in summary['results'] if r['passed']], check.STEPS)
+                self.assertEqual(summary['all_passed'], not problems)
+                self.assertFalse(Path(summary['copy']).exists())
+
+    def test_jobs_errors(self):
+        """D2-02, D3-01 : sous --jobs 2, une erreur de lancement devient un échec nommé sans priver le parcours
+        de structure, de la dérive ni des résidus ; une interruption traverse la future et main la relance."""
+        boom, v8, structure = OSError('boom'), 'test_rc_update_v8.py', 'validate_package.py'
+        effects = {'RC_JOBS_DRIFT': '1', 'RC_JOBS_LEFT': '1'}
+        for label, target, faults, unreadable in (('4a', 'updater-v8', {v8: boom}, None),
+                                                  ('4b', 'structure', {structure: boom}, None),
+                                                  ('4c', 'updater-v8', {v8: boom}, 'updater-v8.txt')):
+            with self.subTest(label):
+                repo = self.full_repo('r' + label)
+                check, code, raised, stdout, seen, out, summary = self.run_main(
+                    repo, 2, faults=faults, unreadable=unreadable, **effects)
+                self.assertEqual((code, raised), (1, None), stdout)
+                self.assertEqual(summary['jobs'], 2)
+                self.assertNotIn('error', summary)
+                self.assertEqual(len(seen['futures']), 10)  # les dix étapes sont passées par l'exécuteur
+                self.assertEqual([r['step'] for r in summary['results']], check.STEPS)
+                self.assertEqual([r['step'] for r in summary['results'] if not r['passed']], [target])
+                failed = next(r for r in summary['results'] if r['step'] == target)
+                self.assertIsNone(failed['exit_code'])
+                self.assertEqual(failed['reasons'][0], "runner error: OSError('boom')")
+                self.assertGreaterEqual(failed['duration_sec'], 0)
+                self.assertNotIn('structure', check.EXPECTED)
+                if target == 'structure':
+                    self.assertEqual((failed['checks_passed'], failed['checks_failed']), (None, None))
+                    self.assertIs(seen['threads'][structure], threading.main_thread())
+                else:
+                    self.assertIsNot(seen['threads'][v8], threading.main_thread())
+                if unreadable:
+                    self.assertIsNone(failed['log_sha256'])
+                    self.assertTrue(failed['reasons'][1].startswith('log unreadable: PermissionError'), failed)
+                else:
+                    self.assertEqual(len(failed['reasons']), 1)
+                    self.assertEqual(failed['log_sha256'], hashlib.sha256(Path(failed['log']).read_bytes()).hexdigest())
+                self.assertEqual(summary['inventory_problems'], [{'check': 'copy_changed', 'paths': ['tools/check.py']}])
+                left = {Path(root).name: names for root, names in summary['fixtures_left'].items() if names}
+                self.assertEqual(left, {'p': ['left']})
+                self.assertFalse(Path(summary['copy']).exists())
+        with self.subTest('4d'):
+            repo = self.full_repo('r4d')
+            check, code, raised, stdout, seen, out, summary = self.run_main(repo, 2, faults={v8: KeyboardInterrupt()})
+            self.assertIsInstance(raised, KeyboardInterrupt)  # relancée par main, pas absorbée
+            self.assertIsNone(code)
+            self.assertEqual(summary['jobs'], 2)
+            self.assertIn('KeyboardInterrupt', summary['error'])
+            self.assertFalse(summary['all_passed'])
+            self.assertEqual(len(seen['futures']), 10)
+            self.assertIsNot(seen['threads'][v8], threading.main_thread())  # levée dans un travailleur
+            self.assertIs(seen['futures']['updater-v8'].exception(), raised)  # et portée par sa future
+            self.assertFalse(Path(summary['copy']).exists())
 
 
 class QualificationScenarioTests(unittest.TestCase):
