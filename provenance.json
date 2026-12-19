@@ -190,18 +190,27 @@
     },
     {
       "path": "package/rc-coordinate-development/scripts/rc_state.py",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "package/rc-coordinate-development/scripts/rc_state.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "b9057d7c0d1968d7588d08a9ec178532a0a87ede7df54d4c897d1ab8a0cfa4e5",
-      "sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
-      "adaptation": "v10 edit; RC handover, guard and candidate checks (2026-12-12)",
+      "source_group": "v11-simplification-r3",
+      "source": "package/rc-coordinate-development/scripts/rc_state.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
+      "sha256": "f2db1067e33132ff203fe17bbc56b7fe09ced1da71a9e973a089c70a5ceb7391",
+      "bytes": 162560,
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/scripts/rc_state.py",
-        "source_group": "rc-stack-generic-v9.1.2-20261112",
-        "source": "package/rc-coordinate-development/scripts/rc_state.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-        "source_sha256": "8bb47630d09f197f52a7cb0ae6e216092da5d5643530b5b043ededa5f1ca2b81",
-        "sha256": "b9057d7c0d1968d7588d08a9ec178532a0a87ede7df54d4c897d1ab8a0cfa4e5",
-        "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "package/rc-coordinate-development/scripts/rc_state.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "b9057d7c0d1968d7588d08a9ec178532a0a87ede7df54d4c897d1ab8a0cfa4e5",
+        "sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
+        "adaptation": "v10 edit; RC handover, guard and candidate checks (2026-12-12)",
+        "previous_record": {
+          "path": "package/rc-coordinate-development/scripts/rc_state.py",
+          "source_group": "rc-stack-generic-v9.1.2-20261112",
+          "source": "package/rc-coordinate-development/scripts/rc_state.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+          "source_sha256": "8bb47630d09f197f52a7cb0ae6e216092da5d5643530b5b043ededa5f1ca2b81",
+          "sha256": "b9057d7c0d1968d7588d08a9ec178532a0a87ede7df54d4c897d1ab8a0cfa4e5",
+          "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+        }
       }
     },
     {
@@ -278,33 +287,41 @@
     },
     {
       "path": "manifest.json",
-      "source_group": "launch-guard-and-start-project-20261202",
-      "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-      "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-      "sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
+      "source_group": "v11-simplification-r3",
+      "source": "manifest.json at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
+      "sha256": "2a5708de709efc8b9b7629cd143735dd9c55a59eead68b8ed7d86878542e6dd4",
       "bytes": 16330,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19)",
       "previous_record": {
         "path": "manifest.json",
-        "source_group": "gpt62-optimizer-20261201",
-        "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
-        "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
-        "sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
-        "adaptation": "GPT-6.2 optimizer update",
+        "source_group": "launch-guard-and-start-project-20261202",
+        "source": "manifest.json at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+        "source_sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
+        "sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
+        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
         "previous_record": {
           "path": "manifest.json",
-          "source_group": "rc-stack-v10-20261116",
-          "source": "manifest.json (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-          "source_sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
-          "sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
-          "adaptation": "v10 edit",
+          "source_group": "gpt62-optimizer-20261201",
+          "source": "manifest.json at fd973fee8e1a22d755614c93141a7460897a9b6c",
+          "source_sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+          "sha256": "5209a7d535e4b3b4623386b50834e58e68ed0afe2462615ee624ea713a408cd4",
+          "adaptation": "GPT-6.2 optimizer update",
           "previous_record": {
             "path": "manifest.json",
-            "source_group": "rc-stack-generic-v9.1.2-20261112",
-            "source": "manifest.json (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-            "source_sha256": "b57501e9de8c7d236375e77af76c1a954c918b8a8a9145f6f92d766150b8aeb7",
-            "sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
-            "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+            "source_group": "rc-stack-v10-20261116",
+            "source": "manifest.json (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+            "source_sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
+            "sha256": "e71cd94fe91fa4ad0e515625e580678af8b00a2915085cb79d504d24b6759c95",
+            "adaptation": "v10 edit",
+            "previous_record": {
+              "path": "manifest.json",
+              "source_group": "rc-stack-generic-v9.1.2-20261112",
+              "source": "manifest.json (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+              "source_sha256": "b57501e9de8c7d236375e77af76c1a954c918b8a8a9145f6f92d766150b8aeb7",
+              "sha256": "2155509383c8177bc9f63bd3c156bcc72ca43a7c84c77c99ee32def629178fb1",
+              "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+            }
           }
         }
       }
@@ -657,28 +674,36 @@
     },
     {
       "path": "tools/check.py",
-      "source_group": "launch-guard-and-start-project-20261202",
-      "source": "tools/check.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-      "source_sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
-      "sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
+      "source_group": "v11-simplification-r3",
+      "source": "tools/check.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
+      "sha256": "4f1f6d1b809ced1c21500b71114c80cfa48fa9f47819ec7e02fc1d26549addd0",
+      "bytes": 23786,
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19)",
       "previous_record": {
         "path": "tools/check.py",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "tools/check.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-        "source_sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
-        "sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
-        "adaptation": "v10 edit",
+        "source_group": "launch-guard-and-start-project-20261202",
+        "source": "tools/check.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+        "source_sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
+        "sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
+        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
         "previous_record": {
           "path": "tools/check.py",
-          "source_group": "rc-stack-generic-v9.1.2-20261112",
-          "source": "tools/check.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
-          "source_sha256": "17d27a51851f126f0f16c84295a25e878f857f12be1f60f3a8cf137f859461f2",
-          "sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
-          "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+          "source_group": "rc-stack-v10-20261116",
+          "source": "tools/check.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+          "source_sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
+          "sha256": "32f6cb0b8545d943d580fb2706a64f50267c31f7b89fa3c4e583be25fc2e2f54",
+          "adaptation": "v10 edit",
+          "previous_record": {
+            "path": "tools/check.py",
+            "source_group": "rc-stack-generic-v9.1.2-20261112",
+            "source": "tools/check.py (v9.1.1, commit b12144dc43923e75e777f9fa4d6baf1ec41c6bea)",
+            "source_sha256": "17d27a51851f126f0f16c84295a25e878f857f12be1f60f3a8cf137f859461f2",
+            "sha256": "e0ef4474ac8d43f91852f75f073f8e37cdd5b4752061b333a35d2564f61cfd41",
+            "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
+          }
         }
-      },
-      "bytes": 23786
+      }
     },
     {
       "path": "tests/updater/test_rc_update_v8.py",
@@ -2061,6 +2086,15 @@
       "source_sha256": null,
       "sha256": "a57716dc51e78d06511e07398dd9003f32c839f2760e045ac167decbe398089e",
       "adaptation": "v10 creation"
+    },
+    {
+      "path": "tests/state/test_rc_state_v11_remove.py",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-1)",
+      "source_sha256": null,
+      "sha256": "3c2b2c91e2576530f73260150a7b4208194c95cbe4b48b03c102007c284a3423",
+      "bytes": 14313,
+      "adaptation": "new"
     },
     {
       "path": "tests/state/test_rc_state_v10_campagne.py",

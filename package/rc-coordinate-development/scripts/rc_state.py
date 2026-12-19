@@ -725,7 +725,10 @@ quoting and ops files; a path names object keys only, never a list index):
   change a list item:   [{"op":"update","path":"outcomes","match":{"id":"B1"},
                           "value":{"status":"admitted","state_ref":"waves/b1/wave.json"}}]
   add a list item:      [{"op":"append","path":"decisions","value":"lot B1 cut in two"}]
+  remove a list item:   [{"op":"remove","path":"decisions_pending","match":{"id":"D2"}}]
 update merges value into the single item whose fields equal match; it refuses zero or several matches.
+remove deletes the single item that holds every match key with exactly that JSON value (true is not 1, a missing
+key is not null) and keeps the order of the others; it takes no value and refuses zero or several matches.
 
 actor return in one command (signal receipt, intent resolution and application in a single revision):
   write FILE --actor A --expect-revision N --resolve-intent CORR --status confirmed --result-ref R
@@ -804,13 +807,24 @@ def _set(doc, path, value):
     node[parts[-1]] = value
 
 
+def _exact_json_equal(a, b):
+    """JSON equality that keeps true apart from 1 and false apart from 0, at any depth."""
+    if type(a) is bool or type(b) is bool:
+        return type(a) is type(b) and a is b
+    if isinstance(a, dict) and isinstance(b, dict):
+        return set(a) == set(b) and all(_exact_json_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_exact_json_equal(x, y) for x, y in zip(a, b))
+    return type(a) is type(b) and a == b
+
+
 def apply_ops(doc, ops):
-    """Apply set/append/update operations; owner, revision and schema are tool-managed."""
+    """Apply set/append/update/remove operations; owner, revision and schema are tool-managed."""
     result = copy.deepcopy(doc)
     if not isinstance(ops, list) or not ops:
         raise StateError('ops must be a nonempty list')
     for op in ops:
-        if not isinstance(op, dict) or not member(op.get('op'), {'set', 'append', 'update'}) or not text(op.get('path')):
+        if not isinstance(op, dict) or not member(op.get('op'), {'set', 'append', 'update', 'remove'}) or not text(op.get('path')):
             raise StateError(f'invalid op: {op!r}')
         path = op['path']
         for managed in MANAGED_PATHS:
@@ -823,6 +837,18 @@ def apply_ops(doc, ops):
             if not isinstance(target, list):
                 raise StateError(f'{path} is not a list')
             target.append(with_item_defaults(copy.deepcopy(op.get('value')), ITEM_DEFAULTS.get((kind_of(result), path))))
+        elif op['op'] == 'remove':
+            if 'value' in op:
+                raise StateError('remove takes path and match, not value')
+            target = _get(result, path)
+            match = op.get('match')
+            if not isinstance(target, list) or not isinstance(match, dict) or not match:
+                raise StateError(f'remove needs a list path and a nonempty match: {path}')
+            hits = [i for i, item in enumerate(target) if isinstance(item, dict)
+                    and all(k in item and _exact_json_equal(item[k], v) for k, v in match.items())]
+            if len(hits) != 1:
+                raise StateError(f'remove on {path} must match exactly one item, matched {len(hits)}')
+            del target[hits[0]]
         else:
             target = _get(result, path)
             match = op.get('match')
@@ -2653,7 +2679,7 @@ def build_parser():
             p.add_argument('--applies-event', help='id of the received event this write applies')
         if name == 'write':
             group = p.add_mutually_exclusive_group()
-            group.add_argument('--ops', help='JSON list of {op:set|append|update, path, value, match}; "--ops -" reads '
+            group.add_argument('--ops', help='JSON list of {op:set|append|update|remove, path, value, match}; "--ops -" reads '
                                              'that list from standard input, in UTF-8, with the same checks')
             group.add_argument('--ops-file')
             p.add_argument('--reason')
