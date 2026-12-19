@@ -36,7 +36,7 @@ Chaque brief autonome précise résultat, base, sources et chemins, périmètre 
 
 **Pertinence.** Retire les ajouts sans exigence, comportement ou défaut nommé. Corrige ou retire les écrits contredits. Vérifie toi-même à risque bas, sinon en revue indépendante. Avant chaque série de tests, demande à l'auteur de comparer les assertions existantes à la règle métier et de réutiliser ou grouper les cas. Chaque ajout doit couvrir un écart distinct.
 
-**Acceptation, revues et convergence.** Fixe `envelope` selon le risque (sauf mandat, trois tours, cinq sur chemin sensible avec bloquant prouvé). Dès qu'un candidat est à accepter, une revue de candidat à lancer ou à arbitrer, ou un nouveau tour envisagé, lis d'abord [l'annexe d'acceptation](acceptance.md). Ni risque ni avis ne donnent permission.
+**Acceptation, revues et convergence.** Fixe `envelope` selon le risque (sauf mandat, trois tours, cinq sur chemin sensible avec bloquant prouvé). Dès le cadrage d'entrées couplées, avant acceptation, revue de candidat ou nouveau tour, lis d'abord [l'annexe d'acceptation](acceptance.md). Ni risque ni avis ne donnent permission.
 
 ## 4. Garanties de toute vague
 

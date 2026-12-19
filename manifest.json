@@ -315,13 +315,13 @@
     },
     {
       "path": "rc-coordinate-development/references/acceptance.md",
-      "sha256": "a4cc1fbdc839f530600be18102e1d7ec0a0f80cc405bfcf1e66790feb3f091d1",
-      "bytes": 4484
+      "sha256": "99504e84eec9bc5aa8f2eaf4d72cb68392fb1eaf1f79b5e29fc37006f1833eb7",
+      "bytes": 4628
     },
     {
       "path": "rc-coordinate-development/references/engine.md",
-      "sha256": "b89351efa3a4220a526718baae5d1580549ef2e174841a34c708d16b7f3c004d",
-      "bytes": 24543
+      "sha256": "59e8da71643821352fb47386667bd6e07f6f4ba338dc55b02064ecdd01ff0a0c",
+      "bytes": 24598
     },
     {
       "path": "rc-coordinate-development/references/evidence.md",
@@ -355,8 +355,8 @@
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
-      "sha256": "dd5fe802a8ff34798d5dfe9c6085117c4e8d65dac3f3270a7037e26c9c2ad987",
-      "bytes": 9722
+      "sha256": "8b1abd4a95ca8c73b05c4cd3f5c88795b33088c66349e08a3c274a9bcc2cf5a4",
+      "bytes": 9699
     },
     {
       "path": "rc-coordinate-development/references/program-contract.md",
@@ -375,8 +375,8 @@
     },
     {
       "path": "rc-coordinate-development/references/state-options.md",
-      "sha256": "e4664bdaa28573dbaea7c4ce58cfbc9adab51b1b351d3604bc7e709868ed10ee",
-      "bytes": 3075
+      "sha256": "36bbfe80d96c9ee6ee863fbc4d6c1f52d5124f5956ae6fa841855ba5b04a42cd",
+      "bytes": 2379
     },
     {
       "path": "rc-coordinate-development/references/test-review-brief.md",
@@ -385,8 +385,13 @@
     },
     {
       "path": "rc-coordinate-development/references/wave-guarantees.md",
-      "sha256": "a15d0fab253459b4551f7c864f3c6ba893976bb33009dc408d299323d6df0597",
-      "bytes": 1288
+      "sha256": "b1ecc25c652be7f22bb2fdd6391f299a6eb3ef1b3ff4def86eb39311a04c15b8",
+      "bytes": 1198
+    },
+    {
+      "path": "rc-coordinate-development/references/write-transition.md",
+      "sha256": "39ae687a1b9076153f0d6a5873281cb46aa37498c5c0fc3051acdb32f0610d02",
+      "bytes": 1028
     },
     {
       "path": "rc-coordinate-development/scripts/check_wave.py",
@@ -410,8 +415,8 @@
     },
     {
       "path": "rc-coordinate-development/scripts/rc_state.py",
-      "sha256": "cbf4987feb87cfd3cc93ae3d041d17b5195816060ec866f464a4669a8fb4d68b",
-      "bytes": 178405
+      "sha256": "e4aa9cc4f623209d6bcd53b23693117f0a4a53b9c16646b859db6cadac238be4",
+      "bytes": 178475
     },
     {
       "path": "rc-council/SKILL.md",
@@ -499,5 +504,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "8060030bcff5be4be38f462ae55fbdb30b4965597df7f90799ac10db032021a4"
+  "digest": "396d84eb45649bc1103aad24f8322ba9ad1b0828d26a427ace30e130384bc3db"
 }

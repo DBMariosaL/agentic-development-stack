@@ -162,6 +162,9 @@ class Bypasses(EnvelopeBase):
         w['reviews'] += [review(None), review(3, status='pending')]
         self.write(self.wave_path, w)
         self.assertEqual(rc._evaluated_seqs(w['reviews'] + [dict(review(1), candidate_seq=True)]), {1, 2})
+        self.assertEqual(rc._evaluated_seqs([dict(review(1), candidate_seq=True),
+                                             dict(review(1), candidate_seq=False)]), set())
+        self.assertEqual(rc._evaluated_seqs(w['reviews']), {1, 2})
         self.assertEqual(self.accepted(freeze(4))['candidate']['seq'], 4)
 
     def test_g_skipped_seqs_count_the_evaluated_freezes_not_the_numbers(self):
@@ -474,3 +477,19 @@ class SizeWarnings(EnvelopeBase):
         self.assertEqual((code, result['valid']), (1, False))
         self.assertTrue(result['errors'])
         self.assertEqual([s['kind'] for s in result['size_warnings']], ['envelope_size'])
+
+    def test_wave_with_legacy_outcomes_key_still_warns_on_its_own_envelope(self):
+        """Rule B3 (A1-01/N1-01): check on a wave2 with an unknown outcomes key still measures its own envelope."""
+        other = self.wave_path.parent / 'other.json'
+        self.write(other, wave2())
+        w = self.big_wave(rc.ENVELOPE_WARN_BYTES + 1)
+        w['outcomes'] = [{'id': 'O1', 'state_ref': 'other.json'}]
+        self.write(self.wave_path, w)
+        code, result = self.run_cli('check', self.wave_path)
+        self.assertEqual((code, result['valid']), (0, True))
+        self.assertIn('outcomes', result['unknown_keys'])
+        self.assertEqual(result['size_warnings'], [
+            {'kind': 'envelope_size', 'target': 'envelope',
+             'compact_bytes': rc._compact_bytes(w['envelope']),
+             'threshold_bytes': rc.ENVELOPE_WARN_BYTES,
+             'advice': rc.SIZE_ADVICE['envelope_size']}])

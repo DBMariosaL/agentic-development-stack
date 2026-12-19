@@ -120,9 +120,9 @@
       "source_group": "v11-simplification-r3",
       "source": "package/rc-coordinate-development/references/operating-loop.md at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "fd2e19076c8351117997233222bfe5600b5726f347335d8a14ce2ba0d53cc5a0",
-      "sha256": "dd5fe802a8ff34798d5dfe9c6085117c4e8d65dac3f3270a7037e26c9c2ad987",
-      "bytes": 9722,
-      "adaptation": "R3-4: acceptance, reviews and convergence, destructive targets, migrations, promotion and interruptions triggered blocks moved to annexes, startup reading lowered (2026-12-19)",
+      "sha256": "8b1abd4a95ca8c73b05c4cd3f5c88795b33088c66349e08a3c274a9bcc2cf5a4",
+      "bytes": 9699,
+      "adaptation": "R3-4: acceptance, reviews and convergence, destructive targets, migrations, promotion and interruptions triggered blocks moved to annexes, startup reading lowered (2026-12-19); R3-5 v2: trigger acceptance.md from coupled-input scoping (A1-02) (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/operating-loop.md",
         "source_group": "rc-stack-v10-20261116",
@@ -210,9 +210,9 @@
       "source_group": "v11-simplification-r3",
       "source": "package/rc-coordinate-development/scripts/rc_state.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "19a28f7418253c154912a1dfa48a45b40df7965f0bbf537cb8a4a9fdf09fdcd4",
-      "sha256": "cbf4987feb87cfd3cc93ae3d041d17b5195816060ec866f464a4669a8fb4d68b",
-      "bytes": 178405,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19)",
+      "sha256": "e4aa9cc4f623209d6bcd53b23693117f0a4a53b9c16646b859db6cadac238be4",
+      "bytes": 178475,
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-5 v2: restrict _referenced_waves to program in cmd_check (A1-01/N1-01) and clarify WRITE_EXAMPLES for nonempty --next-action and before-launch reset (A1-05) (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/scripts/rc_state.py",
         "source_group": "rc-stack-v10-20261116",
@@ -307,9 +307,9 @@
       "source_group": "v11-simplification-r3",
       "source": "manifest.json at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
-      "sha256": "2494426f95b84953c4fb3cd4531875117d7ec58a4e70027c5d868418ae27964f",
-      "bytes": 17460,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: six annexes added, startup files and engine.md updated (2026-12-19)",
+      "sha256": "d3f11744288348760589f9a765e1b7d0c8e56d5c88f9a675451629067b37e727",
+      "bytes": 17651,
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: six annexes added, startup files and engine.md updated (2026-12-19); R3-5 v2: regenerate manifest for 91 files including write-transition.md (2026-12-19)",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -694,9 +694,9 @@
       "source_group": "v11-simplification-r3",
       "source": "tools/check.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
-      "sha256": "05d088c27d8dc616118dc8852f8f3c2351ced92f0ee46917c9a5ca51003b3d03",
+      "sha256": "873d39a09dabfffe0f816874af74791ac6c58abfec3e53462a61f8ea687cd098",
       "bytes": 23785,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: READING_BUDGET 2930 and T3_READING_BUDGET 470 (sum 3400), package collection 52 (2026-12-19)",
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: READING_BUDGET 2930 and T3_READING_BUDGET 470 (sum 3400), package collection 52 (2026-12-19); R3-5 v2: EXPECTED state 329 -> 330 for A1-01 regression test (2026-12-19)",
       "previous_record": {
         "path": "tools/check.py",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -1560,9 +1560,9 @@
       "source_group": "v11-simplification-r3",
       "source": "package/rc-coordinate-development/references/engine.md at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "6348dd33d727e22179b6ee2ec434562f8946f051719241e71b67a795eb5e175e",
-      "sha256": "b89351efa3a4220a526718baae5d1580549ef2e174841a34c708d16b7f3c004d",
-      "bytes": 24543,
-      "adaptation": "R3-4: link to the annex of the write options added in R3-1 to R3-3 (2026-12-19)",
+      "sha256": "59e8da71643821352fb47386667bd6e07f6f4ba338dc55b02064ecdd01ff0a0c",
+      "bytes": 24598,
+      "adaptation": "R3-4: link to the annex of the write options added in R3-1 to R3-3 (2026-12-19); R3-5 v2: link write-transition.md and state-options.md separately (A1-04) (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/engine.md",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -2144,8 +2144,8 @@
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-4)",
       "source_sha256": null,
-      "sha256": "a4cc1fbdc839f530600be18102e1d7ec0a0f80cc405bfcf1e66790feb3f091d1",
-      "bytes": 4484,
+      "sha256": "99504e84eec9bc5aa8f2eaf4d72cb68392fb1eaf1f79b5e29fc37006f1833eb7",
+      "bytes": 4628,
       "adaptation": "new"
     },
     {
@@ -2180,8 +2180,8 @@
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-4)",
       "source_sha256": null,
-      "sha256": "e4664bdaa28573dbaea7c4ce58cfbc9adab51b1b351d3604bc7e709868ed10ee",
-      "bytes": 3075,
+      "sha256": "36bbfe80d96c9ee6ee863fbc4d6c1f52d5124f5956ae6fa841855ba5b04a42cd",
+      "bytes": 2379,
       "adaptation": "new"
     },
     {
@@ -2189,8 +2189,8 @@
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-4)",
       "source_sha256": null,
-      "sha256": "a15d0fab253459b4551f7c864f3c6ba893976bb33009dc408d299323d6df0597",
-      "bytes": 1288,
+      "sha256": "b1ecc25c652be7f22bb2fdd6391f299a6eb3ef1b3ff4def86eb39311a04c15b8",
+      "bytes": 1198,
       "adaptation": "new"
     },
     {
@@ -2215,8 +2215,8 @@
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-2)",
       "source_sha256": null,
-      "sha256": "f0a6cc94ab1c43cff1cfe6c5d0011f42edb2117fd7d910e116a203e2cf446c8e",
-      "bytes": 28920,
+      "sha256": "c6a9f7e5807953abd80f92c2ff61c18751a4508fb3362c0d8a05e67ca6d4c325",
+      "bytes": 30076,
       "adaptation": "new"
     },
     {
@@ -2224,8 +2224,8 @@
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-3)",
       "source_sha256": null,
-      "sha256": "e018cde6f368d73d058cf696b02e7cfa8d5886aede1befd6195b68418188e363",
-      "bytes": 29923,
+      "sha256": "89e78e53ff3e39cfdcc831d252c79466dd1102fe8af763f87847ff6307403a31",
+      "bytes": 30009,
       "adaptation": "new"
     },
     {
@@ -2677,6 +2677,15 @@
       "source_sha256": null,
       "sha256": "84b1357591dd3cabcbe91f7ea66dafdbf1dfdfacc69d684a332e487870821740",
       "bytes": 11120,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/write-transition.md",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-4)",
+      "source_sha256": null,
+      "sha256": "39ae687a1b9076153f0d6a5873281cb46aa37498c5c0fc3051acdb32f0610d02",
+      "bytes": 1028,
       "adaptation": "new"
     }
   ],

@@ -774,8 +774,8 @@ ops and a wave phase change in one revision (wave.json only; --transition takes 
   write FILE --actor A --expect-revision N --transition blocked --waiting-kind dependency --detail "input missing"
         --trigger "input delivered" --resume "resume preparing"
   The phase change applies after the ops, under the rules of transition. With --transition, ops leave state,
-  state.phase and state.waiting to it, and --next-action prevails over a state.next_action set by the ops.
-  --ops may be omitted. A launch-context change in the same write still resets state.launch_ready to false.
+  state.phase and state.waiting to it, and a nonempty --next-action prevails over a state.next_action set by the ops.
+  --ops may be omitted. Before the first launch, a launch-context change in the same write still resets state.launch_ready to false.
 
 actor return in one command (signal receipt, intent resolution and application in a single revision):
   write FILE --actor A --expect-revision N --resolve-intent CORR --status confirmed --result-ref R
@@ -1839,7 +1839,7 @@ def cmd_check(args):
         result['drifted_artifacts'] = drifted
     if kind_of(doc) in CLOSED_KEYS:
         result['unknown_keys'] = unknown_keys(doc)
-        warnings = _size_warnings(doc, _referenced_waves(doc, path.parent))
+        warnings = _size_warnings(doc, _referenced_waves(doc, path.parent) if closures is not None else None)
         if warnings:
             result['size_warnings'] = warnings
     return result, bool(errors)

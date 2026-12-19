@@ -1,6 +1,6 @@
 # Acceptation, revues et convergence — annexe de la boucle
 
-À lire dès qu'un candidat est à accepter, qu'une revue de candidat est à lancer ou à arbitrer, qu'un nouveau tour est envisagé ou qu'un rapport de revue est à écrire, lire ou disposer. Renvois depuis la [boucle](operating-loop.md#3-livrer-juste) et le [contrat](program-contract.md#rapport-de-revue), dont le risque, la preuve d'auteur et la remise restent la base.
+À lire dès le cadrage d'entrées couplées, avant qu'un candidat ne soit à accepter, qu'une revue de candidat ne soit à lancer ou à arbitrer, qu'un nouveau tour ne soit envisagé ou qu'un rapport de revue ne soit à écrire, lire ou disposer. Renvois depuis la [boucle](operating-loop.md#3-livrer-juste) et le [contrat](program-contract.md#rapport-de-revue), dont le risque, la preuve d'auteur et la remise restent la base.
 
 ## Acceptation
 
@@ -10,7 +10,7 @@ Applique le [choix de modèle du contrat](program-contract.md#règles-communes) 
 - Risque moyen ou haut, entrées couplées ou revue globale due : réviseur indépendant en lecture seule sur candidat figé. Transmets le [brief de revue](review-brief.md) intact, lecture progressive, profil, exigences, base..candidat, delta et preuves, sans suggérer de verdict. S'il ne peut jouer le cas, nomme l'exécutant. Sans exécution, portée non qualifiée. Exige une passe sécurité ciblée sur tout delta sensible. Refus : portée non acceptée, sans contournement ni substitution par une pré-revue.
 - Pour des entrées couplées, même sans fichier commun (interfaces, migrations, lockfiles, droits, cycle de vie, configuration), exige plan d'assemblage contre-relu, intégrateur distinct, gel des auteurs et revue d'intégration sur les périmètres transférés, sauf allègement autorisé. Prouve l'assemblage exact. Les lots disjoints lisant un contrat commité inchangé suivent leur risque, sans plan ni intégrateur. Un fichier partagé n'implique aucun couplage si le second auteur part du candidat accepté du premier.
 
-Toute approbation humaine exigée vise les seuls octets présentés du candidat final revu. Ni risque ni avis ne donnent permission. N'accepte aucune portée avec bloquant ouvert ou delta sensible non couvert. Toute réduction autorisée nomme les critères non qualifiés.
+Toute approbation humaine exigée vise les seuls octets présentés du candidat final revu. Ni risque ni avis ne donnent permission. N'accepte aucune portée avec bloquant ouvert ou delta sensible non couvert. Toute réduction autorisée nomme les critères non qualifiés. Le clone propre complet n'est exigé qu'à l'acceptation finale de vague ou d'assemblage.
 
 ## Revues et convergence
 
@@ -29,4 +29,3 @@ Suis chaque problème dans son rapport par scénario et invariant, même après 
 - `ouvert`.
 
 Un bloquant ouvert interdit d'accepter sa portée, quels que soient votes ou tours. Réouverture sur preuve nouvelle seulement. Aucune retouche hors portée pour un non bloquant.
-

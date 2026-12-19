@@ -102,12 +102,14 @@ class Scenario(TransitionBase):
         super().setUp()
         self.wave_path.unlink()
         self.wave_path.parent.rmdir()
-        p = program(outcome_status='pending')
-        p['outcomes'] = [dict(p['outcomes'][0], id='O1', state_ref=None, resources=[])]
-        p['mandate']['end_criteria'] = 'O1 accepted'
-        self.write(self.program_path, p)
         self.mutating = 0
         self.checks = 0
+
+    def setup_outcome(self, outcome):
+        p = program(outcome_status='pending')
+        p['outcomes'] = [dict(p['outcomes'][0], id=outcome, state_ref=None, resources=[])]
+        p['mandate']['end_criteria'] = f'{outcome} accepted'
+        self.write(self.program_path, p)
 
     def mutate(self, *argv):
         """One mutating command of the scenario: it must succeed, and it is counted."""
@@ -128,6 +130,7 @@ class Scenario(TransitionBase):
 
     def start(self, outcome):
         """Init (revision 0, counted apart) through launched: 5 mutating commands instead of 7."""
+        self.setup_outcome(outcome)
         wave = self.detached()
         self.assertEqual((self.rev(wave), self.mutating), (0, 0))
         (wave.parent / 'socles').mkdir()
@@ -207,13 +210,13 @@ class Scenario(TransitionBase):
 
     def test_s2_runs_in_fifteen_mutating_commands(self):
         """Rule C1 (S2): two candidate rounds, 15 mutating commands instead of 17, 2 green check --check-paths."""
-        wave = self.start('O1')
+        wave = self.start('O2')
         self.reviewer(wave, 1, self.champion(wave, 1), 'refus v1')
         self.assertEqual(self.doc(wave)['candidate']['seq'], 1)
         self.reviewer(wave, 2, self.champion(wave, 2), 'accepted v2')
-        self.close(wave, 'O1')
+        self.close(wave, 'O2')
         self.assertEqual(self.mutating, 15)
-        self.final(wave, 'O1', seq=2, actors=4, reviews=3)
+        self.final(wave, 'O2', seq=2, actors=4, reviews=3)
         self.assertEqual([r['candidate_seq'] for r in self.doc(wave)['reviews']], [None, 1, 2])
 
 
