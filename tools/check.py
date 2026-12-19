@@ -56,7 +56,7 @@ a process that a test starts does not see an inherited PYTHONPATH, but it does n
 summary.json records which executable ran. check.py installs nothing and opens no network
 connection itself.
 
---jobs N (default 1) runs up to N test steps at a time, longest first (LPT_ORDER); structure
+--jobs N (default 1) runs up to N test steps at a time, longest first (LPT_ORDER) when N > 1; structure
 always runs after them, alone. Every step, structure included, gets its own TMPDIR, TMP and
 TEMP folder below the results folder, so no two steps share a temporary folder. Results and
 printed lines keep the order of STEPS whatever the order in which the steps end, and the copy
@@ -88,7 +88,6 @@ READING_BUDGET = 2930
 T3_READING_BUDGET = 470
 # Every step in run order; all_passed requires exactly these results, in this order.
 STEPS = list(EXPECTED) + ['structure']
-# Test steps at a time unless --jobs says otherwise; 1 keeps the run sequential.
 DEFAULT_JOBS = 1
 # Submission order under --jobs > 1: longest measured step first (R1 durations); any other step follows.
 LPT_ORDER = ('updater-v8', 'package', 'updater-from-v9.1', 'updater-from-v9.1.1', 'updater-from-v8',
@@ -352,9 +351,9 @@ def _run_one_step(spec, base_env, out, copy):
         results = read_results(results_path)
         passed, reasons = judge(name, proc.returncode, results, copy)
         log_name, log_sha, log_err = _safe_log_digest(log_path)
-        if log_err:
+        if log_err or log_sha is None:
             passed = False
-            reasons.append(log_err)
+            reasons.append(log_err or 'log missing')
         entry = {
             'step': name, 'command': command, 'cwd': str(cwd), 'exit_code': proc.returncode,
             'environment': environment, 'log': log_name, 'log_sha256': log_sha,
@@ -398,8 +397,8 @@ def _run_structure(py, base_env, out, copy, distribution):
         elif structure['distribution'] != distribution:
             reasons.append('validated distribution differs from manifest')
         log_name, log_sha, log_err = _safe_log_digest(st_log)
-        if log_err:
-            reasons.append(log_err)
+        if log_err or log_sha is None:
+            reasons.append(log_err or 'log missing')
         entry = {
             'step': 'structure', 'command': command, 'cwd': str(copy), 'exit_code': proc.returncode,
             'log': log_name, 'log_sha256': log_sha,
@@ -473,7 +472,7 @@ def run_steps(copy, out, base, summary, jobs=DEFAULT_JOBS):
                        for spec in sorted(specs, key=lambda spec: rank.get(spec[1], len(rank)))}
             concurrent.futures.wait(futures.values())
         finally:
-            # Reached with steps still queued only when the wait itself is interrupted: they are not started.
+            # Cancel queued steps when interrupted before every step finishes.
             pool.shutdown(wait=True, cancel_futures=True)
         for spec in specs:
             # result() raises here what a worker did not catch, KeyboardInterrupt and SystemExit included.

@@ -953,11 +953,11 @@ class CheckJobsTests(Base):
                               env={**os.environ, **self.environment(repo, **env)},
                               capture_output=True, text=True, encoding='utf-8', timeout=120)
 
-    def run_main(self, repo, jobs, hold=False, faults=None, unreadable=None, **env):
+    def run_main(self, repo, jobs, hold=False, faults=None, unreadable=None, vanish=None, **env):
         """main(['--jobs', n]) du check.py du mini-dépôt, chargé dans ce processus sous un exécuteur observé.
         hold retient le retour d'updater-v8 jusqu'à la fin de la future de package ; faults lève l'exception
         donnée dans subprocess.run pour la commande dont un argument finit par la clé ; unreadable rend
-        illisible, pour sha_file, le journal de ce nom."""
+        illisible, pour sha_file, le journal de ce nom ; vanish déplace ce journal juste après read_results."""
         check = _load('check_jobs_' + repo.name.replace('-', '_'), repo / 'tools' / 'check.py')
         seen = {'submitted': [], 'completed': [], 'futures': {}, 'waits': [], 'threads': {}}
         lock, package_done = threading.Lock(), threading.Event()
@@ -977,7 +977,7 @@ class CheckJobsTests(Base):
                 future.add_done_callback(done)
                 return future
 
-        real_step, real_run, real_sha = check._run_one_step, subprocess.run, check.sha_file
+        real_step, real_run, real_sha, real_read = check._run_one_step, subprocess.run, check.sha_file, check.read_results
 
         @functools.wraps(real_step)
         def step(spec, *args, **kwargs):
@@ -998,11 +998,19 @@ class CheckJobsTests(Base):
                 raise PermissionError(13, 'denied')
             return real_sha(path)
 
+        def read_results(path):
+            result = real_read(path)
+            if vanish and Path(path).stem == vanish:
+                Path(path).with_suffix('.txt').rename(Path(path).with_suffix('.saved'))
+            return result
+
         stdout, code, raised = io.StringIO(), None, None
         with mock.patch.dict(os.environ, self.environment(repo, **env)), \
                 mock.patch.object(concurrent.futures, 'ThreadPoolExecutor', Pool), \
                 mock.patch.object(check, '_run_one_step', step), mock.patch.object(subprocess, 'run', run), \
-                mock.patch.object(check, 'sha_file', sha_file), contextlib.redirect_stdout(stdout):
+                mock.patch.object(check, 'sha_file', sha_file), \
+                mock.patch.object(check, 'read_results', read_results), \
+                contextlib.redirect_stdout(stdout):
             try:
                 code = check.main(['--jobs', str(jobs)])
             except KeyboardInterrupt as exc:
@@ -1141,6 +1149,52 @@ class CheckJobsTests(Base):
             self.assertEqual(len(seen['futures']), 10)
             self.assertIsNot(seen['threads'][v8], threading.main_thread())  # levée dans un travailleur
             self.assertIs(seen['futures']['updater-v8'].exception(), raised)  # et portée par sa future
+            self.assertFalse(Path(summary['copy']).exists())
+        for label, jobs, target in (('4e-j1-v8', 1, 'updater-v8'), ('4e-j2-v8', 2, 'updater-v8'),
+                                    ('4e-j1-st', 1, 'structure'), ('4e-j2-st', 2, 'structure')):
+            with self.subTest(label):
+                repo = self.full_repo('r' + label.replace('-', ''))
+                check, code, raised, stdout, seen, out, summary = self.run_main(
+                    repo, jobs, vanish=target, **effects)
+                self.assertEqual((code, raised), (1, None), stdout)
+                self.assertEqual(summary['jobs'], jobs)
+                self.assertFalse(summary['all_passed'])
+                self.assertEqual([r['step'] for r in summary['results']], check.STEPS)
+                self.assertEqual([r['step'] for r in summary['results'] if not r['passed']], [target])
+                failed = next(r for r in summary['results'] if r['step'] == target)
+                self.assertEqual(failed['exit_code'], 0)
+                self.assertIsNone(failed['log'])
+                self.assertIsNone(failed['log_sha256'])
+                self.assertEqual(failed['reasons'], ['log missing'])
+                self.assertEqual(summary['inventory_problems'], [{'check': 'copy_changed', 'paths': ['tools/check.py']}])
+                left = {Path(root).name: names for root, names in summary['fixtures_left'].items() if names}
+                self.assertEqual(left, {'p': ['left']})
+                self.assertFalse(Path(summary['copy']).exists())
+        for label, target in (('4f-v8', 'updater-v8'), ('4f-st', 'structure')):
+            with self.subTest(label):
+                repo = self.full_repo('r' + label.replace('-', ''))
+                check, code, raised, stdout, seen, out, summary = self.run_main(
+                    repo, 2, unreadable=target + '.txt', **effects)
+                self.assertEqual((code, raised), (1, None), stdout)
+                self.assertFalse(summary['all_passed'])
+                self.assertEqual([r['step'] for r in summary['results'] if not r['passed']], [target])
+                failed = next(r for r in summary['results'] if r['step'] == target)
+                self.assertEqual(failed['exit_code'], 0)
+                self.assertIsNone(failed['log_sha256'])
+                self.assertEqual(len(failed['reasons']), 1)
+                self.assertTrue(failed['reasons'][0].startswith('log unreadable: PermissionError'), failed)
+                self.assertEqual(summary['inventory_problems'], [{'check': 'copy_changed', 'paths': ['tools/check.py']}])
+                left = {Path(root).name: names for root, names in summary['fixtures_left'].items() if names}
+                self.assertEqual(left, {'p': ['left']})
+                self.assertFalse(Path(summary['copy']).exists())
+        with self.subTest('4g'):
+            repo = self.full_repo('r4g')
+            check, code, raised, stdout, seen, out, summary = self.run_main(repo, 2, vanish='other')
+            self.assertEqual((code, raised), (0, None), stdout)
+            self.assertTrue(summary['all_passed'])
+            for result in summary['results']:
+                self.assertIsNotNone(result['log'])
+                self.assertEqual(result['log_sha256'], hashlib.sha256(Path(result['log']).read_bytes()).hexdigest())
             self.assertFalse(Path(summary['copy']).exists())
 
 
