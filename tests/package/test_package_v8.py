@@ -135,9 +135,11 @@ class PackageTests(Base):
             start / 'decisions.md': ('sans nouveau GO', 'strict', 'Alpha', 'révocations'),
             start / 'mandate-template.md': ('Alpha', 'Conditionnelles', 'Réservées', 'accords sourcés'),
             refs / 'engine.md': ('droits sourcés et révoqués', 'profil', 'constats, tours'),
-            refs / 'program-contract.md': ('ID stable', 'historique par `candidate.seq`', 'régression'),
-            refs / 'operating-loop.md': ('profil', 'review-brief.md#constats', 'Après deux tours',
-                                         'approche abandonnée', 'sans redemander', 'fil exécutant'),
+            # Rapport de revue, acceptation et convergence : annexe lue dès qu'un candidat est à accepter.
+            refs / 'acceptance.md': ('ID stable', 'historique par `candidate.seq`', 'régression', 'profil',
+                                     'review-brief.md#constats', 'Après deux tours', 'approche abandonnée'),
+            refs / 'program-contract.md': ('acceptance.md#rapport-de-revue', 'bloquant ouvert'),
+            refs / 'operating-loop.md': ('](acceptance.md)', 'sans redemander', 'fil exécutant'),
             refs / 'review-brief.md': ('Strict', 'Alpha', '5 critique', '4 majeur', '3 modéré',
                                        '2 mineur', '1 amélioration', 'fréquent ou sans récupération',
                                        'contrôle requis manquant', 'avant les notes'),
@@ -150,6 +152,31 @@ class PackageTests(Base):
                 for term in required:
                     self.assertIn(term, text)
 
+    def test_startup_reading_budgets_are_lowered_and_hold_the_real_files(self):
+        """D1 : plafonds abaissés sous ceux de la v10 (3830 et 1234), somme bornée à 3400, fichiers réels dedans ;
+        chaque bloc sorti du démarrage reste joignable par un renvoi direct depuis un fichier de démarrage."""
+        check = _load('check_reading_budgets', ROOT / 'tools' / 'check.py')
+        self.assertLess(check.READING_BUDGET, 3830)
+        self.assertLess(check.T3_READING_BUDGET, 1234)
+        self.assertLessEqual(check.READING_BUDGET + check.T3_READING_BUDGET, 3400)
+        skill = PACKAGE / 'rc-coordinate-development'
+        self.assertEqual(check.READING, ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md'))
+        words = {name: len((skill / name).read_bytes().decode('utf-8').split())
+                 for name in (*check.READING, 'references/host-t3.md')}
+        self.assertLessEqual(sum(words[name] for name in check.READING), check.READING_BUDGET)
+        self.assertLessEqual(words['references/host-t3.md'], check.T3_READING_BUDGET)
+        refs = skill / 'references'
+        for source, targets in {'operating-loop.md': ('acceptance.md', 'wave-guarantees.md', 'interruptions.md'),
+                                'program-contract.md': ('acceptance.md#rapport-de-revue',),
+                                'host-t3.md': ('launch-guard.md', 'host-t3-situations.md',
+                                               'host-t3-situations.md#fils-et-copies')}.items():
+            text = (refs / source).read_text(encoding='utf-8')
+            for target in targets:
+                with self.subTest(source=source, target=target):
+                    self.assertIn(f']({target})', text)
+                    self.assertTrue((refs / target.partition('#')[0]).is_file())
+        self.assertIn('Pas de sondage d\'un délégué actif', (refs / 'host-t3.md').read_text(encoding='utf-8'))
+
     def test_moved_copy_validates_without_profile(self):
         copy = self.copy()
         result = validator.validate(copy)
@@ -157,7 +184,7 @@ class PackageTests(Base):
         for path in copy.rglob('*'):
             if path.is_file():
                 text = path.read_bytes().decode('utf-8')
-                if path == copy / 'rc-coordinate-development/references/host-t3.md':
+                if path == copy / 'rc-coordinate-development/references/launch-guard.md':
                     # Seul le chemin relatif du hook de projet est attendu, jamais celui d'un profil.
                     text = text.replace('`.codex/hooks.json`', '', 1)
                 for marker in ('.codex', 'Referent', 'USERPROFILE', 'C:\\Users'):
@@ -625,8 +652,9 @@ class RunnerR1Tests(Base):
 
 
 class CheckPreflightTests(Base):
-    def mini_repo(self, name='repo', sources=None, reading=b'mot\n'):
-        """check.py, un paquet de quatre fichiers de lecture et les sources données, toutes inventoriées."""
+    def mini_repo(self, name='repo', sources=None, reading=b'mot\n', readings=None):
+        """check.py, un paquet de quatre fichiers de lecture et les sources données, toutes inventoriées.
+        readings donne le contenu propre à un fichier de lecture, par son nom ; les autres reçoivent reading."""
         repo = self.dir / name
         (repo / 'tools').mkdir(parents=True)
         (repo / 'tests').mkdir()
@@ -638,9 +666,10 @@ class CheckPreflightTests(Base):
         for name in ('SKILL.md', 'references/program-contract.md', 'references/operating-loop.md', 'references/host-t3.md'):
             path = repo / 'package' / 'rc-coordinate-development' / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(reading)
+            data = (readings or {}).get(name, reading)
+            path.write_bytes(data)
             entries.append({'path': 'rc-coordinate-development/' + name,
-                            'sha256': hashlib.sha256(reading).hexdigest(), 'bytes': len(reading)})
+                            'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)})
         (repo / 'manifest.json').write_text(json.dumps({'files': entries}), encoding='utf-8')
         listed = [{'path': 'package/' + e['path'], 'sha256': e['sha256']} for e in entries]
         listed += [{'path': rel, 'sha256': hashlib.sha256((repo / rel).read_bytes()).hexdigest()}
@@ -673,6 +702,26 @@ class CheckPreflightTests(Base):
                 self.assertEqual(summary['results'], [])
                 self.assertFalse(summary['all_passed'])
                 self.assertFalse(long_root.exists())
+
+    def test_reading_budgets_refuse_from_the_first_word_above(self):
+        """D1 : chaque plafond accepte l'égalité et refuse au premier mot de plus, sans toucher l'autre."""
+        check = _load('check_reading_bounds', ROOT / 'tools' / 'check.py')
+        common, host = check.READING_BUDGET, check.T3_READING_BUDGET
+        self.assertGreaterEqual(common, 3)
+        self.assertGreaterEqual(host, 1)
+        for label, first, last, problem in (
+                ('égalité commune', common - 2, 1, None),
+                ('commun plus un', common - 1, 1, {'check': 'pilot_reading', 'words': common + 1, 'budget': common}),
+                ('égalité T3', 1, host, None),
+                ('T3 plus un', 1, host + 1, {'check': 'host_t3_reading', 'words': host + 1, 'budget': host})):
+            with self.subTest(label):
+                repo = self.mini_repo('repo-' + label.replace(' ', '-'), readings={
+                    'SKILL.md': b'mot ' * first + b'\n', 'references/host-t3.md': b'mot ' * last + b'\n'})
+                _, _, summary = self.run_check(repo, FIXTURES)
+                self.assertEqual(summary['candidate']['pilot_reading_words'], first + 2)
+                self.assertEqual(summary['candidate']['pilot_with_t3_words'], first + 2 + last)
+                self.assertEqual(summary['inventory_problems'], [problem] if problem else [])
+                self.assertEqual(summary['results'] == [], problem is not None)
 
     def test_inventory_refusal_writes_summary(self):
         """Chaque règle de l'inventaire, et des étapes sur la copie : refus nommé, summary.json, copie

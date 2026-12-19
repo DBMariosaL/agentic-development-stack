@@ -54,8 +54,8 @@ class LaunchGuardTests(state.Base):
                 self.assertIsNone(self.guard({**event, 'tool_input': {'clientRequestId': 'w1/A/review/1'}}))
 
     def test_documented_hook_filters_the_same_launch_tools_as_the_script(self):
-        host = (GUARD.parent.parent / 'references' / 'host-t3.md').read_text(encoding='utf-8')
-        block = host.split('## Garde de lancement', 1)[1].split('```json', 1)[1].split('```', 1)[0]
+        annex = (GUARD.parent.parent / 'references' / 'launch-guard.md').read_text(encoding='utf-8')
+        block = annex.split('## Garde de lancement', 1)[1].split('```json', 1)[1].split('```', 1)[0]
         entry, = json.loads(block)['hooks']['PreToolUse']
         self.assertIn('rc_launch_guard.py', entry['hooks'][0]['command'])
         for name in ('spawn_agent', 'Agent', 'Task', DELEGATE, 'delegate_task',

@@ -117,44 +117,61 @@
     },
     {
       "path": "package/rc-coordinate-development/references/operating-loop.md",
-      "source_group": "rc-stack-v10-20261116",
-      "source": "package/rc-coordinate-development/references/operating-loop.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-      "source_sha256": "9ff7d5691371dfb52fcd1f2049fb4fb96f854bc98155f939a8d97b2c35b25d07",
-      "sha256": "fd2e19076c8351117997233222bfe5600b5726f347335d8a14ce2ba0d53cc5a0",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
+      "source_group": "v11-simplification-r3",
+      "source": "package/rc-coordinate-development/references/operating-loop.md at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "fd2e19076c8351117997233222bfe5600b5726f347335d8a14ce2ba0d53cc5a0",
+      "sha256": "dd5fe802a8ff34798d5dfe9c6085117c4e8d65dac3f3270a7037e26c9c2ad987",
+      "bytes": 9722,
+      "adaptation": "R3-4: acceptance, reviews and convergence, destructive targets, migrations, promotion and interruptions triggered blocks moved to annexes, startup reading lowered (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/operating-loop.md",
-        "source_group": "rc-stack-v9.1-20261111",
-        "source": "package/rc-coordinate-development/references/operating-loop.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
-        "source_sha256": "913e3f3f98ee21ccf11d28af770520a731658f255c237428ff7fd1fc0c6ec625",
-        "sha256": "9ff7d5691371dfb52fcd1f2049fb4fb96f854bc98155f939a8d97b2c35b25d07",
-        "adaptation": "v9.1 edit"
+        "source_group": "rc-stack-v10-20261116",
+        "source": "package/rc-coordinate-development/references/operating-loop.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+        "source_sha256": "9ff7d5691371dfb52fcd1f2049fb4fb96f854bc98155f939a8d97b2c35b25d07",
+        "sha256": "fd2e19076c8351117997233222bfe5600b5726f347335d8a14ce2ba0d53cc5a0",
+        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); progressive reading in pilot and delegated missions (2026-12-12); optional archive consistency checks (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
+        "previous_record": {
+          "path": "package/rc-coordinate-development/references/operating-loop.md",
+          "source_group": "rc-stack-v9.1-20261111",
+          "source": "package/rc-coordinate-development/references/operating-loop.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
+          "source_sha256": "913e3f3f98ee21ccf11d28af770520a731658f255c237428ff7fd1fc0c6ec625",
+          "sha256": "9ff7d5691371dfb52fcd1f2049fb4fb96f854bc98155f939a8d97b2c35b25d07",
+          "adaptation": "v9.1 edit"
+        }
       }
     },
     {
       "path": "package/rc-coordinate-development/references/program-contract.md",
-      "source_group": "launch-guard-and-start-project-20261202",
-      "source": "package/rc-coordinate-development/references/program-contract.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-      "source_sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
-      "sha256": "68c9d693fb326eddcdbe461bb4a555ce7be47930b22a0758fcb83981b1c2061d",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
+      "source_group": "v11-simplification-r3",
+      "source": "package/rc-coordinate-development/references/program-contract.md at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "68c9d693fb326eddcdbe461bb4a555ce7be47930b22a0758fcb83981b1c2061d",
+      "sha256": "5e40aac6404a4055b99b2907923f807bc69732db1b65f85e0c35cde2a299d5a8",
+      "bytes": 7683,
+      "adaptation": "R3-4: review report format triggered blocks moved to annexes, startup reading lowered (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/program-contract.md",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "package/rc-coordinate-development/references/program-contract.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-        "source_sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
-        "sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
-        "adaptation": "v10 edit",
+        "source_group": "launch-guard-and-start-project-20261202",
+        "source": "package/rc-coordinate-development/references/program-contract.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+        "source_sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
+        "sha256": "68c9d693fb326eddcdbe461bb4a555ce7be47930b22a0758fcb83981b1c2061d",
+        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16",
         "previous_record": {
           "path": "package/rc-coordinate-development/references/program-contract.md",
-          "source_group": "rc-stack-v9.1-20261111",
-          "source": "package/rc-coordinate-development/references/program-contract.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
-          "source_sha256": "0ea9a787a8bdd22e9814d3f1c1d08e2ed4ec90ccbcf7fe69a218adf0aaea010a",
-          "sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
-          "adaptation": "v9.1 edit"
+          "source_group": "rc-stack-v10-20261116",
+          "source": "package/rc-coordinate-development/references/program-contract.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+          "source_sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
+          "sha256": "aa020734d027ea22d51fb0a33b0111c28ce937f7f7d517703cc627b65d533e6e",
+          "adaptation": "v10 edit",
+          "previous_record": {
+            "path": "package/rc-coordinate-development/references/program-contract.md",
+            "source_group": "rc-stack-v9.1-20261111",
+            "source": "package/rc-coordinate-development/references/program-contract.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
+            "source_sha256": "0ea9a787a8bdd22e9814d3f1c1d08e2ed4ec90ccbcf7fe69a218adf0aaea010a",
+            "sha256": "3299f4d4ae36b430651cf8cd812375222989fe80625174aa1c3d518c9d1126c3",
+            "adaptation": "v9.1 edit"
+          }
         }
-      },
-      "bytes": 8347
+      }
     },
     {
       "path": "package/rc-coordinate-development/references/separate-relay.md",
@@ -290,9 +307,9 @@
       "source_group": "v11-simplification-r3",
       "source": "manifest.json at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "8e4fec1f4cd0428081f927fb9714cc62d0b5574fd9a34fe2d6043c328c6dedea",
-      "sha256": "be76dabf2a77d6a6455b664626ff44773a58771bcd43d58e2b3d437274905784",
-      "bytes": 16330,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19)",
+      "sha256": "2494426f95b84953c4fb3cd4531875117d7ec58a4e70027c5d868418ae27964f",
+      "bytes": 17460,
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: six annexes added, startup files and engine.md updated (2026-12-19)",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -677,9 +694,9 @@
       "source_group": "v11-simplification-r3",
       "source": "tools/check.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "133390035dadbb4bfd26b479b5640cb11120c98bd4c3ffd871cdc3b3acb0cb9e",
-      "sha256": "2544bcf60f545fa6b0390745823bc2a2b2da678134a3e37114c77ef19b54e01e",
-      "bytes": 23786,
-      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19)",
+      "sha256": "05d088c27d8dc616118dc8852f8f3c2351ced92f0ee46917c9a5ca51003b3d03",
+      "bytes": 23785,
+      "adaptation": "R3-1: targeted list item removal, op remove in write ops (2026-12-19); R3-2: opt-in envelope.max_candidate_rounds bound with canonical overrides, size_warnings in check and resume (2026-12-19); R3-3: write --transition (ops and a wave phase change in one revision), non-I/O validator checks and nested closures moved to module-level helpers (2026-12-19); R3-4: READING_BUDGET 2930 and T3_READING_BUDGET 470 (sum 3400), package collection 52 (2026-12-19)",
       "previous_record": {
         "path": "tools/check.py",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -732,33 +749,41 @@
     },
     {
       "path": "tests/package/test_package_v8.py",
-      "source_group": "launch-guard-and-start-project-20261202",
-      "source": "tests/package/test_package_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-      "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-      "sha256": "2fe824406e5fdd5dff28911f4d4b2fc859939d25fb3c26670055bd2a9e0b614f",
-      "bytes": 52614,
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
+      "source_group": "v11-simplification-r3",
+      "source": "tests/package/test_package_v8.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "2fe824406e5fdd5dff28911f4d4b2fc859939d25fb3c26670055bd2a9e0b614f",
+      "sha256": "27b2944552184972d9039697d5e09dc08ab8565135606300355f0cff25403b6c",
+      "bytes": 56380,
+      "adaptation": "R3-4: lowered reading budgets, exact budget boundaries, assertions following the moved blocks (2026-12-19)",
       "previous_record": {
         "path": "tests/package/test_package_v8.py",
-        "source_group": "gpt62-optimizer-20261201",
-        "source": "tests/package/test_package_v8.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
+        "source_group": "launch-guard-and-start-project-20261202",
+        "source": "tests/package/test_package_v8.py at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
         "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-        "sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-        "adaptation": "GPT-6.2 optimizer update",
+        "sha256": "2fe824406e5fdd5dff28911f4d4b2fc859939d25fb3c26670055bd2a9e0b614f",
+        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14); Gemini 4 Neon optimizer and recommended roles, 2026-12-16; rc-council skill and ten-skill distribution, 2026-12-18; check-visuel skill and eleven-skill distribution, 2026-12-18",
         "previous_record": {
           "path": "tests/package/test_package_v8.py",
-          "source_group": "rc-stack-v10-20261116",
-          "source": "tests/package/test_package_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-          "source_sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
+          "source_group": "gpt62-optimizer-20261201",
+          "source": "tests/package/test_package_v8.py at fd973fee8e1a22d755614c93141a7460897a9b6c",
+          "source_sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
           "sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
-          "adaptation": "v10 edit",
+          "adaptation": "GPT-6.2 optimizer update",
           "previous_record": {
             "path": "tests/package/test_package_v8.py",
-            "source_group": "rc-stack-v8-20261109",
-            "source": "authored for v8",
-            "source_sha256": null,
-            "sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
-            "adaptation": "v8 new; R1 regression cases"
+            "source_group": "rc-stack-v10-20261116",
+            "source": "tests/package/test_package_v8.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+            "source_sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
+            "sha256": "7a1c28eb8fc87bf8788eee1506c7db317831ed5ec5aac05839b5a76fe9dddde1",
+            "adaptation": "v10 edit",
+            "previous_record": {
+              "path": "tests/package/test_package_v8.py",
+              "source_group": "rc-stack-v8-20261109",
+              "source": "authored for v8",
+              "source_sha256": null,
+              "sha256": "b6e682ca5d61fcd7bd76aac4bcb8dda7ef1e98c7e07a133609f19ecc292c0b96",
+              "adaptation": "v8 new; R1 regression cases"
+            }
           }
         }
       }
@@ -1524,25 +1549,34 @@
     },
     {
       "path": "package/rc-coordinate-development/references/engine.md",
-      "source_group": "launch-guard-and-start-project-20261202",
-      "source": "package/rc-coordinate-development/references/engine.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-      "source_sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
-      "sha256": "6348dd33d727e22179b6ee2ec434562f8946f051719241e71b67a795eb5e175e",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
+      "source_group": "v11-simplification-r3",
+      "source": "package/rc-coordinate-development/references/engine.md at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "6348dd33d727e22179b6ee2ec434562f8946f051719241e71b67a795eb5e175e",
+      "sha256": "b89351efa3a4220a526718baae5d1580549ef2e174841a34c708d16b7f3c004d",
+      "bytes": 24543,
+      "adaptation": "R3-4: link to the annex of the write options added in R3-1 to R3-3 (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/engine.md",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "package/rc-coordinate-development/references/engine.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
-        "source_sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
-        "sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
-        "adaptation": "v10 edit",
+        "source_group": "launch-guard-and-start-project-20261202",
+        "source": "package/rc-coordinate-development/references/engine.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+        "source_sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
+        "sha256": "6348dd33d727e22179b6ee2ec434562f8946f051719241e71b67a795eb5e175e",
+        "adaptation": "launch guard and rc-start-project edits of 2026-12-02; RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)",
         "previous_record": {
           "path": "package/rc-coordinate-development/references/engine.md",
-          "source_group": "rc-stack-v9.1-20261111",
-          "source": "package/rc-coordinate-development/references/engine.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
-          "source_sha256": "88454800f5efcf68c3a4480e0bdb9a8cba2be1d454a94a10ea131048859f65ce",
-          "sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
-          "adaptation": "v9.1 edit"
+          "source_group": "rc-stack-v10-20261116",
+          "source": "package/rc-coordinate-development/references/engine.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
+          "source_sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
+          "sha256": "78761c602fa0e0b43a9629f7747aeae12d51c8fef8c86f8bf5c78e6f1a0a6cb7",
+          "adaptation": "v10 edit",
+          "previous_record": {
+            "path": "package/rc-coordinate-development/references/engine.md",
+            "source_group": "rc-stack-v9.1-20261111",
+            "source": "package/rc-coordinate-development/references/engine.md (v9, commit e12969aa0ef3df727732a9e2986f31fe58e68935) edited for v9.1",
+            "source_sha256": "88454800f5efcf68c3a4480e0bdb9a8cba2be1d454a94a10ea131048859f65ce",
+            "sha256": "897f82d2b8b0f6b25fc25c3fb46ef4de77f275c9a9f0cd1a7cca05ba1ee1390c",
+            "adaptation": "v9.1 edit"
+          }
         }
       }
     },
@@ -1958,11 +1992,20 @@
     },
     {
       "path": "tests/state/test_rc_launch_guard.py",
-      "source_group": "launch-guard-20261202",
-      "source": "created for the launch guard",
-      "source_sha256": null,
-      "sha256": "bc8f0770cb6b93eafd5c5d2893571788e6a912cbd1a9f000e89abd6fd4150d7a",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12)"
+      "source_group": "v11-simplification-r3",
+      "source": "tests/state/test_rc_launch_guard.py at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "bc8f0770cb6b93eafd5c5d2893571788e6a912cbd1a9f000e89abd6fd4150d7a",
+      "sha256": "b2af4dc74ec1b05f724aeb45ff78ffb9e234edb9f94332f1a03f23cfa2bcdb6a",
+      "bytes": 11250,
+      "adaptation": "R3-4: documented hook read from references/launch-guard.md (2026-12-19)",
+      "previous_record": {
+        "path": "tests/state/test_rc_launch_guard.py",
+        "source_group": "launch-guard-20261202",
+        "source": "created for the launch guard",
+        "source_sha256": null,
+        "sha256": "bc8f0770cb6b93eafd5c5d2893571788e6a912cbd1a9f000e89abd6fd4150d7a",
+        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12)"
+      }
     },
     {
       "path": "package/rc-start-project/SKILL.md",
@@ -2057,18 +2100,27 @@
     },
     {
       "path": "package/rc-coordinate-development/references/host-t3.md",
-      "source_group": "launch-guard-and-start-project-20261202",
-      "source": "package/rc-coordinate-development/references/host-t3.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
-      "source_sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
-      "sha256": "03ff3574bb5085391c2cfeaced8bd74cadeda3b84972410f6f385f12b14c346b",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "source_group": "v11-simplification-r3",
+      "source": "package/rc-coordinate-development/references/host-t3.md at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
+      "source_sha256": "03ff3574bb5085391c2cfeaced8bd74cadeda3b84972410f6f385f12b14c346b",
+      "sha256": "c4765f2a6fdb1ae4c0d8e64e9a6a9896779efd1e67114d353e504699161ea23d",
+      "bytes": 3091,
+      "adaptation": "R3-4: launch guard, top-level threads and copies, wake-ups and human-facing tools triggered blocks moved to annexes, startup reading lowered (2026-12-19)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/host-t3.md",
-        "source_group": "rc-stack-v10-20261116",
-        "source": "created for v10",
-        "source_sha256": null,
-        "sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
-        "adaptation": "v10 creation"
+        "source_group": "launch-guard-and-start-project-20261202",
+        "source": "package/rc-coordinate-development/references/host-t3.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
+        "source_sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
+        "sha256": "03ff3574bb5085391c2cfeaced8bd74cadeda3b84972410f6f385f12b14c346b",
+        "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+        "previous_record": {
+          "path": "package/rc-coordinate-development/references/host-t3.md",
+          "source_group": "rc-stack-v10-20261116",
+          "source": "created for v10",
+          "source_sha256": null,
+          "sha256": "d598dffc40865f26315dc438af452cfca6b0e9eec617bebaaf69ab47940a48e8",
+          "adaptation": "v10 creation"
+        }
       }
     },
     {
@@ -2078,6 +2130,60 @@
       "source_sha256": null,
       "sha256": "763f71795a556c8f1d2d01ff59d42cb065b3c3bb57bc12da2788609b3a7bc3eb",
       "adaptation": "v10 creation; RC handover, guard and candidate checks (2026-12-12); Acceptance profiles, authority, review convergence and test relevance (2026-12-14)"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/acceptance.md",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-4)",
+      "source_sha256": null,
+      "sha256": "a4cc1fbdc839f530600be18102e1d7ec0a0f80cc405bfcf1e66790feb3f091d1",
+      "bytes": 4484,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/host-t3-situations.md",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-4)",
+      "source_sha256": null,
+      "sha256": "1d3251f60c348ab0f14f47886d13b8f1000d7746f9f80529549a058c1c2d80c0",
+      "bytes": 2843,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/interruptions.md",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-4)",
+      "source_sha256": null,
+      "sha256": "80537f61ab5640566dc4c37012e0756b6b7617bb95b1e96ce9a3f93a086fdc5a",
+      "bytes": 1745,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/launch-guard.md",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-4)",
+      "source_sha256": null,
+      "sha256": "ab113a71d494979a95fbd9e832bdec0899a40a514af49f7195398abe0252a420",
+      "bytes": 3873,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/state-options.md",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-4)",
+      "source_sha256": null,
+      "sha256": "e4664bdaa28573dbaea7c4ce58cfbc9adab51b1b351d3604bc7e709868ed10ee",
+      "bytes": 3075,
+      "adaptation": "new"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/wave-guarantees.md",
+      "source_group": "v11-simplification-r3",
+      "source": "created for v11 (R3-4)",
+      "source_sha256": null,
+      "sha256": "a15d0fab253459b4551f7c864f3c6ba893976bb33009dc408d299323d6df0597",
+      "bytes": 1288,
+      "adaptation": "new"
     },
     {
       "path": "tests/state/test_rc_state_v10.py",

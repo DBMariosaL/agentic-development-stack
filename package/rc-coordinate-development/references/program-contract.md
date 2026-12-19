@@ -40,15 +40,7 @@ Phases terminales. `completed` et `completed_partial` exigent le manifeste local
 
 ## Rapport de revue
 
-`reviews.reference` pointe au rapport résumé par `disposition`. Par problème : ID stable, scénario et invariant, historique par `candidate.seq` (persistant, variante, corrigé ou régression liée), impact, gravité motivée selon profil, origine (`introduit`, `préexistant` si exposé ou aggravé, `inconnu`), effet (`bloquant` sur portée nommée ou `non bloquant`), preuve et issue :
-
-- `corrigé` : preuve sur le nouveau candidat ;
-- `faux positif` ou `intentionnel` : réfutation, ou contrat et décision cités, sans toucher le code sain ; intentionnel ne veut pas dire sûr ;
-- `doublon` : relié au constat canonique, sans second correctif ;
-- `reporté` : responsable, portée, suivi, autorité si le risque l'exige ;
-- `ouvert`.
-
-Un bloquant ouvert interdit d'accepter sa portée, quels que soient votes ou tours. Réouverture sur preuve nouvelle seulement. Aucune retouche hors portée pour un non bloquant.
+`reviews.reference` pointe au rapport résumé par `disposition`. Avant d'écrire, de lire ou de disposer un rapport de revue, suis son [format](acceptance.md#rapport-de-revue). Un bloquant ouvert interdit d'accepter sa portée, quels que soient votes ou tours.
 
 ## Règles communes
 

@@ -36,24 +36,12 @@ Chaque brief autonome précise résultat, base, sources et chemins, périmètre 
 
 **Pertinence.** Retire les ajouts sans exigence, comportement ou défaut nommé. Corrige ou retire les écrits contredits. Vérifie toi-même à risque bas, sinon en revue indépendante. Avant chaque série de tests, demande à l'auteur de comparer les assertions existantes à la règle métier et de réutiliser ou grouper les cas. Chaque ajout doit couvrir un écart distinct.
 
-**Acceptation.** Applique le [choix de modèle du contrat](program-contract.md#règles-communes) à chaque revue. Si la [fiche facultative pour check-summary.json](evidence.md) est demandée, joins à l'envoi le chemin absolu vérifié de cette notice.
-
-- Risque bas, entrée unique, preuve d'auteur complète, hors revue globale due (section 1) : vérifie la preuve sur le candidat exact et accepte sans réviseur distinct ; inscris sur ce candidat une revue `done` dont `reference` est ta note de vérification.
-- Risque moyen ou haut, entrées couplées ou revue globale due : réviseur indépendant en lecture seule sur candidat figé. Transmets le [brief de revue](review-brief.md) intact, lecture progressive, profil, exigences, base..candidat, delta et preuves, sans suggérer de verdict. S'il ne peut jouer le cas, nomme l'exécutant. Sans exécution, portée non qualifiée. Exige une passe sécurité ciblée sur tout delta sensible. Refus : portée non acceptée, sans contournement ni substitution par une pré-revue.
-- Pour des entrées couplées, même sans fichier commun (interfaces, migrations, lockfiles, droits, cycle de vie, configuration), exige plan d'assemblage contre-relu, intégrateur distinct, gel des auteurs et revue d'intégration sur les périmètres transférés, sauf allègement autorisé. Prouve l'assemblage exact. Les lots disjoints lisant un contrat commité inchangé suivent leur risque, sans plan ni intégrateur. Un fichier partagé n'implique aucun couplage si le second auteur part du candidat accepté du premier.
-
-Toute approbation humaine exigée vise les seuls octets présentés du candidat final revu. Ni risque ni avis ne donnent permission. N'accepte aucune portée avec bloquant ouvert ou delta sensible non couvert. Toute réduction autorisée nomme les critères non qualifiés.
-
-**Revues et convergence.** Arbitre selon le [barème](review-brief.md#constats) du mandat. Distingue produit, preuve et intégration. Un non bloquant décliné ne justifie aucun tour. Corrige les bloquants connus avant renvoi. Même si seules les preuves changent, revois le delta et rejoue le contrôle final requis sur le candidat exact. Toute nouvelle passe cite un delta ou une preuve nouvelle et couvre les constats ouverts et les changements. Relance l'empreinte avec `--previous` et réduis d'abord toute croissance injustifiée.
-
-Suis chaque problème dans son rapport par scénario et invariant, même après relais. Après deux tours sans convergence sur le même problème, regroupe les variantes. Avant un troisième et à chaque récidive, consigne dans `decisions` l'approche abandonnée, la nouvelle et la preuve discriminante (reproduction, test ou source), sinon découpe, réduis si autorisé ou suspends la portée. Changer de candidat ne remet aucun compteur à zéro. Fixe `envelope` selon le risque (sauf mandat, trois tours, cinq sur chemin sensible avec bloquant prouvé). À la borne ou faute de preuve, motive le report admissible ou suspends la portée bloquée. Changer le risque accepté hors mandat revient au commanditaire.
+**Acceptation, revues et convergence.** Fixe `envelope` selon le risque (sauf mandat, trois tours, cinq sur chemin sensible avec bloquant prouvé). Dès qu'un candidat est à accepter, une revue de candidat à lancer ou à arbitrer, ou un nouveau tour envisagé, lis d'abord [l'annexe d'acceptation](acceptance.md). Ni risque ni avis ne donnent permission.
 
 ## 4. Garanties de toute vague
 
 - **Ressources disjointes** : copies, chemins sans liens ni jonctions, racines de contrôle, bases, instances, ports, caches, rapports ; appareil et signature exclusifs ; preuves, données et processus étrangers préservés.
-- **Cible destructive** : chaque exécution destructive (`fresh`, reset, purge) vise une cible isolée, possédée et revérifiée à cet usage ; un `fresh` exige une instance neuve hors cache partagé ; un helper réutilisé s'inspecte selon sa version et ses effets. Le clone propre complet n'est exigé qu'à l'acceptation finale de vague ou d'assemblage.
-- **Migrations** : préfixes et dépendances reconstatés, sans numéro inventé ; source et manifeste commités avant application par le runner du projet, seule voie, sans DDL déguisé en fixture ; immuables dès la première application ou le premier partage consommé ; base vide et montée peuplée contrôlées si concernées ; un banc incompatible se préserve et un banc neuf le remplace, sans reset masquant.
-- **Promotion** : si le mandat l'autorise, exacte (fast-forward du candidat accepté) et vérifiée ; un mouvement concurrent de la cible impose réconciliation et requalification.
+- **Cible destructive, migrations, promotion** : avant toute exécution destructive (`fresh`, reset, purge), toute migration à préparer, attribuer ou appliquer et toute promotion, lis [leurs garanties](wave-guarantees.md).
 - **Qualification** : ni simulation, ni configuration, ni somme d'essais isolés ne qualifient appareil, fournisseur, stockage réel ou alpha entière.
 
 ## 5. Continuer
@@ -68,13 +56,7 @@ Une règle bloquante que tu t'imposes (plafond d'exécutions, outil écarté apr
 
 ## 6. Traverser les interruptions
 
-| Situation | Conduite |
-|---|---|
-| Quota ou limite de débit | `waiting_quota` ; acteurs, IDs et réservations conservés ; indépendant poursuivi ; reprise par réveil réel, sinon action humaine unique. Ni reset ni sondage. |
-| Erreur terminale (authentification, fournisseur) | Le pilote clôt en `failed` avec cause et condition de reprise. Les autres chemins continuent. |
-| Résultat incertain (timeout, erreur sans reçu, push compris) | Garde l'intention `pending`. Vérifie l'état réel (fil, tâche, fichier, distant). Résous `confirmed` sans répéter l'effet, ou `absent` avant nouvel essai avec nouvelle corrélation. |
-| Signal reçu | Dès réception, avant disposition ou clôture, `rc_state.py event` ou `write --record-event` sur ta vague. Sans vague à toi, consigne dans l'index selon le [transfert](separate-relay.md) ou le [relais](engine.md#relais-de-pilote). Après clôture, un nouveau signal devient `late`. Suis [`classification` et `effect`](engine.md#événements). Aucun doublon, ancien ou tardif ne relance une équipe ni ne rouvre une vague. |
-| Reprise à froid, écriture interrompue, signal absent | Sans présumer la cause, `rc_state.py resume` au prochain tour réel ; traite ses `actions` avant de relancer ce qu'elles concernent ([moteur](engine.md#reprise-à-froid)) ; le travail prêt sans lien continue. |
+Dès réception, avant disposition ou clôture, consigne tout signal (`rc_state.py event` ou `write --record-event` sur ta vague). Au premier signal reçu et avant d'agir sur quota ou limite de débit, erreur terminale, résultat incertain (timeout, erreur sans reçu, push compris), reprise à froid, écriture interrompue ou signal absent, lis [l'annexe des interruptions](interruptions.md).
 
 Attente, quota, erreur et fin réelle sont distincts : seule la fin réelle clôt.
 
