@@ -52,6 +52,8 @@ Le [barème de revue](../package/rc-coordinate-development/references/review-bri
 
 Après deux retours sur le même problème, le pilote doit changer d’approche avant de recommencer. Avant d’ajouter des tests, l’auteur vérifie ce que les tests existants demandent réellement. Un bouton peut rester bloqué alors que tous les tests passent si l’un d’eux exige ce blocage à tort.
 
+Une vague peut déclarer une borne facultative `envelope.max_candidate_rounds` sur les tours de revue candidat distincts déjà évalués, c’est-à-dire les candidats portant une revue `done` ; le moteur refuse tout gel au-delà, sauf dérogation préalable inscrivant conjointement une entrée dans `envelope.overrides` et sa ligne canonique `envelope-override:` dans `decisions`.
+
 ## Écrire le mandat à la main
 
 Le pilote a besoin de quatre choses que le skill ne peut pas deviner : les résultats attendus, ce qu'il peut faire sans demander, les ressources disponibles et le critère de fin.
@@ -121,7 +123,7 @@ Les modèles, les ressources et les autorisations sont ceux du mandat inscrit da
 
 ### Vérifie le registre
 
-Demande au pilote : « Lance `rc_state.py resume` et dis-moi la date du dernier jalon. » Une date vieille de plusieurs heures alors que des agents travaillent est un signal à recouper, pas une preuve : un jalon s'inscrit après une acceptation, et une vague longue peut ne pas en avoir de récent. Demande alors quelles intentions de lancement figurent au registre. `rc_state.py check` ne le voit pas : il vérifie la cohérence du registre, pas son âge, et répond `valid: true` sur un registre arrêté depuis des jours.
+Demande au pilote : « Lance `rc_state.py resume` et dis-moi la date du dernier jalon. » Une date vieille de plusieurs heures alors que des agents travaillent est un signal à recouper, pas une preuve : un jalon s'inscrit après une acceptation, et une vague longue peut ne pas en avoir de récent. Demande alors quelles intentions de lancement figurent au registre. `rc_state.py check` ne le voit pas : il vérifie la cohérence du registre, pas son âge, et répond `valid: true` sur un registre arrêté depuis des jours. `rc_state.py check` et `resume` émettent des avertissements non bloquants `size_warnings` (clé absente en nominal) lorsque l'enveloppe d'une vague non terminale, un résultat individuel d'`outcomes` ou la liste entière `outcomes` dépasse strictement son seuil de taille (8 192, 16 384 ou 262 144 octets compacts), sans empêcher la validation.
 
 ### Comment les agents explorent le code
 

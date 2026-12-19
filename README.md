@@ -139,6 +139,8 @@ Le script `rc_state.py` tient le registre du programme et `rc_footprint.py` mesu
 
 Les essais des configurations précédentes comprennent un projet réel de cinq vagues sur trois jours, plusieurs campagnes sur de petits programmes et deux entretiens de démarrage le 3 décembre 2026. La nouvelle répartition Opus, Astra et Neon reste à éprouver sur un programme complet, notamment pour la contre-revue du mandat et le passage de relais entre pilotes. Le skill `rc-council`, ajouté le 18 décembre 2026, est écrit d'après deux conseils tenus à la main la veille ; il n'a pas encore été exécuté tel quel. Le skill `check-visuel`, ajouté le même jour, reprend la forme des checks demandés à la main les 16 et 17 décembre sur un projet réel ; un agent sans contexte l'a exécuté une fois de bout en bout sur ce projet, sans essai comparatif.
 
+La v11 « simplification et performances », du 19 décembre 2026, ramène la lecture obligatoire du pilote de 4 893 à 3 382 mots, sous le plafond ferme de 3 400 ; l'objectif initial de 2 532 mots est acté non atteint, faute de pouvoir retirer davantage sans perdre une consigne nécessaire avant effet. Le moteur gagne `op: remove`, `write --transition`, une borne facultative `envelope.max_candidate_rounds` et des avertissements non bloquants `size_warnings` ; `participating_journals()` est optimisée et `tools/check.py` accepte `--jobs` pour lancer ses étapes de test en parallèle. L'ensemble est qualifié hors ligne sur une branche locale, par le banc comparatif et les doubles revues strictes de l'étape `R4`. La revue finale de l'étape `R5`, les essais en situation avec des agents réels et l'installation dans les profils actifs sont des étapes distinctes, non exécutées.
+
 La [qualification](docs/qualification.md) dit ce qui a été essayé, avec quoi et dans quelles limites. L'[historique](docs/historique.md) garde l'histoire des versions, les configurations de modèles essayées et l'organisation du dépôt.
 
 ## Vérifier le dépôt
@@ -149,7 +151,14 @@ Python 3.10 ou ultérieur, bibliothèque standard seulement.
 python -B tools/check.py
 ```
 
-La commande vérifie les empreintes du paquet et lance toutes les suites de tests sur une copie isolée, sans réseau et sans toucher à tes profils. Elle dure une vingtaine de minutes.
+La commande vérifie les empreintes du paquet et lance toutes les suites de tests sur une copie isolée, sans réseau et sans toucher à tes profils. Par défaut, les étapes tournent l'une après l'autre (`DEFAULT_JOBS = 1`). `--jobs 2` ou `--jobs 3` lance deux ou trois étapes de test à la fois, chacune dans son propre dossier temporaire, et les résultats restent rendus dans l'ordre de `STEPS` :
+
+```powershell
+python -B tools/check.py --jobs 2
+python -B tools/check.py --jobs 3
+```
+
+Durées mesurées hors ligne à l'étape `R4` sur le commit `f69c33e4`, en 3 cycles alternés de 3 exécutions sur un poste Windows à 12 CPU logiques (537 tests, 738 contrôles de structure, 0 skip) : médiane de 604,7 s en séquentiel, soit environ 10 minutes ; 310,2 s avec `--jobs 2`, environ 5 minutes ; 279,6 s avec `--jobs 3`, environ 4 min 40 s. Ces durées valent pour ce commit et ce poste ; elles ne mesurent pas les commits suivants.
 
 ## Licence
 

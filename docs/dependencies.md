@@ -1,18 +1,20 @@
 # Dépendances de filtre
 
-Les skills RC routent leurs livrables vers des filtres (section « Filtres » du contrat d'état). Depuis la v8, ces skills sont livrés dans `package/` pour que le paquet fonctionne sans le profil personnel d'origine ; la v10 ajoute `claude-fable-prompt-optimizer` aux trois premiers.
+Les skills RC routent leurs livrables vers des filtres (section « Filtres » du contrat d'état). Depuis la v8, ces skills sont livrés dans `package/` pour que le paquet fonctionne sans le profil personnel d'origine ; la v10 ajoute `claude-fable-prompt-optimizer` aux trois premiers, et la distribution `rc-core-with-dependencies-4` ajoute `gemini-neon-prompt-optimizer` le 16 décembre 2026.
 
 | Skill | Fichiers | Usage dans la stack |
 |---|---|---|
 | `gpt-prompt-optimizer` | 15 | Prompt destiné à GPT ; remise d'un enfant à un parent GPT. |
 | `claude-opus-prompt-optimizer` | 15 | Prompt destiné à Opus ; remise d'un enfant à un parent Opus. |
 | `claude-fable-prompt-optimizer` | 14 | Prompt destiné à Fable ; remise d'un enfant à un parent Fable. |
+| `gemini-neon-prompt-optimizer` | 3 | Prompt ou mandat destiné à Gemini 4 Neon ; remise d'un enfant à un parent Neon. |
 | `unslop` | 4 | Livrable destiné à un humain ; invocation explicite seulement. |
 
 ## Origine
 
 - Les optimiseurs GPT et Opus et le skill Unslop proviennent du profil Codex du propriétaire, relevé le 9 novembre 2026 à 09:29 UTC. Leurs deux scripts de lint de prompts reconnaissent les rubriques françaises depuis le 17 novembre. Le 1er décembre, le dépôt a mis à jour l’optimiseur GPT pour Astra 6.2 et Sol 6.2. Les [essais comparatifs](qualification.md#gpt-62-astra-et-sol) portent sur cette édition. Le 12 décembre, la mise à jour pour GPT-6.3 Astra a révisé les [sources OpenAI](../package/gpt-prompt-optimizer/references/official-sources.md), la migration et les cas de vérification. Le même skill continue de respecter les cibles 6.2 explicites.
 - `claude-fable-prompt-optimizer` : repris du profil Claude du propriétaire (`%USERPROFILE%\.claude\skills`, version du 3 septembre 2026 écrite pour Fable 5.1), puis mis à jour dans ce dépôt le 16 novembre 2026 pour Fable 5.2 et Mythos 5.2, d'après la documentation d'Anthropic lue ce jour-là. Ce n'est donc pas une copie octet pour octet : ce dépôt en est la source, et `provenance.json` garde l'empreinte de chaque fichier d'origine.
+- `gemini-neon-prompt-optimizer` : créé dans ce dépôt le 16 décembre 2026, d'après `provenance.json`. Son icône est partagée avec `gpt-prompt-optimizer` et il ne contient aucun script Python.
 - Exclus : `gpt-prompt-optimizer/scripts/__pycache__/` (cache), archives `.zip` du profil, tout autre skill.
 - Droits et origine déclarés : les optimiseurs GPT et Opus (12 novembre 2026) et l'optimiseur Fable (16 novembre 2026) ont été créés par le propriétaire du dépôt ; Unslop est une adaptation de pstack de Lauren Tan (Poteto), sous MIT. Voir [la notice tierce](../THIRD_PARTY_NOTICES.md). La révision initialement reprise d’Unslop n’est pas connue ; le rapprochement et la licence amont vérifiée sont consignés dans `provenance.json`. Une copie installée intacte est mise à jour par `rc_update.py`, une copie retouchée reste en conflit.
 

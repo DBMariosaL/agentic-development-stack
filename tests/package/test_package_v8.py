@@ -1101,8 +1101,11 @@ class CheckJobsTests(Base):
                 self.assertFalse(Path(summary['copy']).exists())
 
     def test_jobs_errors(self):
-        """D2-02, D3-01 : sous --jobs 2, une erreur de lancement devient un échec nommé sans priver le parcours
-        de structure, de la dérive ni des résidus ; une interruption traverse la future et main la relance."""
+        """D2-02, D3-01 : 4a-4c, sous --jobs 2, une erreur de lancement devient un échec nommé sans priver le
+        parcours de structure, de la dérive ni des résidus ; 4d, sous --jobs 2, une interruption traverse la
+        future et main la relance ; 4e, sous --jobs 1 et --jobs 2, un journal absent sur le chemin normal fait
+        échouer l'étape ; 4f, sous --jobs 2, un journal illisible sur le chemin normal aussi ; 4g, sous
+        --jobs 2, le témoin intact passe."""
         boom, v8, structure = OSError('boom'), 'test_rc_update_v8.py', 'validate_package.py'
         effects = {'RC_JOBS_DRIFT': '1', 'RC_JOBS_LEFT': '1'}
         for label, target, faults, unreadable in (('4a', 'updater-v8', {v8: boom}, None),
@@ -1180,9 +1183,11 @@ class CheckJobsTests(Base):
                 self.assertEqual([r['step'] for r in summary['results'] if not r['passed']], [target])
                 failed = next(r for r in summary['results'] if r['step'] == target)
                 self.assertEqual(failed['exit_code'], 0)
+                self.assertEqual(failed['log'], str(out / (target + '.txt')))
                 self.assertIsNone(failed['log_sha256'])
                 self.assertEqual(len(failed['reasons']), 1)
                 self.assertTrue(failed['reasons'][0].startswith('log unreadable: PermissionError'), failed)
+                self.assertIn(f'{target}: FAILED log unreadable:', stdout)
                 self.assertEqual(summary['inventory_problems'], [{'check': 'copy_changed', 'paths': ['tools/check.py']}])
                 left = {Path(root).name: names for root, names in summary['fixtures_left'].items() if names}
                 self.assertEqual(left, {'p': ['left']})

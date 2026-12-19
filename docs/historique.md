@@ -4,6 +4,17 @@ Cette page reprend ce que le README portait jusqu'au 3 décembre 2026 : l'histoi
 
 ## Versions
 
+### v11 « simplification et performances » (19 décembre 2026)
+
+La **v11 « simplification et performances »**, candidate du 19 décembre 2026 sur une branche locale, allège ce que le pilote lit et écrit sans retirer de garde-fou :
+
+- **Lecture obligatoire.** Elle passe de 4 893 à 3 382 mots : 2 917 pour le tronc commun et 465 pour l'annexe T3. Les plafonds de `tools/check.py` sont abaissés à 2 930 et 470, soit 3 400. La lecture cumulée d'une vague nominale, annexes déclenchées comprises (`T1b`), reste sous 4 893 mots, et `engine.md` compte 3 546 mots pour un plafond de 3 550. L'objectif initial de 2 532 mots au plus est acté non atteint. Sept annexes lues à leur déclencheur sont ajoutées : `acceptance.md`, `host-t3-situations.md`, `interruptions.md`, `launch-guard.md`, `state-options.md`, `wave-guarantees.md` et `write-transition.md`.
+- **Moteur.** `rc_state.py` reste un fichier unique : 143 fonctions, une somme cyclomatique AST de 1 400 pour un plafond de 1 411, un maximum de 95 contre 106 auparavant ; `guarded_write` (49) et `cmd_reconcile` (63) ne changent pas. Il gagne `op: remove`, `write --transition`, la borne facultative `envelope.max_candidate_rounds` avec sa dérogation conjointe (une entrée dans `envelope.overrides` et sa ligne canonique `envelope-override:` dans `decisions`), des avertissements non bloquants `size_warnings` et une optimisation de `participating_journals()`.
+- **Contrôle du dépôt.** `tools/check.py --jobs` lance les étapes de test en parallèle : `DEFAULT_JOBS = 1`, ordre `LPT_ORDER` pour `N > 1`, variables `TMPDIR`, `TMP` et `TEMP` isolées par étape. Sur le commit `f69c33e4`, 3 cycles alternés de 3 exécutions donnent un gain apparié médian de 40,86 % à 2 processus et de 52,37 % à 3 processus, avec 9 exécutions vertes sur 9.
+- **Limites.** La qualification est hors ligne uniquement, sans essai avec des agents réels (0 essai live). Rien n'est installé dans les profils actifs et `main` est inchangée. Les mesures sont détaillées dans la [qualification](qualification.md#simplification-et-performances-v11-19-décembre-2026).
+
+### v10 « pertinence » (16 novembre 2026)
+
 Ce dépôt contient la **v10 « pertinence »**, candidate du 16 novembre 2026. Elle part d'un constat : les agents ajoutent plus de code, de tests, de documents et de commentaires que le mandat n'en demande, et ce qu'ils écrivent en markdown est ensuite suivi comme une règle. Trois changements :
 
 - `rc_footprint.py` mesure ce qu'un candidat ajoute : lignes de produit, de tests et de documents, commentaires, croissance d'un tour de revue à l'autre. L'auteur ne déclare plus ces chiffres ; pilote, auteur et réviseur relancent la même commande. `--wave-dir <dossier>` mesure aussi ce que le pilote et ses acteurs écrivent dans le dossier de la vague (mots de prose, octets de données, lignes de scripts) et, avec un diff, lève `writing_outweighs_diff` quand les mots dépassent 2 000 plus 30 par ligne ajoutée, sans rien refuser.
@@ -17,6 +28,8 @@ La lecture obligatoire du pilote ne dépasse pas 3 986 mots, hors annexes lues �
 Le 18 décembre 2026, le paquet reçoit un dixième skill, `rc-council`, qui tient un conseil de plusieurs modèles sur demande : avis croisés en un tour, délibération en trois tours avec vote sur un texte commun, ou revue croisée d'un candidat. Il adapte le skill `council` de tstack au déroulé de deux conseils tenus à la main la veille sur un projet réel ([mode d'emploi](utilisation.md#demander-un-conseil)). Les choix écartés en v8 et en v10 tiennent toujours : le conseil n'est pas permanent, une note sur dix n'apparaît que sur demande et ne tranche rien, un vote n'accepte aucun code, et l'accord a un plafond de deux versions votées. Le skill n'a pas encore été exécuté tel quel.
 
 Le même jour, le paquet reçoit un onzième skill, `check-visuel`, qui produit sur demande un point d'avancement visuel sur un fil, un pilote, une vague ou des sous-agents dans T3 Code ([mode d'emploi](utilisation.md#demander-un-check-visuel)). Il reprend la forme des checks demandés à la main les 16 et 17 décembre sur un projet réel et la méthode du skill `catch-up` de tstack : constater l'état réel avant de résumer, verdict d'abord, une seule prochaine étape. Il est en lecture seule et sans délégation. Un agent GPT-6.3 Astra sans contexte l'a exécuté une fois sur ce projet ; ses remarques ont été intégrées. Aucun essai comparatif, aucun essai avec un exécutant Claude ou Gemini.
+
+### Versions antérieures (v9 à v9.1.2)
 
 La **v9.1.2**, version précédente, généralise la v9.1.1 sans changement de moteur, de format ou de conduite. Les noms `rc-*` restent un préfixe historique pour préserver les installations. La référence v9.1.1 est figée par le tag du même nom dans l’archive privée, sa fixture incluse et `provenance.json`.
 
@@ -50,11 +63,11 @@ Python 3.10 ou ultérieur, bibliothèque standard uniquement. La validation de r
 python -B tools/check.py
 ```
 
-La commande vérifie les empreintes du paquet et de la provenance et le budget de lecture du pilote, lance les suites d'état, de mise à jour (historique v7, distribution à huit skills, mises à jour réelles depuis la v8, la v9, la v9.1, la v9.1.1 et la v9.1.2), de paquet et d'empreinte, puis la validation structurelle. Les étapes tournent en mode isolé sur une copie vérifiée des fichiers que liste la provenance. Elle écrit dans un nouveau dossier `.local/` un `summary.json` : identité du candidat, empreintes des entrées, commandes, collectes, skips et journaux. Une étape ne passe que si sa collecte correspond au nombre déclaré, sans échec ni skip non déclaré ; un code de sortie nul ne suffit pas. Elle utilise des fichiers synthétiques et des profils factices, sans réseau ; elle n'installe aucun skill dans les profils actifs.
+La commande vérifie les empreintes du paquet et de la provenance et le budget de lecture du pilote, lance les suites d'état, de mise à jour (historique v7, distribution à onze skills, mises à jour réelles depuis la v8, la v9, la v9.1, la v9.1.1 et la v9.1.2), de paquet et d'empreinte, puis la validation structurelle. `--jobs 2` ou `--jobs 3` lance deux ou trois étapes de test à la fois (défaut `1`) ; les durées et le parallélisme mesurés sur le commit `f69c33e4` sont dans la [qualification](qualification.md#simplification-et-performances-v11-19-décembre-2026). Les étapes tournent en mode isolé sur une copie vérifiée des fichiers que liste la provenance. Elle écrit dans un nouveau dossier `.local/` un `summary.json` : identité du candidat, empreintes des entrées, commandes, collectes, skips et journaux. Une étape ne passe que si sa collecte correspond au nombre déclaré, sans échec ni skip non déclaré ; un code de sortie nul ne suffit pas. Elle utilise des fichiers synthétiques et des profils factices, sans réseau ; elle n'installe aucun skill dans les profils actifs.
 
 ## Notes d'usage
 
-Les huit dossiers à installer sont dans `package/`. Lire [les instructions d'installation](installation.md) avant de modifier un profil existant : une dépendance déjà présente et personnalisée n'est jamais écrasée.
+Les onze dossiers à installer sont dans `package/`. Lire [les instructions d'installation](installation.md) avant de modifier un profil existant : une dépendance déjà présente et personnalisée n'est jamais écrasée.
 
 Pour lancer un premier chantier, lire le [guide d'utilisation](utilisation.md) : choix des modèles, mandat type, habitudes qui gardent le registre à jour.
 
@@ -66,9 +79,9 @@ Le dossier `package/` utilise des descriptions génériques. Pour chaque projet,
 
 ```text
 package/              Onze skills : six RC et cinq dépendances de filtre
-manifest.json         Manifeste v10 (format rc-update-manifest/2, distribution et rôles)
+manifest.json         Manifeste courant (format rc-update-manifest/2, distribution rc-core-with-dependencies-6 et rôles)
 tools/                Vérification, validation structurelle et mise à jour
-tests/state/          Tests de l'état et de la reprise (v9, v9.1 et v10)
+tests/state/          Tests de l'état et de la reprise (v9, v9.1, v10 et v11)
 tests/updater/        Tests sur profils factices : historique v7, distribution v8, mises à jour depuis v8 à v9.1.2
 tests/footprint/      Tests de rc_footprint.py sur des dépôts git temporaires
 tests/package/        Paquet déplacé, ressources, métadonnées, scripts vendored, scénarios
@@ -78,6 +91,6 @@ docs/                 Installation, dépendances, sources, campagne d'essais, qu
 provenance.json       Origine et empreintes des fichiers (format 2)
 ```
 
-Les journaux T3, données métier, profils actifs, secrets, archives complètes de développement et textes complets des sources de recherche ne font pas partie de ce dépôt. Ce dépôt est distribué sous licence MIT : [LICENSE](../LICENSE). Unslop est adapté de pstack de Lauren Tan (Poteto), `rc-start-project` reprend la méthode d'entretien et les formats de glossaire et de fiche de décision des skills de Matt Pocock, et `rc-council` adapte le skill `council` de tstack de Theo Browne ; leurs notices MIT sont conservées dans [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). `check-visuel` reprend la méthode du skill `catch-up` du même tstack, sans en copier de fichier ; la même notice le précise. Les trois optimiseurs ont été créés par le propriétaire du dépôt, selon ses déclarations du 12 novembre 2026 (GPT, Opus) et du 16 novembre 2026 (Fable, mis à jour dans ce dépôt : [dépendances](dependencies.md)).
+Les journaux T3, données métier, profils actifs, secrets, archives complètes de développement et textes complets des sources de recherche ne font pas partie de ce dépôt. Ce dépôt est distribué sous licence MIT : [LICENSE](../LICENSE). Unslop est adapté de pstack de Lauren Tan (Poteto), `rc-start-project` reprend la méthode d'entretien et les formats de glossaire et de fiche de décision des skills de Matt Pocock, et `rc-council` adapte le skill `council` de tstack de Theo Browne ; leurs notices MIT sont conservées dans [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). `check-visuel` reprend la méthode du skill `catch-up` du même tstack, sans en copier de fichier ; la même notice le précise. Les déclarations citées concernent les trois optimiseurs GPT et Opus (12 novembre 2026) et Fable (16 novembre 2026) ; `gemini-neon-prompt-optimizer` a été créé dans ce dépôt le 16 décembre 2026 ([dépendances](dependencies.md)).
 
 Le nom du projet d’origine est retiré de ce dépôt : dans les fixtures historiques (31 octobre, v2, v6, v7 à v9.1.1), il est remplacé par « RC » et leurs manifestes sont réalignés. Ces fixtures ne sont donc plus les octets de la lignée privée ; les empreintes de manifestes citées dans les archives de qualification et les anciens SHA de commits de la provenance identifient cette lignée, absente de l’historique du dépôt public. Les fixtures incluses et leurs empreintes permettent de refaire les contrôles sans accès à cet historique.
