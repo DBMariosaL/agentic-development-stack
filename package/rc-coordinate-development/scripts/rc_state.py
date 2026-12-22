@@ -771,15 +771,17 @@ ops and a wave phase change in one revision (wave.json only; --transition takes 
         --ops '[{"op":"set","path":"program_ref","value":"../../program.json"}]'
   write FILE --actor A --expect-revision N --transition ready
         --ops '[{"op":"set","path":"state.launch_ready","value":true}]'
+  write FILE --actor A --expect-revision N --transition launched        (one intent per actor of this start)
+        --ops '[{"op":"append","path":"intents","value":{"correlation":"w1/A/author/1","op":"launch","target":"A",
+                 "status":"pending"}}, ...]'
   write FILE --actor A --expect-revision N --transition blocked --waiting-kind dependency --detail "input missing"
         --trigger "input delivered" --resume "resume preparing"
   The phase change applies after the ops, under the rules of transition. With --transition, ops leave state,
   state.phase and state.waiting to it, and a nonempty --next-action prevails over a state.next_action set by the ops.
   --ops may be omitted. Before the first launch, a launch-context change in the same write still resets state.launch_ready to false.
 
-actor return in one command (signal receipt, intent resolution and application in a single revision):
-  write FILE --actor A --expect-revision N --resolve-intent CORR --status confirmed --result-ref R
-        --record-event ID --kind K [--candidate-seq S]
+actor return in one command (signal receipt and application in a single revision; the launch receipt is already resolved):
+  write FILE --actor A --expect-revision N --record-event ID --kind K [--candidate-seq S]
         --ops '[{"op":"update","path":"actors","match":{"correlation":"CORR"},
                 "value":{"status":"completed","evidence":"report path or signal id"}}]'
   The signal is recorded first, as event does; the write runs only when it is new or received but unapplied on
@@ -791,6 +793,9 @@ actor return in one command (signal receipt, intent resolution and application i
   revives stays, and any actor status change needs that actor's own new "evidence", recorded nowhere in the state
   before the command nor by the resolution; an applied signal is no substitute. The tool checks that the evidence
   is declared and new, not that it is true, nor which actor a signal concerns.
+  The same ops may also freeze the candidate and append the pending intent of its reviewer.
+  Only while the launch intent is still pending, add --resolve-intent CORR --status confirmed --result-ref R to the
+  same command: a resolved intent is immutable and would refuse it.
   A launch proven without receipt: --status confirmed --evidence "what was observed", no --result-ref; the actor
   is born with ref null and that evidence, then takes the status the ops give it, with their own evidence.'''
 
@@ -1111,10 +1116,22 @@ def _override_decision(entry):
     return 'envelope-override:' + json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
 
 
-def _evaluated_seqs(reviews):
-    """Candidate seqs that hold at least one done review: the rounds a bound counts, each seq once."""
-    return {r['candidate_seq'] for r in _items(reviews)
-            if type(r.get('candidate_seq')) is int and sval(r, 'status') == 'done'}
+def _lot(doc, entry):
+    """Lot a candidate or a review is charged to: its batch when the wave opted into envelope.rounds_per_batch, else
+    None, the whole wave. Without that option a batch key keeps no meaning, as before it existed."""
+    env = doc.get('envelope')
+    lot = entry.get('batch') if isinstance(env, dict) and env.get('rounds_per_batch') is True else None
+    return lot if isinstance(lot, (str, type(None))) else (f'{lot!r} (not a string)',)  # a tuple equals no socle id
+
+
+def _rounds(doc, entries, key):
+    """(seq, lot) of each entry whose key holds a seq: the current candidate, or its reviews."""
+    return {(e[key], _lot(doc, e)) for e in _items(entries) if type(e.get(key)) is int}
+
+
+def _evaluated_rounds(doc):
+    """Rounds a bound counts: the candidate seqs that hold at least one done review, each with its lot."""
+    return _rounds(doc, [r for r in _items(doc.get('reviews')) if sval(r, 'status') == 'done'], 'candidate_seq')
 
 
 def _envelope_round_errors(env, decisions):
@@ -1152,16 +1169,25 @@ def _check_envelope_evolution(old, new):
     new_limit = _bounded_limit(new_env)
     if (old_limit, new_limit) == (None, None):
         return []
-    old_eval = _evaluated_seqs(old.get('reviews'))
-    new_eval = _evaluated_seqs(new.get('reviews'))
+    old_eval = _evaluated_rounds(old)
+    new_eval = _evaluated_rounds(new)
+    # Every recorded trace binds a seq to its lot, a pending review included; only done reviews count as rounds.
+    rounds = (_rounds(old, [old.get('candidate')], 'seq') | _rounds(old, old.get('reviews'), 'candidate_seq')
+              | _rounds(new, [new.get('candidate')], 'seq') | _rounds(new, new.get('reviews'), 'candidate_seq'))
     new_overrides = _list_field(new_env, 'overrides')
     old_overrides = _list_field(old_env, 'overrides') if old_limit is not None else []
     old_decisions, new_decisions = _list_field(old, 'decisions'), _list_field(new, 'decisions')
-    errors = []
+    socles = {str(s.get('id')) for s in _items(new.get('socles'))}
+    named = dict(map(reversed, rounds)).keys()  # lots of these rounds, None for the whole wave
+    errors = [f'batch {lot!r}: expected null (whole wave) or a socle id ({", ".join(sorted(socles))})'
+              for lot in sorted(named - {None, *socles}, key=repr)]
+    if len(dict(rounds)) < len(rounds):
+        errors.append('a candidate_seq belongs to one batch only: give each review the batch of the candidate it '
+                      'covers (envelope.rounds_per_batch), and set that option before naming a batch')
     if old_eval - new_eval:
-        errors.append(f'evaluated candidate_seq {", ".join(map(str, sorted(old_eval - new_eval)))} cannot be removed '
+        errors.append(f'evaluated candidate_seq {", ".join(map(str, sorted(dict(old_eval - new_eval))))} cannot be removed '
                       'on a bounded wave (envelope.max_candidate_rounds): keep at least one done review of each '
-                      'evaluated candidate')
+                      'evaluated candidate, with its batch unchanged')
     if old_limit not in (None, new_limit):
         return errors + [f'envelope.max_candidate_rounds is immutable once set ({old_limit}): it cannot be changed, '
                          'set to null or removed; raise the limit with a new envelope.overrides entry']
@@ -1179,10 +1205,14 @@ def _check_envelope_evolution(old, new):
         # Limit in force before this write: the last recorded override, else the bound (new_limit equals old_limit
         # here, or is the bound this very write sets). An override added by this write does not count yet.
         limits = [new_limit] + [e['new_limit'] for e in _items(old_overrides[-1:]) if type(e.get('new_limit')) is int]
-        prior_eval = old_eval | {s for s in new_eval if s < nc['seq']}
+        # A round that names no lot covers the whole wave: it counts for every lot, so naming lots midway resets nothing.
+        prior_eval = {seq for seq, lot in old_eval | new_eval if seq < nc['seq'] and lot in (None, _lot(new, nc))}
         if len(prior_eval) >= limits[-1]:
             errors.append(f'envelope.max_candidate_rounds: {len(prior_eval)} evaluated candidate rounds reach the '
-                          f'limit {limits[-1]}, candidate seq {nc["seq"]} cannot be frozen; first record, in a write '
+                          f'limit {limits[-1]}, candidate seq {nc["seq"]} cannot be frozen (counted for batch '
+                          f'{json.dumps(_lot(new, nc), ensure_ascii=False)}, null being the whole wave: rounds count per lot '
+                          'when envelope.rounds_per_batch is true and the candidate and its reviews name their batch); '
+                          'first record, in a write '
                           'of its own, an envelope.overrides entry {authority, reason, new_limit} with its exact '
                           'JSON line in decisions: envelope-override:{"limit":<new_limit>,"authority":"...",'
                           '"reason":"..."}')
@@ -2118,10 +2148,12 @@ INIT_TEMPLATES = {
         'reviews': 'default []: list of {artifact: key of artifacts, sha256: 64 hex, status: one of ' +
                    ', '.join(sorted(v1.REVIEW_STATUSES)) + ', disposition: default null: text or null, reference: '
                    'default null: text or null (both text when status is done or not_required), '
-                   'candidate_seq: null (documentary review) or the seq of a frozen candidate, 1 to the current seq}',
+                   'candidate_seq: null (documentary review) or the seq of a frozen candidate, 1 to the current seq, '
+                   'batch: optional, the lot of that candidate under envelope.rounds_per_batch}',
         'decisions': 'default []: list of strings',
         'envelope': 'default null: null or {reason: text, ...}; optional max_candidate_rounds: integer >= 1, immutable '
-                    'once set, bounds the candidates that hold a done review; optional overrides: list of '
+                    'once set, bounds the candidates that hold a done review; optional rounds_per_batch: true '
+                    'counts them per socle named in batch, a round without batch counting for all; optional overrides: list of '
                     '{authority, reason, new_limit}, append-only, each with its exact line in decisions: '
                     'envelope-override:{"limit":<new_limit>,"authority":"...","reason":"..."}',
         'state': {'next_action': 'required: nonempty text', 'blockers': 'default []: list of strings',
@@ -2132,7 +2164,7 @@ INIT_SET = {
     'wave': {'schema_version': 2, 'revision': 0, 'program_ref': None,
              'candidate': 'null; frozen later with write: {seq: int >= 1, increasing; ref: text, exact reference of the '
                           'frozen candidate (commit SHA, branch@SHA or manifest name); artifact: key of artifacts naming '
-                          'its manifest; sha256: 64 hex of that artifact}',
+                          'its manifest; sha256: 64 hex of that artifact; batch: optional, the only socle it covers under envelope.rounds_per_batch}',
              'actors': [], 'intents': [],
              'state.phase': 'planning', 'state.owner': '{role: --role, ref: --actor}', 'state.launch_ready': False,
              'state.waiting': None, 'state.runtime_refs': None},
@@ -2425,6 +2457,17 @@ def _refuse_transition_paths(ops):
                              'the phase in a separate transition')
 
 
+COURSE = 'references/wave-course.md'
+REMINDERS = {step: {'reminder': line} for step, line in (  # shown at the step it concerns, never a refusal
+    ('ready', 'once state.launch_ready is true, and only if this wave is authorized to launch (a prepare wave stops here), next write: '
+              f'--transition launched with every launch intent of this start appended in its ops ({COURSE})'),
+    ('candidate', 'before accepting this candidate: rc_footprint.py on base..candidate, review-brief.md handed intact, '
+                  f'targeted replay of the checks this wave touches and only the full control runs ({COURSE})'),
+    *((phase, 'next: write the outcome in the index, with the product waves since the last global review and since the '
+              f'last gardening examination in last_milestone; examine frictions now if several authors worked ({COURSE})')
+      for phase in ('completed', 'completed_partial')))}
+
+
 def _write_mutate(args, ops, effects, doc):
     mid = resolve_intent(doc, args.resolve_intent, args, effects) if args.resolve_intent else doc
     if args.transition:
@@ -2441,6 +2484,8 @@ def _write_mutate(args, ops, effects, doc):
     errors = check_evolution(mid, new, before=doc) if ops or args.transition else []
     if errors:
         raise StateError('refused: ' + '; '.join(errors))
+    effects.update(REMINDERS['candidate'] if new.get('candidate') != doc.get('candidate') else {})
+    effects.update(REMINDERS.get(args.transition, {}))
     return new
 
 
@@ -2550,8 +2595,9 @@ def _transition_mutate(args, doc):
 
 
 def cmd_transition(args):
-    return guarded_write(args.file, args.actor, args.expect_revision, functools.partial(_transition_mutate, args),
-                         kind='transition', detail={'to': args.to}, applies_event=args.applies_event), False
+    result = guarded_write(args.file, args.actor, args.expect_revision, functools.partial(_transition_mutate, args),
+                           kind='transition', detail={'to': args.to}, applies_event=args.applies_event)
+    return dict(result, **REMINDERS.get(args.to, {})), False
 
 
 def resolve_intent(doc, correlation, args, effects):

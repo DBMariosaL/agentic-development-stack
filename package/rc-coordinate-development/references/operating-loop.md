@@ -10,15 +10,15 @@ Ajuste le parallélisme aux fichiers et auteurs actifs, appareils, instances, po
 
 Inscris les [cycles de jardinage](garden.md#cycles) utiles comme résultats. Examine frictions, latence et ratios tests/produit et preuve/diff toutes les trois vagues produit (réglable) et après chaque vague multi-champions.
 
-Avant jalon présentable, promotion et au moins toutes les trois vagues produit, impose une revue globale indépendante à tout risque. Le réviseur joue le scénario fil rouge sur candidat figé et lit toute la livraison depuis le jalon précédent. Consigne sa revue sur ce candidat avant acceptation, clôture et relais. Hors vague, [rattrape-la dans l'index](engine.md#relais-de-pilote) sans créer de vague ni de résultat.
+Avant jalon présentable, promotion et au moins toutes les trois vagues produit, impose une revue globale indépendante à tout risque. Le réviseur joue le scénario fil rouge sur candidat figé et lit toute la livraison depuis le jalon précédent. Consigne sa revue sur ce candidat avant acceptation, clôture et relais. Hors vague, [rattrape-la dans l'index](pilot-relay.md#remettre) sans créer de vague ni de résultat.
 
 Le méta-travail (méthode, stack, outillage d'état) répond à un problème observé, avec portée et critère de fin ; pendant un programme produit, il exige un mandat.
 
 ## 2. Lancer
 
-Vérifie la base, les outils disponibles et les accords avant la vague (Git et [`safe.directory`](engine.md#git), push, ports, instances, appareils). Avant tout lancement produit, y compris du [superviseur distinct](separate-relay.md), exige une vague admise rattachée à l'index, autorisée, `launch_ready=true` puis passée en `launched`. Seules les revues documentaires (rôle `reviewer`) partent avant dans cette vague.
+Vérifie la base, les outils disponibles et les accords avant la vague (Git, [`safe.directory`](engine.md#git) seulement si Git refuse la copie, push, ports, instances, appareils). Avant tout lancement produit, y compris du [superviseur distinct](separate-relay.md), exige une vague admise rattachée à l'index, autorisée, `launch_ready=true` puis passée en `launched`. Seules les revues documentaires (rôle `reviewer`) partent avant dans cette vague.
 
-En vague, inscris l'intention avant chaque appel d'acteur (`rc_state.py intent FICHIER add`). Consigne les références retournées ou convenues. Crée un fil de premier niveau seulement si le mandat le couvre, dans le projet du dépôt produit. Sinon indique à l'humain projet, fil et texte exact en une action. Pour un [pilote successeur](engine.md#relais-de-pilote), passe par l'index hors vague.
+En vague, inscris l'intention avant chaque appel d'acteur, groupée selon le [déroulé](wave-course.md). Consigne les références retournées ou convenues. Crée un fil de premier niveau seulement si le mandat le couvre, dans le projet du dépôt produit. Sinon indique à l'humain projet, fil et texte exact en une action. Pour un [pilote successeur](pilot-relay.md), passe par l'index hors vague.
 
 L'`AGENTS.md` du dépôt produit (contenu : `rc-prepare-socle-prompts`) donne la boucle rapide de l'auteur et le contrôle d'acceptation ; note leurs durées à chaque vague.
 
@@ -36,7 +36,7 @@ Chaque brief autonome précise résultat, base, sources et chemins, périmètre 
 
 **Pertinence.** Retire les ajouts sans exigence, comportement ou défaut nommé. Corrige ou retire les écrits contredits. Vérifie toi-même à risque bas, sinon en revue indépendante. Avant chaque série de tests, demande à l'auteur de comparer les assertions existantes à la règle métier et de réutiliser ou grouper les cas. Chaque ajout doit couvrir un écart distinct.
 
-**Acceptation, revues et convergence.** Fixe `envelope` selon le risque (sauf mandat, trois tours, cinq sur chemin sensible avec bloquant prouvé). Dès le cadrage d'entrées couplées, avant acceptation, revue de candidat ou nouveau tour, lis d'abord [l'annexe d'acceptation](acceptance.md). Ni risque ni avis ne donnent permission.
+**Acceptation, revues et convergence.** Fixe `envelope` selon le risque (sauf mandat, trois tours par lot, cinq sur chemin sensible avec bloquant prouvé). Dès le cadrage d'entrées couplées, avant acceptation, revue de candidat ou nouveau tour, lis d'abord [l'annexe d'acceptation](acceptance.md). Ni risque ni avis ne donnent permission.
 
 ## 4. Garanties de toute vague
 
@@ -46,7 +46,7 @@ Chaque brief autonome précise résultat, base, sources et chemins, périmètre 
 
 ## 5. Continuer
 
-Après acceptation, attends la fin du [superviseur distinct](separate-relay.md) éventuel et reprends sa vague. Clôture, actualise l'index et recalcule le prêt. Référence dans `last_milestone` le jalon ou ta note (changement, preuve, risque restant, récupération, suite). Enchaîne les phases autorisées prêtes sans accusé. Sous mandat GitHub, pousse après acceptation. Distingue accepté, publié, CI inconnue ou échouée. Rapporte PR et CI au head courant.
+Après acceptation, attends la fin du [superviseur distinct](separate-relay.md) éventuel et reprends sa vague. [Clos-la](wave-course.md#clore), actualise l'index et recalcule le prêt. Référence dans `last_milestone` le jalon ou ta note (changement, preuve, risque restant, récupération, suite). Enchaîne les phases autorisées prêtes sans accusé. Sous mandat GitHub, pousse après acceptation. Distingue accepté, publié, CI inconnue ou échouée. Rapporte PR et CI au head courant.
 
 Refus d'écriture, plan rejeté ou découpage erroné : corrige et continue dans le mandat et le budget. Avant de rendre la main, exécute le prêt autorisé ou engage son acteur. Sinon, consigne qui attend quoi, le signal et la reprise, avec un réveil réel : attente d'outil, retour d'enfant, ou tâche planifiée exposée et autorisée qui reprend le travail. À défaut, nomme une action humaine précise (message, fil, chemin d'état).
 

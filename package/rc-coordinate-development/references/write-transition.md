@@ -1,5 +1,0 @@
-# Ops et changement de phase en une révision : `write --transition` — annexe du moteur
-
-À lire avant de grouper des ops et un changement de phase sur un `wave.json`. Exemples : `rc_state.py write --help`. Renvoi depuis le [moteur](engine.md#écritures).
-
-Sur un `wave.json` seulement, `write FICHIER --actor A --expect-revision N --transition PHASE [--ops …]` applique les ops puis le changement de phase, selon les règles de `transition`, dans une seule révision. Deux groupements usuels : rattachement et configuration puis `planning` → `preparing` ; `state.launch_ready=true` puis `preparing` → `ready`. `state`, `state.phase` et `state.waiting` restent réservés à `--transition` : une op sur ces chemins est refusée. Une attente prend ensemble `--waiting-kind`, `--detail`, `--trigger` et `--resume` ; un `--next-action` non vide prime sur les ops ; `--ops` peut manquer. Avant le premier lancement, un changement du contexte de lancement dans la même écriture remet toujours `state.launch_ready` à faux.

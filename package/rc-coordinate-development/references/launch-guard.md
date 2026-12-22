@@ -4,7 +4,7 @@
 
 ## Garde de lancement
 
-`scripts/rc_launch_guard.py` lit `PreToolUse` et le registre sans les modifier. Pour un programme `active` lisible, le pilote déclare chaque lancement couvert dans une vague admise ouverte (`launch` en attente). Tout `clientRequestId` fourni doit correspondre exactement. Sans vague ouverte, seul `delegate_task` avec le `clientRequestId` exact déclaré dans l'index pour le [relais ou la revue globale](engine.md#relais-de-pilote) passe. Un lancement natif ou sans identifiant est alors refusé.
+`scripts/rc_launch_guard.py` lit `PreToolUse` et le registre sans les modifier. Pour un programme `active` lisible, le pilote déclare chaque lancement couvert dans une vague admise ouverte (`launch` en attente). Tout `clientRequestId` fourni doit correspondre exactement. Sans vague ouverte, seul `delegate_task` avec le `clientRequestId` exact déclaré dans l'index pour le [relais ou la revue globale](pilot-relay.md#remettre) passe. Un lancement natif ou sans identifiant est alors refusé.
 
 Si l'installation est autorisée, prépare le garde entre création de l'index et ouverture du fil pilote. Si le pilote est déjà ouvert sur mandat manuel, prépare-le dès création de l'index et vérifie son chargement dans un fil neuf autorisé avant de compter dessus. Vérifie le réglage à la reprise.
 

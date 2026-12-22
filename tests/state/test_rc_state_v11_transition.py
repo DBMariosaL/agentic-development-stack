@@ -220,7 +220,106 @@ class Scenario(TransitionBase):
         self.assertEqual([r['candidate_seq'] for r in self.doc(wave)['reviews']], [None, 1, 2])
 
 
+    def intent(self, corr, target):
+        return append('intents', {'correlation': corr, 'op': 'launch', 'target': target, 'status': 'pending'})
+
+    def receipt(self, wave, corr, role):
+        self.mutate('intent', wave, 'resolve', '--actor', OWNER, '--expect-revision', self.rev(wave), '--correlation',
+                    corr, '--status', 'confirmed', '--result-ref', 'rt:' + corr, '--role', role)
+
+    def returned(self, wave, corr, *ops):
+        """Return of an actor whose receipt is recorded, with whatever it opens in the same revision."""
+        return self.write_step(wave, [update('actors', 'correlation', corr, status='completed',
+                                             evidence=f'report of {corr}'), *ops],
+                               '--record-event', corr + ':ret', '--kind', 'return')
+
+    def test_the_documented_course_of_a_two_lot_wave_groups_every_step(self):
+        """references/wave-course.md played as written: everything known at init in its spec, both launches with the
+        phase change, one receipt per actor, each author return with its artifact, its frozen candidate and its reviewer
+        intent, a bound of one round per lot and an integrated candidate. One revision per line of the table."""
+        self.setup_outcome('O3')
+        folder = self.root / 'waves/w1'
+        folder.mkdir()
+        (folder / 'brief.md').write_bytes(BRIEF)
+        names = ('manifest-A', 'manifest-B', 'manifest')
+        digests = {}
+        for name in names:
+            (folder / name).write_bytes(name.encode())
+            digests[name] = sha(name.encode())
+        spec, wave = self.root / 'spec.json', folder / 'wave.json'
+        spec.write_text(json.dumps({
+            'mode': 'prepare-and-launch',
+            'authorization': {'launch': True, 'source': 'synthetic mandate', 'scope': ['A', 'B'], 'exclusions': []},
+            'project': {'root': 'synthetic-root', 'baseline': 'synthetic-base', 'observed_at': 'synthetic-time'},
+            'socles': [{'id': lot, 'outcome': 'Lot ' + lot, 'readiness': 'ready', 'prompt_artifact': 'brief'}
+                       for lot in 'AB'],
+            'batches': [['A', 'B']], 'artifacts': {'brief': 'brief.md'},
+            'envelope': {'reason': 'one round per lot', 'max_candidate_rounds': 1, 'rounds_per_batch': True},
+            'state': {'next_action': 'attach'}}), encoding='utf-8')
+        self.ok('init', wave, '--kind', 'wave', '--actor', OWNER, '--role', 'pilot', '--spec', spec)
+        self.write_step(self.program_path, [update('outcomes', 'id', 'O3', status='admitted',
+                                                   state_ref='waves/w1/wave.json')])
+        self.write_step(wave, [set_op('program_ref', '../../program.json')], '--transition', 'preparing')
+        self.write_step(wave, [set_op('state.consumed', {'brief': {'version': 'v1', 'sha256': sha(BRIEF)}}),
+                               append('reviews', review('brief', sha(BRIEF)))])
+        result = self.write_step(wave, [set_op('state.launch_ready', True)], '--transition', 'ready')
+        self.assertIn('--transition launched', result['reminder'])
+        self.write_step(wave, [self.intent('author-A', 'A'), self.intent('author-B', 'B')], '--transition', 'launched')
+
+        for lot in 'AB':
+            self.receipt(wave, 'author-' + lot, 'author')
+
+        def freeze(seq, name, **lot):
+            return (set_op('artifacts.' + name, name),
+                    set_op('candidate', dict(seq=seq, ref=f'c{seq}', artifact=name, sha256=digests[name], **lot)))
+        for seq, lot in ((1, 'A'), (2, 'B')):  # B is frozen while the review of A still runs
+            result = self.returned(wave, 'author-' + lot, *freeze(seq, 'manifest-' + lot, batch=lot),
+                                   self.intent('review-' + lot, 'reviewer-' + lot))
+            for asked in ('rc_footprint.py', 'review-brief.md', 'only the full control runs'):
+                self.assertIn(asked, result['reminder'])
+            self.receipt(wave, 'review-' + lot, 'reviewer')
+        for seq, lot in ((1, 'A'), (2, 'B')):
+            name = 'manifest-' + lot
+            self.returned(wave, 'review-' + lot, append('reviews', dict(review(name, digests[name], seq), batch=lot)),
+                          append('decisions', f'lot {lot} read'))
+        self.write_step(wave, [*freeze(3, 'manifest'), self.intent('review-all', 'reviewer-all')])
+        self.receipt(wave, 'review-all', 'reviewer')
+        self.returned(wave, 'review-all', append('reviews', review('manifest', digests['manifest'], 3)))
+        result = self.write_step(wave, [append('decisions', 'deferred checks replayed')], '--transition', 'completed')
+        self.assertIn('last_milestone', result['reminder'])
+        self.write_step(self.program_path, [
+            update('outcomes', 'id', 'O3', status='accepted'), set_op('status', 'completed'),
+            set_op('status_reason', 'O3 accepted'),
+            set_op('last_milestone', {'at': 'synthetic-time', 'ref': 'note.md', 'summary': 'global review 1/3, gardening 0/3'})])
+        self.check(self.program_path)
+        self.check(wave)
+        self.assertEqual(self.mutating, 18)
+        self.final(wave, 'O3', seq=3, actors=5, reviews=4)
+
+
 class LaunchGuard(TransitionBase):
+    def test_a_plain_transition_shows_the_reminder_of_its_phase_only(self):
+        self.preparing()
+        self.accepted(self.wave_path, ops=[set_op('state.launch_ready', True)])
+        for phase, shown in (('ready', True), ('launched', False)):
+            result = self.ok('transition', self.wave_path, '--actor', OWNER, '--expect-revision',
+                             self.rev(self.wave_path), '--to', phase)
+            self.assertEqual('reminder' in result, shown)
+            for part in ('once state.launch_ready is true', 'only if this wave is authorized', 'a prepare wave stops here'):
+                self.assertIn(part, result.get('reminder', part))
+
+    def test_the_closing_reminder_prevails_over_the_one_of_a_candidate(self):
+        w = wave2()
+        w['actors'] = [dict(a, status='completed', evidence='report') for a in w['actors']]
+        w['artifacts']['manifest'] = 'candidate-9.json'
+        digest = hashlib.sha256(b'{}').hexdigest()
+        (self.wave_path.parent / 'candidate-9.json').write_bytes(b'{}')
+        self.write(self.wave_path, w)
+        new = {'seq': 9, 'ref': 'c9', 'artifact': 'manifest', 'sha256': digest}
+        result = self.accepted(self.wave_path, '--transition', 'completed',
+                               ops=[set_op('candidate', new), append('reviews', review('manifest', digest, 9))])
+        self.assertIn('last_milestone', result['reminder'])
+
     def test_a_context_change_in_the_grouped_write_resets_launch_ready(self):
         """Contract A.4: (6+7) with a launch-context change keeps the reset, and launched stays closed."""
         for label, change, field in (('artifacts', set_op('artifacts.extra', 'extra.txt'), 'artifacts'),

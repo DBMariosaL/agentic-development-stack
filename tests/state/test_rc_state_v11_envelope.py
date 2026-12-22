@@ -82,6 +82,101 @@ class EnvelopeBase(Base):
         self.assertEqual(self.snapshot(), before)
 
 
+class RoundsPerLot(EnvelopeBase):
+    """A bounded wave of lots A and B under envelope.rounds_per_batch: rounds count per lot named in batch."""
+
+    def lots(self, *rounds, limit=2):
+        """Rounds are the lots of the reviewed candidates 1, 2, ...; the last one is the current candidate."""
+        w = self.wave(limit, seq=len(rounds), done=(), rounds_per_batch=True)
+        w['socles'] = [dict(w['socles'][0], id=lot, depends_on=[], consumption_dependencies=[]) for lot in 'AB']
+        w['batches'] = [['A', 'B']]
+        w['reviews'] = [dict(review(seq), **({'batch': lot} if lot else {})) for seq, lot in enumerate(rounds, 1)]
+        if rounds[-1]:
+            w['candidate']['batch'] = rounds[-1]
+        self.write(self.wave_path, w)
+        return w
+
+    def freeze(self, seq, lot=None):
+        return set_op('candidate', dict(cand(seq), **({'batch': lot} if lot else {})))
+
+    def test_a_lot_at_its_limit_leaves_the_other_lot_and_the_whole_wave_open(self):
+        for lot, fragment in (('B', None), (None, None), ('A', '2 evaluated candidate rounds reach the limit 2')):
+            with self.subTest(lot=lot):
+                self.lots('A', 'A')
+                if fragment:
+                    self.refused_unchanged((fragment, 'counted for batch "A"'), self.freeze(3, lot))
+                else:
+                    self.accepted(self.freeze(3, lot))
+
+    def test_a_round_without_lot_counts_for_every_lot(self):
+        """Naming lots midway resets nothing, and an integrated round is charged to each lot."""
+        self.lots(None, None)
+        self.refused_unchanged('2 evaluated candidate rounds reach the limit 2', self.freeze(3, 'A'))
+        self.lots('A', None)
+        self.refused_unchanged('2 evaluated candidate rounds reach the limit 2', self.freeze(3, 'A'))
+        self.accepted(self.freeze(3, 'B'))
+
+    def test_an_evaluated_round_keeps_its_lot(self):
+        self.lots('A', 'B')
+        self.refused_unchanged('evaluated candidate_seq 1 cannot be removed',
+                               {'op': 'update', 'path': 'reviews', 'match': {'candidate_seq': 1}, 'value': {'batch': 'B'}})
+        self.refused_unchanged('evaluated candidate_seq 1, 2 cannot be removed', set_op('envelope.rounds_per_batch', False))
+
+    def test_a_candidate_belongs_to_one_lot(self):
+        """No review charges a round to another lot: not the current candidate's, not a recorded round's, and not the
+        candidate replaced by the same write."""
+        self.lots('A', 'B')
+        for seq, lot in ((2, {}), (2, {'batch': 'A'}), (1, {}), (1, {'batch': 'B'})):
+            with self.subTest(seq=seq, lot=lot):
+                self.refused_unchanged('a candidate_seq belongs to one batch only',
+                                       append('reviews', dict(review(seq, reference='second.md'), **lot)))
+        w = self.lots('A', limit=1)
+        w['reviews'] = []  # candidate 1 of A, whose review comes back with the freeze of the next one
+        self.write(self.wave_path, w)
+        self.refused_unchanged('a candidate_seq belongs to one batch only',
+                               append('reviews', dict(review(1), batch='B')), self.freeze(2, 'A'))
+        self.refused_unchanged('1 evaluated candidate rounds reach the limit 1',
+                               append('reviews', dict(review(1), batch='A')), self.freeze(2, 'A'))
+        self.accepted(append('reviews', dict(review(1), batch='A')), self.freeze(2, 'B'))
+
+    def test_a_pending_review_binds_its_candidate_to_a_lot_without_counting(self):
+        """The pending review of a replaced candidate is the trace of its lot: it cannot come back done under another."""
+        w = self.lots('A', 'B', limit=1)
+        w['reviews'] = [dict(review(1), batch='A', status='pending', disposition=None, reference=None)]
+        self.write(self.wave_path, w)
+        done = {'op': 'update', 'path': 'reviews', 'match': {'candidate_seq': 1}}
+        fields = {k: review(1)[k] for k in ('status', 'disposition', 'reference')}
+        for change in (dict(done, value=dict(fields, batch='B')), append('reviews', dict(review(1), batch='B'))):
+            self.refused_unchanged('a candidate_seq belongs to one batch only', change, self.freeze(3, 'A'))
+        self.refused_unchanged('1 evaluated candidate rounds reach the limit 1', dict(done, value=fields), self.freeze(3, 'A'))
+        self.accepted(self.freeze(3, 'A'))  # a pending review is no evaluated round
+
+    def test_without_the_option_a_batch_key_keeps_no_meaning(self):
+        """States written before the option: a free batch key neither counts per lot nor blocks the wave."""
+        w = self.wave(2, seq=1, done=(1,))
+        w['candidate']['batch'] = 'A'
+        w['reviews'].append(dict(review(None), batch=1))
+        self.write(self.wave_path, w)
+        self.assertEqual(self.ok('check', self.wave_path)['errors'], [])
+        self.accepted(append('decisions', 'the wave goes on'))
+        self.accepted(self.freeze(2, 'free text'), append('reviews', review(2)))
+        self.refused_unchanged('2 evaluated candidate rounds reach the limit 2', self.freeze(3, 'B'))
+
+    def test_an_unknown_lot_is_refused(self):
+        for lot in ('C', ['A'], 1):
+            with self.subTest(lot=lot):
+                self.lots('A', 'B')
+                self.refused_unchanged('expected null (whole wave) or a socle id (A, B)',
+                                       set_op('candidate', dict(cand(3), batch=lot)))
+        for name in ('1', '1 (not a string)'):  # a number never stands for a socle, whatever the socle is called
+            with self.subTest(socle=name):
+                w = self.lots('A')
+                w['socles'][1]['id'], w['batches'] = name, [['A', name]]
+                self.write(self.wave_path, w)
+                self.refused_unchanged('1 (not a string)', set_op('candidate', dict(cand(2), batch=1)))
+                self.accepted(self.freeze(2, name))
+
+
 class Probes(EnvelopeBase):
     def test_probe1_a_reason_that_speaks_of_three_rounds_bounds_nothing(self):
         """Rule A1: without max_candidate_rounds the envelope stays free and unlimited; reason is never parsed."""
@@ -153,7 +248,8 @@ class Bypasses(EnvelopeBase):
         w = self.wave(limit=3, done=(1, 2))
         w['reviews'] += [review(1, reference='again-1.md'), review(2, reference='again-2.md')]
         self.write(self.wave_path, w)
-        self.assertEqual(rc._evaluated_seqs(w['reviews']), {1, 2})
+        self.assertEqual(rc._evaluated_rounds(w),
+                         {(1, None), (2, None)})
         self.assertEqual(self.accepted(freeze(4))['candidate']['seq'], 4)
 
     def test_f_a_documentary_review_and_an_undisposed_one_count_for_nothing(self):
@@ -161,10 +257,12 @@ class Bypasses(EnvelopeBase):
         w = self.wave(limit=3, done=(1, 2))
         w['reviews'] += [review(None), review(3, status='pending')]
         self.write(self.wave_path, w)
-        self.assertEqual(rc._evaluated_seqs(w['reviews'] + [dict(review(1), candidate_seq=True)]), {1, 2})
-        self.assertEqual(rc._evaluated_seqs([dict(review(1), candidate_seq=True),
-                                             dict(review(1), candidate_seq=False)]), set())
-        self.assertEqual(rc._evaluated_seqs(w['reviews']), {1, 2})
+        self.assertEqual(rc._evaluated_rounds({'reviews': w['reviews'] + [dict(review(1), candidate_seq=True)]}),
+                         {(1, None), (2, None)})
+        self.assertEqual(rc._evaluated_rounds({'reviews': [dict(review(1), candidate_seq=True),
+                                               dict(review(1), candidate_seq=False)]}), set())
+        self.assertEqual(rc._evaluated_rounds(w),
+                         {(1, None), (2, None)})
         self.assertEqual(self.accepted(freeze(4))['candidate']['seq'], 4)
 
     def test_g_skipped_seqs_count_the_evaluated_freezes_not_the_numbers(self):

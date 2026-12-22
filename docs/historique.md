@@ -4,6 +4,18 @@ Cette page reprend ce que le README portait jusqu'au 3 décembre 2026 : l'histoi
 
 ## Versions
 
+### v11.1 « premiers retours réels » (22 décembre 2026)
+
+La refonte web et Android d'un projet réel a servi de premier essai à la v11 : quatre pilotes successifs, 79 agents délégués et onze vagues acceptées. Elle a montré que les agents de surveillance avaient disparu et que les états restaient légers, mais que chaque agent coûtait autant d'écritures qu'avant. La v11.1 corrige cinq points :
+
+- **Lecture au démarrage.** Les quatre pilotes ouvraient `engine.md` dès le départ, pour l'ordre des étapes ou le relais. Ces deux sujets ont maintenant leur fiche, `wave-course.md` et `pilot-relay.md`. `engine.md` ne se lit plus que sur un refus inexpliqué, une opération incertaine, une adoption ou une migration.
+- **Borne de relecture par lot.** L'option `envelope.rounds_per_batch` compte les tours par lot, nommé dans `batch` sur le candidat et ses revues. Un tour sans lot compte pour tous. Sans l'option, rien ne change.
+- **Écritures groupées.** `wave-course.md` donne une seule écriture par étape, intentions de lancement comprises. Il remplace `write-transition.md`.
+- **Contrôles différés.** Un essai que seul le contrôle général joue est rejoué dans la vague qui touche ses fichiers.
+- **Règles oubliées.** Mesure d'empreinte, brief de revue, revue globale et jardinage sont rattachés à la clôture. `rc_state.py` les rappelle par une ligne `reminder` au moment utile, sans rien refuser.
+
+Aucun agent réel n'a encore travaillé avec la v11.1. Mesures et limites : [qualification](qualification.md#premiers-retours-réels-et-v111-22-décembre-2026).
+
 ### v11 « simplification et performances » (19 décembre 2026)
 
 La **v11 « simplification et performances »**, candidate du 19 décembre 2026 sur une branche locale, allège ce que le pilote lit et écrit sans retirer de garde-fou :

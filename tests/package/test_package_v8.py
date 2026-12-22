@@ -130,7 +130,9 @@ class PackageTests(Base):
             'coordinate-development/references/review-brief.md': 562,
             'coordinate-development/references/test-review-brief.md': 502,
             'coordinate-development/references/garden.md': 983,
-            'coordinate-development/references/engine.md': 3550,
+            'coordinate-development/references/engine.md': 3250,
+            'coordinate-development/references/wave-course.md': 780,
+            'coordinate-development/references/pilot-relay.md': 390,
         }.items():
             with self.subTest(name=name):
                 text = (PACKAGE / ('rc-' + name)).read_text(encoding='utf-8')
@@ -143,7 +145,8 @@ class PackageTests(Base):
         for path, required in {
             start / 'decisions.md': ('sans nouveau GO', 'strict', 'Alpha', 'révocations'),
             start / 'mandate-template.md': ('Alpha', 'Conditionnelles', 'Réservées', 'accords sourcés'),
-            refs / 'engine.md': ('droits sourcés et révoqués', 'profil', 'constats, tours'),
+            refs / 'pilot-relay.md': ('droits sourcés et révoqués', 'profil', 'constats, tours', 'wave-course.md'),
+            refs / 'wave-course.md': ('rc_footprint.py', 'review-brief.md', 'garden.md#cycles', 'Contrôles différés'),
             # Rapport de revue, acceptation et convergence : annexe lue dès qu'un candidat est à accepter.
             refs / 'acceptance.md': ('ID stable', 'historique par `candidate.seq`', 'régression', 'profil',
                                      'review-brief.md#constats', 'Après deux tours', 'approche abandonnée'),
@@ -175,7 +178,9 @@ class PackageTests(Base):
         self.assertLessEqual(sum(words[name] for name in check.READING), check.READING_BUDGET)
         self.assertLessEqual(words['references/host-t3.md'], check.T3_READING_BUDGET)
         refs = skill / 'references'
-        for source, targets in {'operating-loop.md': ('acceptance.md', 'wave-guarantees.md', 'interruptions.md'),
+        for source, targets in {'../SKILL.md': ('references/wave-course.md', 'references/pilot-relay.md'),
+                                'operating-loop.md': ('acceptance.md', 'wave-guarantees.md', 'interruptions.md',
+                                                      'wave-course.md#clore', 'pilot-relay.md'),
                                 'program-contract.md': ('acceptance.md#rapport-de-revue',),
                                 'host-t3.md': ('launch-guard.md', 'host-t3-situations.md',
                                                'host-t3-situations.md#fils-et-copies')}.items():
@@ -183,7 +188,7 @@ class PackageTests(Base):
             for target in targets:
                 with self.subTest(source=source, target=target):
                     self.assertIn(f']({target})', text)
-                    self.assertTrue((refs / target.partition('#')[0]).is_file())
+                    self.assertTrue(((refs / source).parent / target.partition('#')[0]).is_file())
         self.assertIn('Pas de sondage d\'un délégué actif', (refs / 'host-t3.md').read_text(encoding='utf-8'))
 
     def test_moved_copy_validates_without_profile(self):

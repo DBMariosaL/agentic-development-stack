@@ -1,5 +1,22 @@
 # Qualification
 
+## Premiers retours réels et v11.1 (22 décembre 2026)
+
+**Observation de la v11.** Un seul programme réel, sans groupe témoin. Les comparaisons avec les programmes précédents sont donc descriptives : les travaux et les modèles diffèrent.
+
+- Agents qui ne font que surveiller : 0 sur 79, contre 124 sur 245 dans un programme précédent.
+- Plus gros `wave.json` : 43 Ko, contre 474 Ko.
+- Écritures d'état par agent inscrit : 6,7, contre 6,7 et 7,1 dans deux programmes précédents.
+- Lecture réelle au démarrage : environ 6 930 mots, car les quatre pilotes ont ajouté `engine.md` aux 3 382 mots obligatoires.
+- `write --transition` : 4 écritures. La borne de tours a bloqué deux vagues à tort, puis les pilotes l'ont relevée d'avance.
+- Un essai périmé dès la septième vague n'a échoué qu'au contrôle général, après la onzième.
+
+**Ce que la v11.1 change, hors ligne.** Un pilote lit 3 389 mots obligatoires, puis 764 pour le déroulé et 389 pour un relais, soit 4 153 ou 4 542 mots, contre environ 6 930 observés. Un test joue le déroulé de `wave-course.md` sur une vague de deux lots et cinq acteurs, avec reçus de lancement, un tour par lot et un candidat intégré : 18 écritures après la création, dont cinq pour les reçus. Une première version de ce test en comptait 13 parce qu'elle sautait les reçus ; les deux relectures l'ont relevé. Sur le journal du programme observé, 116 des 512 écritures de vague (23 %) suivaient de moins de 90 secondes une écriture qui aurait pu les porter. C'est une estimation du gain possible, pas un gain mesuré.
+
+**Tours par lot.** Le compte par lot n'existe que si l'enveloppe porte `rounds_per_batch: true`. Sans cette clé, une vague v11 garde exactement son compte par vague, même si elle porte déjà un champ `batch`. Un numéro de candidat n'appartient qu'à un lot, y compris quand sa revue est encore en attente. Cela ferme deux contournements trouvés en relecture : une revue terminée, puis une revue en attente, attribuées au mauvais lot.
+
+**Limites.** Aucun essai avec des agents réels. Les rappels `reminder` n'imposent rien : un pilote peut encore séparer ses écritures ou oublier un contrôle. Une revue `done` inscrite sans lot compte pour tous les lots et ne se corrige plus. Pour un candidat remplacé dont l'état ne garde aucune revue, même en attente, le moteur croit le lot que la revue suivante déclare. Un moteur v11 qui relit un état v11.1 ignore les lots et compte toute la vague.
+
 ## Simplification et performances v11 (19 décembre 2026)
 
 **Statut.** La v11 est une candidate qualifiée hors ligne sur une branche locale dédiée : `main` est intacte, rien n'est installé dans les profils actifs et aucun essai avec des agents réels n'a eu lieu en v11. La double revue stricte de l'étape `R4` (candidat `r4-perf@v2`, commit `69beb854`) a convergé sans bloquant ouvert. Elle réunit deux réviseurs indépendants de familles distinctes : le réviseur Neon partage la famille du pilote, auteur du delta `v1 -> v2` ; le réviseur Astra assure l'indépendance de famille face au pilote comme face aux champions. La revue finale de l'étape `R5` n'est pas exécutée à cette date.
@@ -102,7 +119,7 @@ Un retour de terrain reçu le 2 décembre décrit, selon son auteur, un chantier
 Auteur : la racine (Claude Fable 5.2). Revue : un réviseur GPT-6.2 Astra (effort `high`) sur l'arbre de travail posé sur `258f9f2`, en lecture seule, avec sondes exécutées dans une copie. Il confirme le cas visé (refus, passage, refus après résolution) et rend huit constats bloquants et trois non bloquants, tous repris par la racine. Ce que la racine a alors corrigé, le second tour montrant plus bas que trois de ces corrections étaient incomplètes :
 
 - le garde refusait sur une vague admise illisible ou absente, sortait en erreur sur un champ du registre de type inattendu, et confondait un identifiant vide avec un identifiant absent : une lecture impossible mène au silence, et la présence d'un identifiant se juge sur sa valeur non nulle ;
-- il refusait le [relais de pilote](../package/rc-coordinate-development/references/engine.md#relais-de-pilote), que le moteur fait inscrire dans `last_milestone` d'un index sans vague active. Décision de la racine : ce relais passe, quand `last_milestone` porte « relais en cours » et, si l'appel en fournit un, son identifiant ;
+- il refusait le [relais de pilote](../package/rc-coordinate-development/references/pilot-relay.md#remettre), que le moteur fait inscrire dans `last_milestone` d'un index sans vague active. Décision de la racine : ce relais passe, quand `last_milestone` porte « relais en cours » et, si l'appel en fournit un, son identifiant ;
 - le filtre d'installation ne nommait que `mcp__t3-code__delegate_task` alors que le script accepte tout nom fini par `__delegate_task` : le filtre publié est élargi à `mcp__.*__delegate_task` ;
 - il refusait aussi les programmes en attente (`waiting_human`, `waiting_quota`, `waiting_runtime`) : il se limite au statut `active` ;
 - le guide d'utilisation répétait l'installation, promettait plus que le garde ne tient et présentait trois habitudes comme ce qui aurait évité l'incident : il renvoie à l'annexe, borne ses affirmations et parle de conseils ; le README est borné de même ;

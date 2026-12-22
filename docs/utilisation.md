@@ -52,7 +52,7 @@ Le [barème de revue](../package/rc-coordinate-development/references/review-bri
 
 Après deux retours sur le même problème, le pilote doit changer d’approche avant de recommencer. Avant d’ajouter des tests, l’auteur vérifie ce que les tests existants demandent réellement. Un bouton peut rester bloqué alors que tous les tests passent si l’un d’eux exige ce blocage à tort.
 
-Une vague peut déclarer une borne facultative `envelope.max_candidate_rounds` sur les tours de revue candidat distincts déjà évalués, c’est-à-dire les candidats portant une revue `done` ; le moteur refuse tout gel au-delà, sauf dérogation préalable inscrivant conjointement une entrée dans `envelope.overrides` et sa ligne canonique `envelope-override:` dans `decisions`.
+Une vague peut déclarer une borne facultative `envelope.max_candidate_rounds` sur les tours de revue candidat distincts déjà évalués, c’est-à-dire les candidats portant une revue `done`. Avec `rounds_per_batch: true` dans la même enveloppe, les tours se comptent par lot, que le candidat et ses revues nomment dans `batch` ; sinon ils se comptent sur toute la vague. Le moteur refuse tout gel au-delà, sauf dérogation préalable inscrivant conjointement une entrée dans `envelope.overrides` et sa ligne canonique `envelope-override:` dans `decisions`.
 
 ## Écrire le mandat à la main
 

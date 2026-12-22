@@ -141,6 +141,8 @@ Les essais des configurations précédentes comprennent un projet réel de cinq 
 
 La v11 « simplification et performances », du 19 décembre 2026, ramène la lecture obligatoire du pilote de 4 893 à 3 382 mots, sous le plafond ferme de 3 400 ; l'objectif initial de 2 532 mots est acté non atteint, faute de pouvoir retirer davantage sans perdre une consigne nécessaire avant effet. Le moteur gagne `op: remove`, `write --transition`, une borne facultative `envelope.max_candidate_rounds` et des avertissements non bloquants `size_warnings` ; `participating_journals()` est optimisée et `tools/check.py` accepte `--jobs` pour lancer ses étapes de test en parallèle. L'ensemble est qualifié hors ligne sur une branche locale, par le banc comparatif et les doubles revues strictes de l'étape `R4`. La revue finale de l'étape `R5`, les essais en situation avec des agents réels et l'installation dans les profils actifs sont des étapes distinctes, non exécutées.
 
+La v11 a ensuite conduit une refonte réelle de onze vagues avec quatre pilotes. La v11.1, du 22 décembre 2026, en corrige les défauts constatés : manuel du moteur ouvert trop tôt, relectures comptées par vague au lieu du lot, écritures séparées sans besoin, essais joués trop tard et règles de clôture oubliées. Elle est vérifiée hors ligne et n'a encore servi à aucun agent réel.
+
 La [qualification](docs/qualification.md) dit ce qui a été essayé, avec quoi et dans quelles limites. L'[historique](docs/historique.md) garde l'histoire des versions, les configurations de modèles essayées et l'organisation du dépôt.
 
 ## Vérifier le dépôt

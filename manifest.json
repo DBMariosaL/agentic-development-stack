@@ -310,8 +310,8 @@
     },
     {
       "path": "rc-coordinate-development/SKILL.md",
-      "sha256": "650fd3c85f255a20d10b8f24e4c1d8c9ca9ff8bfcbfd44fed12d0d21119975ac",
-      "bytes": 3700
+      "sha256": "6d4e097089e1e36b032726eff2d059e44f01ad8280693572dce94a1aa74aa268",
+      "bytes": 3739
     },
     {
       "path": "rc-coordinate-development/agents/openai.yaml",
@@ -320,13 +320,13 @@
     },
     {
       "path": "rc-coordinate-development/references/acceptance.md",
-      "sha256": "99504e84eec9bc5aa8f2eaf4d72cb68392fb1eaf1f79b5e29fc37006f1833eb7",
-      "bytes": 4628
+      "sha256": "d3917c909467297f3b7463ca7b92f1afaebede622ee1ad4ec7d6d64340c74839",
+      "bytes": 4636
     },
     {
       "path": "rc-coordinate-development/references/engine.md",
-      "sha256": "59e8da71643821352fb47386667bd6e07f6f4ba338dc55b02064ecdd01ff0a0c",
-      "bytes": 24598
+      "sha256": "eba1afc1b97b4abbf352cd443560b481703e8296d5009b068df96187e7994f91",
+      "bytes": 22453
     },
     {
       "path": "rc-coordinate-development/references/evidence.md",
@@ -340,8 +340,8 @@
     },
     {
       "path": "rc-coordinate-development/references/host-t3-situations.md",
-      "sha256": "1d3251f60c348ab0f14f47886d13b8f1000d7746f9f80529549a058c1c2d80c0",
-      "bytes": 2843
+      "sha256": "dfe55ff523786355a938e032a6a28d68756d8f77680e607d58c1275901a7f282",
+      "bytes": 2831
     },
     {
       "path": "rc-coordinate-development/references/host-t3.md",
@@ -350,18 +350,23 @@
     },
     {
       "path": "rc-coordinate-development/references/interruptions.md",
-      "sha256": "80537f61ab5640566dc4c37012e0756b6b7617bb95b1e96ce9a3f93a086fdc5a",
-      "bytes": 1745
+      "sha256": "37a5aa398e29a5f59d6c66b08151740644395c1b5cf7facb911619f7490f6b6c",
+      "bytes": 1762
     },
     {
       "path": "rc-coordinate-development/references/launch-guard.md",
-      "sha256": "ab113a71d494979a95fbd9e832bdec0899a40a514af49f7195398abe0252a420",
-      "bytes": 3873
+      "sha256": "14702f3aee088aadaceb3e29b75e04645261f888bbc88257061fd46f2414deaf",
+      "bytes": 3870
     },
     {
       "path": "rc-coordinate-development/references/operating-loop.md",
-      "sha256": "8b1abd4a95ca8c73b05c4cd3f5c88795b33088c66349e08a3c274a9bcc2cf5a4",
-      "bytes": 9699
+      "sha256": "4736aa4979c72116ddc7d1b3bc1ebb0df070b5a68340f08b372931f12e9711fc",
+      "bytes": 9758
+    },
+    {
+      "path": "rc-coordinate-development/references/pilot-relay.md",
+      "sha256": "86f577f4dc5e1aee6ce58f4956cdd1a2f4fa6e0ce7af474bc17e9b340dad3e3f",
+      "bytes": 2646
     },
     {
       "path": "rc-coordinate-development/references/program-contract.md",
@@ -375,13 +380,13 @@
     },
     {
       "path": "rc-coordinate-development/references/separate-relay.md",
-      "sha256": "fe65e1e9e554b1e18bf03ee80fe91f779525b02ebf9216779e3930a5019f0fee",
-      "bytes": 2589
+      "sha256": "d491465dd504fa70aed358879a9f88581586be94f1e472fc74aa63cbb6cbc57f",
+      "bytes": 2593
     },
     {
       "path": "rc-coordinate-development/references/state-options.md",
-      "sha256": "36bbfe80d96c9ee6ee863fbc4d6c1f52d5124f5956ae6fa841855ba5b04a42cd",
-      "bytes": 2379
+      "sha256": "f86bc812a276d5b8f9d741c7e8afada27e07cdcdbd7d451a2ce2783cb9d1364d",
+      "bytes": 3051
     },
     {
       "path": "rc-coordinate-development/references/test-review-brief.md",
@@ -389,14 +394,14 @@
       "bytes": 2373
     },
     {
+      "path": "rc-coordinate-development/references/wave-course.md",
+      "sha256": "3fb7139a88a7a7e0cd81c72b17ddea4e6f1f7db4d674ad6fcdeb924748aa6a92",
+      "bytes": 5224
+    },
+    {
       "path": "rc-coordinate-development/references/wave-guarantees.md",
       "sha256": "b1ecc25c652be7f22bb2fdd6391f299a6eb3ef1b3ff4def86eb39311a04c15b8",
       "bytes": 1198
-    },
-    {
-      "path": "rc-coordinate-development/references/write-transition.md",
-      "sha256": "39ae687a1b9076153f0d6a5873281cb46aa37498c5c0fc3051acdb32f0610d02",
-      "bytes": 1028
     },
     {
       "path": "rc-coordinate-development/scripts/check_wave.py",
@@ -415,13 +420,13 @@
     },
     {
       "path": "rc-coordinate-development/scripts/rc_launch_guard.py",
-      "sha256": "3b3ecbce8c139436a59e08273c93ca442257864b219281f18cd87c5a5f334500",
-      "bytes": 4597
+      "sha256": "889159a0428d251093331e6b20710259fd3e26e38548788fd50a10f9dc501c11",
+      "bytes": 4602
     },
     {
       "path": "rc-coordinate-development/scripts/rc_state.py",
-      "sha256": "a11e7f6e6b7fe896fd222ce11124eeec8983d716d4cbf699444f9c69c3a0055a",
-      "bytes": 178725
+      "sha256": "ce59d4de1c263935fda20ab72583f8b0b914f5ec224b6eb33d349229d1897555",
+      "bytes": 182741
     },
     {
       "path": "rc-council/SKILL.md",
@@ -509,5 +514,5 @@
       "bytes": 5663
     }
   ],
-  "digest": "763d4c1d82f12882d7d35346fad6db9f25e78a4909a6d2f5c81c6849bcd4297e"
+  "digest": "9dabdb1c82f8faf26c4e5809693e311d1a10feffbcb0886ed40331673a9c9730"
 }

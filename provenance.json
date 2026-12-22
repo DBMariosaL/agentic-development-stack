@@ -80,8 +80,8 @@
       "source_group": "launch-guard-and-start-project-20261202",
       "source": "package/rc-coordinate-development/SKILL.md at 33d8a32eb0a1f3bf90c17de1af4064a64697a76b",
       "source_sha256": "c6b0f02c7863ed84450d50dee4c15a3eca1a905690d0d10a82839c93776efbd1",
-      "sha256": "650fd3c85f255a20d10b8f24e4c1d8c9ca9ff8bfcbfd44fed12d0d21119975ac",
-      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "6d4e097089e1e36b032726eff2d059e44f01ad8280693572dce94a1aa74aa268",
+      "adaptation": "launch guard and rc-start-project edits of 2026-12-02; progressive reading in pilot and delegated missions (2026-12-12); project-specific launch guard interview and verified pilot handoff (2026-12-12); RC handover, guard and candidate checks (2026-12-12); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "package/rc-coordinate-development/SKILL.md",
         "source_group": "rc-stack-v10-20261116",
@@ -97,7 +97,8 @@
           "sha256": "4a0f29578d45965f812896c59aedc7604f747d9002a1f49327fe5443bbe3da7b",
           "adaptation": "generic wording, documentation or v9.1.1 update regression coverage; no engine behaviour change"
         }
-      }
+      },
+      "bytes": 3739
     },
     {
       "path": "package/rc-coordinate-development/agents/openai.yaml",
@@ -120,9 +121,9 @@
       "source_group": "v11-simplification-r3",
       "source": "package/rc-coordinate-development/references/operating-loop.md at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "fd2e19076c8351117997233222bfe5600b5726f347335d8a14ce2ba0d53cc5a0",
-      "sha256": "8b1abd4a95ca8c73b05c4cd3f5c88795b33088c66349e08a3c274a9bcc2cf5a4",
-      "bytes": 9699,
-      "adaptation": "R3-4: acceptance, reviews and convergence, destructive targets, migrations, promotion and interruptions triggered blocks moved to annexes, startup reading lowered (2026-12-19); R3-5 v2: trigger acceptance.md from coupled-input scoping (A1-02) (2026-12-19)",
+      "sha256": "4736aa4979c72116ddc7d1b3bc1ebb0df070b5a68340f08b372931f12e9711fc",
+      "bytes": 9758,
+      "adaptation": "R3-4: acceptance, reviews and convergence, destructive targets, migrations, promotion and interruptions triggered blocks moved to annexes, startup reading lowered (2026-12-19); R3-5 v2: trigger acceptance.md from coupled-input scoping (A1-02) (2026-12-19); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/operating-loop.md",
         "source_group": "rc-stack-v10-20261116",
@@ -178,8 +179,8 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "package/rc-coordinate-development/references/separate-relay.md (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "a693ba904bad40e3c9ab762e22bbf0e34cc93ec312fce1ebf3ae79118e3c0c92",
-      "sha256": "fe65e1e9e554b1e18bf03ee80fe91f779525b02ebf9216779e3930a5019f0fee",
-      "adaptation": "v10 edit; RC handover, guard and candidate checks (2026-12-12)",
+      "sha256": "d491465dd504fa70aed358879a9f88581586be94f1e472fc74aa63cbb6cbc57f",
+      "adaptation": "v10 edit; RC handover, guard and candidate checks (2026-12-12); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/separate-relay.md",
         "source_group": "developpement-stack-autonome-20261104",
@@ -187,7 +188,8 @@
         "source_sha256": "a693ba904bad40e3c9ab762e22bbf0e34cc93ec312fce1ebf3ae79118e3c0c92",
         "sha256": "a693ba904bad40e3c9ab762e22bbf0e34cc93ec312fce1ebf3ae79118e3c0c92",
         "adaptation": "byte-identical"
-      }
+      },
+      "bytes": 2593
     },
     {
       "path": "package/rc-coordinate-development/scripts/check_wave.py",
@@ -210,9 +212,9 @@
       "source_group": "v11-simplification-r4",
       "source": "package/rc-coordinate-development/scripts/rc_state.py at 7c96be063f8070eb35832ca790a943986cca2112",
       "source_sha256": "e4aa9cc4f623209d6bcd53b23693117f0a4a53b9c16646b859db6cadac238be4",
-      "sha256": "a11e7f6e6b7fe896fd222ce11124eeec8983d716d4cbf699444f9c69c3a0055a",
-      "bytes": 178725,
-      "adaptation": "R4-2: participating_journals computes wave_identity once per journal holding a prepare and resolves each listed reference once per call, same journals and same order of diagnostics; _invalid_op shared by apply_ops and _refuse_transition_paths (A1-07); write --next-action help says if nonempty (A2-02) (2026-12-19)",
+      "sha256": "ce59d4de1c263935fda20ab72583f8b0b914f5ec224b6eb33d349229d1897555",
+      "bytes": 182741,
+      "adaptation": "R4-2: participating_journals computes wave_identity once per journal holding a prepare and resolves each listed reference once per call, same journals and same order of diagnostics; _invalid_op shared by apply_ops and _refuse_transition_paths (A1-07); write --next-action help says if nonempty (A2-02) (2026-12-19); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "package/rc-coordinate-development/scripts/rc_state.py",
         "source_group": "v11-simplification-r3",
@@ -315,9 +317,9 @@
       "source_group": "v11-simplification-r4",
       "source": "manifest.json at 7c96be063f8070eb35832ca790a943986cca2112",
       "source_sha256": "d3f11744288348760589f9a765e1b7d0c8e56d5c88f9a675451629067b37e727",
-      "sha256": "c8c58b20aac4153c47780f126ffd1340297d85c1637237cf97c7d3ad59c5012a",
-      "bytes": 17850,
-      "adaptation": "R4-2: regenerate manifest for rc_state.py (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
+      "sha256": "81158298d43571e9420c4ae0aaf9079c8bad84bd6f64844c5c09ecd202dff8e0",
+      "bytes": 18031,
+      "adaptation": "R4-2: regenerate manifest for rc_state.py (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "v11-simplification-r3",
@@ -710,9 +712,9 @@
       "source_group": "v11-simplification-r4",
       "source": "tools/check.py at 7c96be063f8070eb35832ca790a943986cca2112",
       "source_sha256": "873d39a09dabfffe0f816874af74791ac6c58abfec3e53462a61f8ea687cd098",
-      "sha256": "2525f39e58756f0124a03ed6a875d4112b71ed733351e779cba094180b8349f5",
+      "sha256": "954280016a1a2701753f4a47d631d557059b5dc4f799c2c74eae9029ff26a434",
       "bytes": 29646,
-      "adaptation": "R4-2: EXPECTED state 330 -> 338 for tests/state/test_rc_state_v11_perf.py (2026-12-19); R4-3: --jobs (DEFAULT_JOBS 1), one TMPDIR/TMP/TEMP folder per step, runner errors recorded as failed steps, duration_sec, EXPECTED package 52 -> 57 (2026-12-19); R4-v2: fail step on missing log in normal paths (A1-01), clarify LPT_ORDER docstring (N1-02), trim redundant comments (A1-03); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
+      "adaptation": "R4-2: EXPECTED state 330 -> 338 for tests/state/test_rc_state_v11_perf.py (2026-12-19); R4-3: --jobs (DEFAULT_JOBS 1), one TMPDIR/TMP/TEMP folder per step, runner errors recorded as failed steps, duration_sec, EXPECTED package 52 -> 57 (2026-12-19); R4-v2: fail step on missing log in normal paths (A1-01), clarify LPT_ORDER docstring (N1-02), trim redundant comments (A1-03); Opus 5.6 prompting, compatibility and checks (2026-12-22); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "tools/check.py",
         "source_group": "v11-simplification-r3",
@@ -784,9 +786,9 @@
       "source_group": "v11-simplification-r5",
       "source": "tests/package/test_package_v8.py at 69beb854a56af3dbc30024231807804ebca56ae4",
       "source_sha256": "2228774bdc4db58866280886cd51a258dc53a87ecddd360a0e9f6bb09b517e75",
-      "sha256": "76dc2b3da8430ffaf0f2128dbbcead9d8217d1190ba81138972c607b1fecf9b5",
-      "bytes": 81659,
-      "adaptation": "R5-1: N2-01 follow-up, log path and stdout assertions in CheckJobsTests.test_jobs_errors 4f, docstring per case (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
+      "sha256": "9a98a33d406905750975294ccf4df20484ad88cf320f76bca70d7fd99bd92491",
+      "bytes": 82163,
+      "adaptation": "R5-1: N2-01 follow-up, log path and stdout assertions in CheckJobsTests.test_jobs_errors 4f, docstring per case (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "tests/package/test_package_v8.py",
         "source_group": "v11-simplification-r4",
@@ -1600,9 +1602,9 @@
       "source_group": "v11-simplification-r3",
       "source": "package/rc-coordinate-development/references/engine.md at 3a36ff5baf6af3024dce85a6ac157c17c84b3992",
       "source_sha256": "6348dd33d727e22179b6ee2ec434562f8946f051719241e71b67a795eb5e175e",
-      "sha256": "59e8da71643821352fb47386667bd6e07f6f4ba338dc55b02064ecdd01ff0a0c",
-      "bytes": 24598,
-      "adaptation": "R3-4: link to the annex of the write options added in R3-1 to R3-3 (2026-12-19); R3-5 v2: link write-transition.md and state-options.md separately (A1-04) (2026-12-19)",
+      "sha256": "eba1afc1b97b4abbf352cd443560b481703e8296d5009b068df96187e7994f91",
+      "bytes": 22453,
+      "adaptation": "R3-4: link to the annex of the write options added in R3-1 to R3-3 (2026-12-19); R3-5 v2: link write-transition.md and state-options.md separately (A1-04) (2026-12-19); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "package/rc-coordinate-development/references/engine.md",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -1985,9 +1987,9 @@
       "source_group": "v11-simplification-r5",
       "source": "README.md at 69beb854a56af3dbc30024231807804ebca56ae4",
       "source_sha256": "154aead049ef3f8d34b6e112f4a3511f0a8b1f2e6076b47104d6fd143e74a608",
-      "sha256": "38b09427974393a9f95bea46899acefd50b24222b0d4f8068830cbb54dcba7bb",
-      "bytes": 13728,
-      "adaptation": "R5-1: v11 simplification and performance status, measured tools/check.py --jobs durations on f69c33e4 (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
+      "sha256": "14b5d430f6108bf4d136b5858209855bb8671be18c3681370259cac13bd523e5",
+      "bytes": 14127,
+      "adaptation": "R5-1: v11 simplification and performance status, measured tools/check.py --jobs durations on f69c33e4 (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "README.md",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -2043,8 +2045,9 @@
       "source_group": "launch-guard-20261202",
       "source": "created for the launch guard",
       "source_sha256": null,
-      "sha256": "3b3ecbce8c139436a59e08273c93ca442257864b219281f18cd87c5a5f334500",
-      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12)"
+      "sha256": "889159a0428d251093331e6b20710259fd3e26e38548788fd50a10f9dc501c11",
+      "adaptation": "GPT-6.3 Astra pilot, Fable 5.2 review, GPT optimizer and Codex launch guard (2026-12-12); RC handover, guard and candidate checks (2026-12-12); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
+      "bytes": 4602
     },
     {
       "path": "tests/state/test_rc_launch_guard.py",
@@ -2110,9 +2113,9 @@
       "source_group": "v11-simplification-r5",
       "source": "docs/historique.md at 69beb854a56af3dbc30024231807804ebca56ae4",
       "source_sha256": "37ea0cb2a060ba65d2b7d584ad02ea86738c8e1281c271e5639e9a67b0137737",
-      "sha256": "81948a6d016c047e25ce11dc7ef46b184527cc5aee97162f976594e9496cf28a",
-      "bytes": 16241,
-      "adaptation": "R5-1: v11 block and version subheadings, eleven-skill and current-manifest wording, --jobs pointer, Gemini 4 Neon optimizer origin (2026-12-19)",
+      "sha256": "1cec37c5264b6bd5498a0e829f2b89d1c67012bdfab0def78a0ac35001d69c24",
+      "bytes": 17837,
+      "adaptation": "R5-1: v11 block and version subheadings, eleven-skill and current-manifest wording, --jobs pointer, Gemini 4 Neon optimizer origin (2026-12-19); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "docs/historique.md",
         "source_group": "readme-refonte-20261203",
@@ -2127,9 +2130,9 @@
       "source_group": "v11-simplification-r5",
       "source": "docs/utilisation.md at 69beb854a56af3dbc30024231807804ebca56ae4",
       "source_sha256": "f3c28830575e83ddb4d3f84681fdf1231059c414f6a4209c9331d7d458db5cfe",
-      "sha256": "0485dd73f458030df856495ee0277549bcbaf93d6ae0ab8fa3ea2ae0d7f639b4",
-      "bytes": 24727,
-      "adaptation": "R5-1: optional envelope.max_candidate_rounds bound and non-blocking size_warnings (2026-12-19)",
+      "sha256": "cbeca050d1fdaa55707cf0c4e4e1226f53e1b7c5e4a5223593959b2326b36cbc",
+      "bytes": 24907,
+      "adaptation": "R5-1: optional envelope.max_candidate_rounds bound and non-blocking size_warnings (2026-12-19); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "docs/utilisation.md",
         "source_group": "usage-guide-20261202",
@@ -2218,45 +2221,45 @@
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-4)",
       "source_sha256": null,
-      "sha256": "99504e84eec9bc5aa8f2eaf4d72cb68392fb1eaf1f79b5e29fc37006f1833eb7",
-      "bytes": 4628,
-      "adaptation": "new"
+      "sha256": "d3917c909467297f3b7463ca7b92f1afaebede622ee1ad4ec7d6d64340c74839",
+      "bytes": 4636,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
     },
     {
       "path": "package/rc-coordinate-development/references/host-t3-situations.md",
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-4)",
       "source_sha256": null,
-      "sha256": "1d3251f60c348ab0f14f47886d13b8f1000d7746f9f80529549a058c1c2d80c0",
-      "bytes": 2843,
-      "adaptation": "new"
+      "sha256": "dfe55ff523786355a938e032a6a28d68756d8f77680e607d58c1275901a7f282",
+      "bytes": 2831,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
     },
     {
       "path": "package/rc-coordinate-development/references/interruptions.md",
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-4)",
       "source_sha256": null,
-      "sha256": "80537f61ab5640566dc4c37012e0756b6b7617bb95b1e96ce9a3f93a086fdc5a",
-      "bytes": 1745,
-      "adaptation": "new"
+      "sha256": "37a5aa398e29a5f59d6c66b08151740644395c1b5cf7facb911619f7490f6b6c",
+      "bytes": 1762,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
     },
     {
       "path": "package/rc-coordinate-development/references/launch-guard.md",
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-4)",
       "source_sha256": null,
-      "sha256": "ab113a71d494979a95fbd9e832bdec0899a40a514af49f7195398abe0252a420",
-      "bytes": 3873,
-      "adaptation": "new"
+      "sha256": "14702f3aee088aadaceb3e29b75e04645261f888bbc88257061fd46f2414deaf",
+      "bytes": 3870,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
     },
     {
       "path": "package/rc-coordinate-development/references/state-options.md",
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-4)",
       "source_sha256": null,
-      "sha256": "36bbfe80d96c9ee6ee863fbc4d6c1f52d5124f5956ae6fa841855ba5b04a42cd",
-      "bytes": 2379,
-      "adaptation": "new"
+      "sha256": "f86bc812a276d5b8f9d741c7e8afada27e07cdcdbd7d451a2ce2783cb9d1364d",
+      "bytes": 3051,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
     },
     {
       "path": "package/rc-coordinate-development/references/wave-guarantees.md",
@@ -2289,18 +2292,18 @@
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-2)",
       "source_sha256": null,
-      "sha256": "c6a9f7e5807953abd80f92c2ff61c18751a4508fb3362c0d8a05e67ca6d4c325",
-      "bytes": 30076,
-      "adaptation": "new"
+      "sha256": "509a6daaf7eba04b851e6a5a48f225b4058da0a7396cf095a812dc270a03d089",
+      "bytes": 36121,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
     },
     {
       "path": "tests/state/test_rc_state_v11_transition.py",
       "source_group": "v11-simplification-r3",
       "source": "created for v11 (R3-3)",
       "source_sha256": null,
-      "sha256": "89e78e53ff3e39cfdcc831d252c79466dd1102fe8af763f87847ff6307403a31",
-      "bytes": 30009,
-      "adaptation": "new"
+      "sha256": "b931e167f35eea2823968744dfedc0a02c6aec547276c5c8a1a3b2a7863078dc",
+      "bytes": 36632,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
     },
     {
       "path": "tests/state/test_rc_state_v11_perf.py",
@@ -2381,9 +2384,9 @@
       "source_group": "v11-simplification-r5",
       "source": "docs/qualification.md at 69beb854a56af3dbc30024231807804ebca56ae4",
       "source_sha256": "2fdcb39201841b4d2dc6b1a7178279bf624ec8891bf3bb4beead77759d3cf64b",
-      "sha256": "59f33d74403db3f5ce29b729444a9cf2b2979934f497decff23446c42b952d3a",
-      "bytes": 93188,
-      "adaptation": "R5-1: v11 simplification and performance qualification section (2026-12-19)",
+      "sha256": "ad1b217b70c975a4e635e6398bfeba83d7ff73fa029b239d2dab0ee6caca0d91",
+      "bytes": 95684,
+      "adaptation": "R5-1: v11 simplification and performance qualification section (2026-12-19); v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)",
       "previous_record": {
         "path": "docs/qualification.md",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -2771,15 +2774,6 @@
       "adaptation": "new"
     },
     {
-      "path": "package/rc-coordinate-development/references/write-transition.md",
-      "source_group": "v11-simplification-r3",
-      "source": "created for v11 (R3-4)",
-      "source_sha256": null,
-      "sha256": "39ae687a1b9076153f0d6a5873281cb46aa37498c5c0fc3051acdb32f0610d02",
-      "bytes": 1028,
-      "adaptation": "new"
-    },
-    {
       "path": "package/claude-opus-prompt-optimizer/references/opus-5-6-configuration.md",
       "source_group": "opus-5-6-20261222",
       "source": "Written for this stack from Anthropic documentation linked in the guide",
@@ -2850,6 +2844,24 @@
       "sha256": "b606fd0a7c7f449d5ec7bda2b6dc4601f2753e97b6b6f1dcb0b7a7a2d82c8159",
       "bytes": 19508,
       "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/wave-course.md",
+      "source_group": "v11.1-first-real-program",
+      "source": "created for v11.1; absorbs write-transition.md and the phase table of engine.md",
+      "source_sha256": null,
+      "sha256": "3fb7139a88a7a7e0cd81c72b17ddea4e6f1f7db4d674ad6fcdeb924748aa6a92",
+      "bytes": 5224,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
+    },
+    {
+      "path": "package/rc-coordinate-development/references/pilot-relay.md",
+      "source_group": "v11.1-first-real-program",
+      "source": "moved from engine.md (Relais de pilote) at 5d8e75c, resume section added",
+      "source_sha256": null,
+      "sha256": "86f577f4dc5e1aee6ce58f4956cdd1a2f4fa6e0ce7af474bc17e9b340dad3e3f",
+      "bytes": 2646,
+      "adaptation": "new; v11.1: per-lot review rounds, grouped wave course, pilot relay sheet, step reminders, deferred checks (2026-12-22)"
     }
   ],
   "v9_reference": {

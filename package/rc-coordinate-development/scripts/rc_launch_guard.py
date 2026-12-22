@@ -64,7 +64,7 @@ def decide(event, program_path):
         return (f'RC launch guard: program {program_path} is active but no admitted wave is open. '
                 'Attach an admitted wave before launching an actor. Between waves only a recorded pilot '
                 'relay or global review via delegate_task with its exact clientRequestId is covered. '
-                'See engine.md. For work outside the program, tell the human.')
+                'See pilot-relay.md. For work outside the program, tell the human.')
 
     pending = [intent['correlation'] for _, wave in waves for intent in typed(wave['intents'], list)
                if intent['op'] == 'launch' and intent['status'] == 'pending']

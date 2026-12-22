@@ -7,7 +7,7 @@
 - `t3_thread_launch` reçoit `modelSelection` (`instanceId`, `model`, `options`). Vérifie la clé d'effort au catalogue du fournisseur (`reasoningEffort` chez Codex, `effort` chez Claude par exemple). Le brief seul ne règle pas l'effort.
 - Copie de travail séparée pour un enfant : `isolation: "worktree"` de `delegate_task` isole le dépôt du projet de ta session à partir du commit parent. Vérifie le projet et la base avant le lancement. Les modifications non commitées restent chez le parent.
 - Un réviseur d'un autre fournisseur peut se voir refuser Git sur une copie qu'il n'a pas créée : [moteur](engine.md#git).
-- Un fil de premier niveau (`t3_thread_launch`, `create_threads`) exige un mandat couvrant sa création dans le projet du dépôt produit. Un `cd` ne le rattache pas. Les enfants natifs ou délégués restent des délégations. Pour le [pilote successeur](engine.md#relais-de-pilote), conserve modèle et effort du pilote. Son `claim` solde le relais. Pour un [superviseur distinct](separate-relay.md), inscris l'intention dans la vague lancée, même en premier niveau.
+- Un fil de premier niveau (`t3_thread_launch`, `create_threads`) exige un mandat couvrant sa création dans le projet du dépôt produit. Un `cd` ne le rattache pas. Les enfants natifs ou délégués restent des délégations. Pour le [pilote successeur](pilot-relay.md), conserve modèle et effort du pilote. Son `claim` solde le relais. Pour un [superviseur distinct](separate-relay.md), inscris l'intention dans la vague lancée, même en premier niveau.
 
 ## Réveils et attentes
 

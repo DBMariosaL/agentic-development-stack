@@ -9,7 +9,9 @@ Pilote le programme et supervise ses vagues par défaut. Enchaîne les résultat
 
 Avant d'agir sur un état ou un acteur, lis [le contrat d'état](references/program-contract.md) et [la boucle de pilotage](references/operating-loop.md). Le reste se lit à son déclencheur ou sur renvoi :
 
-- [mécanique du moteur](references/engine.md) : ordre des phases d'une vague, refus de `rc_state.py` que son `error` n'explique pas, opération incertaine, relais à un pilote successeur, détail d'une reprise à froid (adoption de cette version et migration comprises) ;
+- [déroulé d'une vague](references/wave-course.md) : en ouvrir, lancer, livrer ou clore une ;
+- [relais](references/pilot-relay.md) : remettre ou reprendre le pilotage ;
+- [moteur](references/engine.md), jamais par précaution : refus que l'`error` n'explique pas, opération incertaine, adoption, migration ;
 - [jardinage](references/garden.md) : cycle de jardinage, test retiré, fusionné ou renommé, document ou commentaire ajouté à juger, artefact mauvais à corriger à la source ;
 - [hôte T3 Code](references/host-t3.md) : session dans T3 Code ;
 - [annexe relais](references/separate-relay.md) et `rc-prepare-supervisor` : superviseur séparé imposé.
