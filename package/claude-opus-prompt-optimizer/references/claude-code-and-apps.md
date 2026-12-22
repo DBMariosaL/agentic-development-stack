@@ -1,4 +1,19 @@
-# Opus 5.5 in Claude Code and Claude Apps
+# Opus 5.6 in Claude Code
+
+Use [Anthropic's playbook](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) as examples. Keep a working 5.5 prompt unless a change serves this task. Claude Code builds the requests itself. Leave API settings in the client.
+
+Check [version and model selection](https://code.claude.com/docs/en/model-config) in the target environment. As of 2026-12-22 Claude Code recommends 2.1.354 or later. The alias alone cannot certify the executed model. [Fast mode](https://code.claude.com/docs/en/fast-mode) can start sessions on 5.5 instead. Confirm the model before a comparison.
+
+Keep [personal instructions](https://code.claude.com/docs/en/memory) concise and specific. Actual permissions belong in the host. For [subagents](https://code.claude.com/docs/en/sub-agents), give the essential constraints explicitly because inherited context varies. Use these examples only where relevant.
+
+- **Routine edit.** Change the label and check the affected view. Keep required tests. Avoid repeating a passing check under identical conditions. List unrelated issues separately.
+- **Migration.** Reproduce the failure, check compatibility with old inputs and run required regression tests. Recheck after a fix. Stop before a live migration unless authorized.
+- **Revised drawing.** Use the latest supplied drawing for the changed opening. Keep the other dimensions. Cite the detail and revision for each changed quantity. Flag conflicting dimensions for review.
+- **Blocked step.** Confirm whether the objection is a binding constraint or a technical claim. Respect permissions. Continue independent work and explain what still needs a decision.
+
+The following sections are the historical 5.5 playbook for pinned tasks.
+
+## Opus 5.5 in Claude Code and Claude Apps
 
 User-side playbook for people who drive Opus 5.5 through Claude Code, claude.ai, or the desktop and mobile apps rather than the API. Most of this lands in a `CLAUDE.md`, a project's instructions, a saved style, or a single message — not in request parameters.
 

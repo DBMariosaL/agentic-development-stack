@@ -128,7 +128,7 @@ Dans n'importe quel fil, tu peux écrire « check visuel de l'avancement du pilo
 | `rc-council` | Tenir un conseil de plusieurs modèles sur une décision, une suite à donner ou un candidat, et remettre une recommandation. |
 | `check-visuel` | Montrer en un visuel où en sont un fil, un pilote ou des sous-agents, sans rien lancer ni modifier. |
 | `gpt-prompt-optimizer` | Filtre : un texte destiné à un modèle GPT. |
-| `claude-opus-prompt-optimizer` | Filtre : un texte destiné à Claude Opus. |
+| `claude-opus-prompt-optimizer` | Texte destiné à Claude Opus 5.6 par défaut, ou à 5.5 et 5 sur demande ([détails](docs/dependencies.md)). |
 | `claude-fable-prompt-optimizer` | Filtre : un texte destiné à Claude Fable. |
 | `gemini-neon-prompt-optimizer` | Prépare les prompts et les mandats destinés à Gemini 4 Neon. |
 | `unslop` | Filtre : un texte destiné à un humain. |

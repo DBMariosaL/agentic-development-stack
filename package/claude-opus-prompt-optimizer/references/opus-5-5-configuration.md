@@ -1,6 +1,6 @@
 # Claude Opus 5.5 Configuration Guide
 
-Decision rules for the current Opus model. Anything with a number, an identifier, or a date must be re-verified in official Anthropic documentation before you present it as current. Details below were verified on 2026-09-25 against the Opus 5.5 what's-new, migration, prompting, effort, fast-mode, task-budget, and models-overview pages.
+Historical baseline for pinned Opus 5.5 only. Anything with a number, an identifier, or a date must be re-verified in official Anthropic documentation before you present it as current. Details below were verified on 2026-09-25 against the Opus 5.5 what's-new, migration, prompting, effort, fast-mode, task-budget, and models-overview pages.
 
 For workloads still pinned to Claude Opus 5, use `references/opus-5-configuration.md` instead. The two models differ on defaults and on four request shapes that Opus 5.5 rejects.
 
@@ -46,7 +46,7 @@ For workloads still pinned to Claude Opus 5, use `references/opus-5-configuratio
 | Retirement commitment | not sooner than 2027-09-22 |
 | Priority Tier | not supported |
 
-Anthropic's routing advice: start most workloads on Opus 5.5. Move to Fable 5.1 for demanding reasoning and long-horizon agentic work, or when Opus 5.5 evals at higher effort still fall short.
+Historical routing advice (September 2026): start most workloads on Opus 5.5. Move to Fable 5.1 for demanding reasoning and long-horizon agentic work, or when Opus 5.5 evals at higher effort still fall short.
 
 Where it is strongest (documented): multistep work in a real repository carried until tests pass; multi-hour audits and migrations with parallel subagents and little oversight; code review with more bugs caught and fewer false alarms than Opus 5; knowledge work with fewer wrong figures or citations; catching easy-to-miss details in large inputs; reading dense charts, diagrams, and screenshots without tools; computer use. It generates output tokens more than 30% faster than Opus 5 and tends to finish the same task in fewer tokens.
 
@@ -107,7 +107,7 @@ Levers for update frequency, in order: (1) set `display: "updates"`; (2) give th
 
 Every thinking block records the model that produced it and the prefix before it.
 
-- **Across models.** Opus 5.5 reads thinking blocks from Opus 5 and earlier Opus, Sonnet, and Haiku models, not from Fable or Mythos. On the Claude API only Fable 5.1 and Mythos 5.1 read Opus 5.5's blocks. A router or fallback that moves a conversation off Opus 5.5 to any other model runs the following turns without its reasoning. Unreadable blocks are dropped silently and unbilled; the `thinking-binding-controls-2026-08-01` beta reports drops in `input_transformations`.
+- **Across models.** Check the [current compatibility rules](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) for each direction. Preserve history even when a destination cannot use a block. Other models cannot read the blocks produced by 5.6.
 - **Within a conversation.** If the `system` prompt, `tools`, or an earlier message changed since a block was produced, replaying that block returns a 400 by default for accounts created on or after 2026-08-31 00:00 UTC. To drop instead, send the binding beta header and set `thinking.block_binding.prefix_mismatch_behavior: "drop_block"`.
 
 Prevention: keep the conversation append-only. Change instructions or tools with mid-conversation system messages, `tool_addition` blocks, or inline tool definitions (beta `inline-tools-2026-09-15`), not by editing the prefix. Claude Code, claude.ai, Managed Agents, and the Agent SDK are already append-only. This also means system-prompt additions such as the unattended-run instruction belong in the first request of the session, not added midway.
@@ -134,7 +134,7 @@ Opus 5.5 is the first Opus model with Fable-level bio and cyber safeguards. Clas
 - Everyday health and educational questions are unaffected. Life-sciences organizations blocked by the bio classifier can apply to the Life Sciences Verification Program.
 - `reasoning_extraction`: prompts that push the model to reproduce its internal reasoning in the response text can be declined. Server-side fallback does **not** retry these; they come back to you. Remove such instructions and read `display: "summarized"` thinking instead.
 
-Configure fallback: `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`), SDK middleware, or your own retry. Remember that a fallback to a non-Fable model loses Opus 5.5's thinking blocks. Refusals count against rate limits; whether a pre-output refusal is billed depends on category.
+Configure fallback: `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`), SDK middleware, or your own retry. Check whether the fallback can read Opus 5.5 thinking blocks. Refusals count against rate limits; whether a pre-output refusal is billed depends on category.
 
 In Claude apps and Claude Code, flagged messages move the conversation to an older model — see `references/claude-code-and-apps.md`.
 

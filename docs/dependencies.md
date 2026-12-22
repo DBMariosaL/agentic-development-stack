@@ -5,10 +5,16 @@ Les skills RC routent leurs livrables vers des filtres (section « Filtres » du
 | Skill | Fichiers | Usage dans la stack |
 |---|---|---|
 | `gpt-prompt-optimizer` | 15 | Prompt destiné à GPT ; remise d'un enfant à un parent GPT. |
-| `claude-opus-prompt-optimizer` | 15 | Prompt destiné à Opus ; remise d'un enfant à un parent Opus. |
+| `claude-opus-prompt-optimizer` | 16 | Prompt destiné à Opus ; remise d'un enfant à un parent Opus. |
 | `claude-fable-prompt-optimizer` | 14 | Prompt destiné à Fable ; remise d'un enfant à un parent Fable. |
 | `gemini-neon-prompt-optimizer` | 3 | Prompt ou mandat destiné à Gemini 4 Neon ; remise d'un enfant à un parent Neon. |
 | `unslop` | 4 | Livrable destiné à un humain ; invocation explicite seulement. |
+
+## Opus 5.6
+
+Depuis le 22 décembre 2026, une demande sans version vise [Opus 5.6](../package/claude-opus-prompt-optimizer/SKILL.md). Une cible explicite 5.5 ou 5 garde sa propre documentation. Le filtre ne modifie ni les affectations de modèles, ni les instructions personnelles du client. La [fiche API](../package/claude-opus-prompt-optimizer/references/opus-5-6-configuration.md) distingue les adaptations du client des conseils de rédaction pour Claude Code.
+
+Le vérificateur signale les fichiers qui citent plusieurs modèles. Il conserve les erreurs communes à Opus 5.5 et 5.6 et demande confirmation quand la compatibilité dépend du modèle ou du fournisseur. Les en-têtes absents du fichier peuvent venir du client commun. Le contrôle du texte accepte l’option `--model 5.6` (par défaut), `5.5` ou `5`. Les avertissements ne prouvent ni la conformité ni l’efficacité du prompt.
 
 ## Origine
 

@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Static check for Claude Opus 5.5 and Opus 5 API and harness misconfiguration.
+"""Static check for Claude Opus 5.6, 5.5 and 5 API and harness misconfiguration.
 
 Scans source files for constructs that error, silently break, or degrade on
-Claude Opus 5.5 or Claude Opus 5. Line-oriented regex matching: it finds
+Claude Opus 5.6, 5.5 or 5. Line-oriented regex matching: it finds
 candidates for a human to confirm, not proof of a defect.
 
-Model-aware: each file is scanned for model IDs. Checks scoped to Opus 5.5
-(claude-opus-5-5) run only when that ID appears in the file, or when no model
-ID appears at all (then they are reported as info, since the target is unknown).
+Model IDs are detected per file. Check shared restrictions even with several targets. This scanner
+cannot resolve dynamic settings or prove that a header is absent at runtime.
 
 Findings are grouped by severity:
   error   documented 400 or hard failure on the target model
@@ -39,15 +38,14 @@ SKIP_DIRS = {
     ".next", "target", ".mypy_cache", ".pytest_cache", "vendor",
 }
 
-# Scopes: "all" runs everywhere; "opus55" runs when claude-opus-5-5 is present
-# (or no model ID is found, downgraded to info).
+# The modern scope covers Opus 5.5 and 5.6. Only downgrade if a target might accept the setting.
 # (code, severity, pattern, message, scope)
 CHECKS: list[tuple[str, str, re.Pattern[str], str, str]] = [
     (
         "thinking_disabled",
         "error",
         re.compile(r"[\"']?type[\"']?\s*[:=]\s*[\"']disabled[\"']", re.I),
-        "If this is a thinking config: on Opus 5.5 thinking cannot be disabled and this returns a "
+        "If this is a thinking config: on Opus 5.6 and 5.5 thinking cannot be disabled and this returns a "
         "400 at every effort level. On Opus 5 it is accepted only at effort high or below (400 at "
         "xhigh or max) and leaks tool calls and internal XML tags. Remove the thinking field and "
         "lower effort instead.",
@@ -58,7 +56,7 @@ CHECKS: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "error",
         re.compile(r"budget_?[Tt]okens", re.I),
         "Manual thinking budget. thinking: {type: enabled, budget_tokens} returns a 400 on Opus 4.7 "
-        "and later, Opus 5 and 5.5 included. Use adaptive thinking (or omit the field) and control "
+        "and later, Opus 5, 5.5 and 5.6 included. Use adaptive thinking (or omit the field) and control "
         "depth with output_config.effort.",
         "all",
     ),
@@ -67,7 +65,7 @@ CHECKS: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "error",
         re.compile(r"[\"']?\b(?:temperature|top_p|top_k|topP|topK)\b[\"']?\s*[:=]\s*[0-9.]", re.I),
         "Sampling parameter. Any non-default temperature, top_p, or top_k returns a 400 on Opus 4.7 "
-        "and later, Opus 5 and 5.5 included. Omit it and steer with the prompt.",
+        "and later, Opus 5, 5.5 and 5.6 included. Omit it and steer with the prompt.",
         "all",
     ),
     (
@@ -76,19 +74,18 @@ CHECKS: list[tuple[str, str, re.Pattern[str], str, str]] = [
         re.compile(
             r"tool_?[Cc]hoice[^\n]{0,40}[\"']?type[\"']?\s*[:=]\s*[\"'](?:any|tool)[\"']", re.I
         ),
-        "Forced tool use. On Opus 5.5, tool_choice type any or tool returns a 400 (also on token "
+        "Forced tool use. On Opus 5.5 and 5.6, tool_choice type any or tool returns a 400 (also on token "
         "counting). Use tool_choice auto with strict: true, or structured outputs, and say in the "
         "prompt when the tool applies.",
-        "opus55",
+        "modern",
     ),
     (
         "legacy_computer_tool",
         "error",
-        re.compile(r"computer_20251124|computer-use-2025-11-24", re.I),
-        "Legacy computer use tool. On Opus 5.5 via the Claude API or Google Cloud, computer_20251124 "
-        "returns a 400. Use {type: computer_toolset_20260801}, drop the beta header, and handle "
-        "member tool_use blocks and toolset_name. Bedrock still accepts the old tool.",
-        "opus55",
+        re.compile(r"computer_202(?:50124|51124)|computer-use-2025-11-24", re.I),
+        "Use computer_toolset_20260801 on Opus 5.6, including Bedrock. On Opus 5.5 "
+        "Bedrock accepts computer_20251124 with the computer-use-2025-11-24 beta.",
+        "modern",
     ),
     (
         "prefill",
@@ -139,9 +136,9 @@ CHECKS: list[tuple[str, str, re.Pattern[str], str, str]] = [
             re.I,
         ),
         "Thinking blocks look filtered out before replay, or skipped when rendering. Tool-use "
-        "loops must pass thinking blocks back complete and unmodified. On Opus 5.5, progress "
+        "loops must pass thinking blocks back complete and unmodified. On Opus 5.5 and 5.6, long progress "
         "updates between tool calls also arrive as thinking blocks: a UI that skips them goes "
-        "silent (set thinking.display to updates and render non-empty blocks).",
+        "partly silent (render both text and non-empty updates).",
         "all",
     ),
     (
@@ -199,10 +196,8 @@ CHECKS: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "fast_mode_no_fallback",
         "degrade",
         re.compile(r"[\"']?speed[\"']?\s*[:=]\s*[\"']fast[\"']", re.I),
-        "Fast mode is enabled. It costs double the model rate ($8/$40 per MTok on Opus 5.5, "
-        "$10/$50 on Opus 5), has dedicated rate limits that "
-        "return 429, is Claude API only, and switching speeds invalidates the cache. Confirm a "
-        "fallback path to standard speed and that latency justifies the price.",
+        "Check fast mode availability, pricing and the effective model. A request for fast "
+        "mode can fail on Opus 5.6.",
         "all",
     ),
     (
@@ -212,8 +207,7 @@ CHECKS: list[tuple[str, str, re.Pattern[str], str, str]] = [
             r"(?:verification|verify|double_?check|self_?check)_?(?:step|stage|pass|phase|agent|prompt)",
             re.I,
         ),
-        "A separate verification stage. Opus 5 and 5.5 verify their own work unprompted; legacy "
-        "verification scaffolding causes over-verification and wasted tokens with no quality gain.",
+        "Review repeated checks for redundancy. Preserve required evidence and regression tests.",
         "all",
     ),
     (
@@ -224,33 +218,29 @@ CHECKS: list[tuple[str, str, re.Pattern[str], str, str]] = [
             r"claude-opus-4-[0-8][^\"']*|claude-sonnet-4-[0-6][^\"']*|claude-opus-5)[\"']",
             re.I,
         ),
-        "Older model ID. Confirm it is intentional (a pinned baseline or fallback target) rather "
-        "than a missed migration; Anthropic now starts most workloads on claude-opus-5-5. A "
-        "fallback from Opus 5.5 to any model but Fable 5.1 or Mythos 5.1 drops its thinking.",
+        "Check whether this target is pinned. Verify thinking compatibility in each direction.",
         "all",
     ),
     (
         "refusal_branch",
         "info",
         re.compile(r"stop_?reason", re.I),
-        "stop_reason is inspected here. Confirm the refusal branch reads stop_details.category "
-        "(Opus 5.5 adds bio and reasoning_extraction to cyber) and fallbacks are configured (beta "
-        "server-side-fallback-2026-07-01 supports \"default\"; reasoning_extraction is never "
-        "retried). On Opus 5.5 unattended loops, also confirm a text-only end_turn is not treated "
-        "as task completion.",
+        "Handle refusals by category, including unknown categories. On 5.6 check for "
+        "schema_enforcement_failed before parsing or running a tool. Check actual task state "
+        "before treating end_turn as completion.",
         "all",
     ),
     (
         "priority_tier",
         "info",
         re.compile(r"service_?tier|priority[_-]?tier", re.I),
-        "Service tier reference. Priority Tier is not supported on Opus 5 or 5.5, and fast mode is not "
-        "available with a Priority Tier commitment.",
+        "Check service tier and speed compatibility for your provider and model.",
         "all",
     ),
 ]
 
 BETA_HEADERS = {
+    "thinking-display-titles-2026-12-01": "thinking.display titles",
     "mid-conversation-output-config-2026-07-01": "per-message effort",
     "mid-conversation-tool-changes-2026-07-01": "mid-conversation tool changes",
     "task-budgets-2026-03-13": "task budgets",
@@ -271,12 +261,13 @@ FEATURE_MARKERS = [
     ),
     (re.compile(r"[\"']?fallbacks[\"']?\s*[:=]\s*[\"']default[\"']", re.I), "server-side-fallback-2026-07-01"),
     (re.compile(r"[\"']?display[\"']?\s*[:=]\s*[\"']updates[\"']", re.I), "thinking-display-updates-2026-08-18"),
+    (re.compile(r"[\"']?display[\"']?\s*[:=]\s*[\"']titles[\"']", re.I), "thinking-display-titles-2026-12-01"),
     (re.compile(r"clear_?[Aa]t", re.I), "mid-conversation-system-clear-at-2026-08-21"),
     (re.compile(r"prefix_mismatch_behavior|block_binding", re.I), "thinking-binding-controls-2026-08-01"),
 ]
 
-OPUS55_ID = re.compile(r"claude-opus-5-5|anthropic\.claude-opus-5-5", re.I)
-ANY_MODEL_ID = re.compile(r"claude-[a-z0-9.-]+|anthropic\.claude", re.I)
+MODEL_ID = re.compile(r"\b(?:anthropic\.)?claude-(?:opus|sonnet|haiku|fable|mythos|[23])-[\w-]*\w", re.I)
+MODERN_IDS = {"claude-opus-5-5", "claude-opus-5-6"}
 EFFORT_SET = re.compile(r"[\"']?effort[\"']?\s*[:=]", re.I)
 DISPLAY_SET = re.compile(r"[\"']?display[\"']?\s*[:=]", re.I)
 AGENTIC_MARKER = re.compile(r"tool_use|tool_result|stop_reason", re.I)
@@ -304,63 +295,76 @@ def iter_files(paths: list[str]) -> Iterator[Path]:
 def scan_text(text: str, label: str) -> list[dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     lines = text.splitlines()
-    is_opus55 = bool(OPUS55_ID.search(text))
-    model_unknown = not ANY_MODEL_ID.search(text)
+    models = {m.lower() for m in MODEL_ID.findall(text)}
+    versions = {m.removeprefix("anthropic.") for m in models}
+    modern = versions & MODERN_IDS
+    mixed = len(models) > 1
+    uncertain = not models or bool(versions - MODERN_IDS)
+    bedrock55 = "anthropic.claude-opus-5-5" in models
+    # Match the enclosing thinking object, even in pretty-printed requests.
+    disabled_lines = {
+        text.count("\n", 0, match.start(1)) + 1
+        for match in re.finditer(
+            r"""["']?\bthinking["']?\s*[:=]\s*\{[^{}]*?(["']?type["']?\s*:\s*["']disabled["'])""",
+            text, re.I,
+        )
+    }
+
+    def note(code: str, message: str, severity: str = "info") -> None:
+        findings.append({"file": label, "line": 0, "code": code, "severity": severity,
+                         "message": message, "excerpt": ""})
+
+    if mixed:
+        note("mixed_model_ids", "Confirm each request separately: " + ", ".join(sorted(models)))
+
     for code, severity, pattern, message, scope in CHECKS:
-        if scope == "opus55":
-            if is_opus55:
-                pass
-            elif model_unknown:
-                severity = "info"
-                message = "[target model unknown; applies if this runs on claude-opus-5-5] " + message
-            else:
-                continue
+        if scope == "modern" and models and not modern:
+            continue
+        if scope == "modern" and uncertain:
+            severity = "info"
+            message = "[confirm target model] " + message
         for index, line in enumerate(lines, start=1):
             stripped = line.strip()
             if not stripped or stripped.startswith(("#", "//", "*")):
                 continue
             if pattern.search(line):
+                level = severity
+                # Bedrock 5.5 accepts the November tool and its beta on separate lines.
+                if code == "legacy_computer_tool" and bedrock55 and "computer_20250124" not in line.lower():
+                    if not mixed:
+                        continue
+                    level = "info"
+                if code == "thinking_disabled" and (index not in disabled_lines or uncertain):
+                    level = "info"
                 findings.append(
                     {
                         "file": label,
                         "line": index,
                         "code": code,
-                        "severity": severity,
+                        "severity": level,
                         "message": message,
                         "excerpt": stripped[:160],
                     }
                 )
-    if is_opus55 and not EFFORT_SET.search(text):
-        findings.append(
-            {
-                "file": label,
-                "line": 0,
-                "code": "opus55_effort_omitted",
-                "severity": "degrade",
-                "message": (
-                    "claude-opus-5-5 is used but no effort value was found in this file. The default "
-                    "on Opus 5.5 is medium (Opus 5 defaulted to high). Set effort explicitly and "
-                    "choose it from a sweep."
-                ),
-                "excerpt": "",
-            }
-        )
-    if is_opus55 and AGENTIC_MARKER.search(text) and not DISPLAY_SET.search(text):
-        findings.append(
-            {
-                "file": label,
-                "line": 0,
-                "code": "opus55_progress_updates_hidden",
-                "severity": "info",
-                "message": (
-                    "Agentic loop on claude-opus-5-5 with no thinking.display setting found. Text "
-                    "between tool calls now arrives as progress-update thinking blocks, empty at the "
-                    "default display omitted. If users watch the run, set display: updates (beta "
-                    "thinking-display-updates-2026-08-18) and render those blocks."
-                ),
-                "excerpt": "",
-            }
-        )
+        # A formatted JSON object can split tool_choice and type across lines.
+        if code == "forced_tool_choice" and not any(f["code"] == code for f in findings):
+            match = re.search(
+                r"""["']?tool_?choice["']?\s*[:=]\s*\{[^{}]*?["']?type["']?\s*[:=]\s*["'](?:tool|any)["']""",
+                text, re.I,
+            )
+            if match:
+                note(code, message, severity)
+                findings[-1]["line"] = text.count("\n", 0, match.start()) + 1
+
+    for model in sorted(modern):
+        prefix = "opus56" if model.endswith("-6") else "opus55"
+        if not EFFORT_SET.search(text):
+            note(prefix + "_effort_omitted", f"{model} defaults to medium. Compare effort on your tasks.",
+                 "info" if mixed else "degrade")
+        if AGENTIC_MARKER.search(text) and not DISPLAY_SET.search(text):
+            note(prefix + "_progress_updates_hidden",
+                 f"On {model}, check whether the UI needs progress updates. Render text and "
+                 "nonempty public updates in order. Long updates can be empty by default.")
     for marker, header in FEATURE_MARKERS:
         if marker.search(text) and header not in text:
             findings.append(
@@ -368,7 +372,7 @@ def scan_text(text: str, label: str) -> list[dict[str, Any]]:
                     "file": label,
                     "line": 0,
                     "code": "missing_beta_header",
-                    "severity": "error",
+                    "severity": "info",
                     "message": (
                         f"Uses {BETA_HEADERS[header]} but the beta header {header} was not found in "
                         "this file. Confirm it is sent with the request."
@@ -380,7 +384,7 @@ def scan_text(text: str, label: str) -> list[dict[str, Any]]:
 
 
 def render_text(findings: list[dict[str, Any]], scanned: int) -> str:
-    out = ["Opus 5.5 / Opus 5 API check", "==========================="]
+    out = ["Opus 5.6 / 5.5 / 5 API check", "==========================="]
     out.append(f"Files scanned: {scanned} | Findings: {len(findings)}")
     if not findings:
         out.append("\nNo candidate misconfigurations found.")
@@ -412,7 +416,7 @@ def render_text(findings: list[dict[str, Any]], scanned: int) -> str:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Scan harness code for Claude Opus 5.5 and Opus 5 API and configuration problems."
+        description="Scan harness code for Claude Opus 5.6, 5.5 and 5 API and configuration problems."
     )
     parser.add_argument("paths", nargs="+", help="Files or directories to scan.")
     parser.add_argument("--format", choices=("text", "json"), default="text")

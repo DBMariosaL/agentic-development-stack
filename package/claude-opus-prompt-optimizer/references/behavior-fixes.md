@@ -1,5 +1,7 @@
 # Behavior Fixes
 
+For Opus 5.6 use [the 5.6 symptom table](opus-5-6-configuration.md) or [Claude Code examples](claude-code-and-apps.md). The following index is for earlier versions only.
+
 Symptom-driven index for Claude Opus 5.5 and Claude Opus 5. Find the row that matches what the user actually observes, apply the smallest fix, and note which layer owns it. Instruction blocks are Anthropic's documented text for the model named in the section; blocks marked cross-model were measured on an earlier model and should be re-checked before use.
 
 Opus 5.5 sections verified against the Opus 5.5 prompting, what's-new, and migration pages and the claude.dev playbook on 2026-09-25. Opus 5 sections verified against the Opus 5 pages on 2026-09-04. The Opus 5.5 prompting page says existing Opus 5 prompts should perform well and the Opus 5 patterns remain a reasonable starting point — so an Opus 5 damper is not wrong on Opus 5.5, but re-test whether it is still load-bearing.

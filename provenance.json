@@ -315,9 +315,9 @@
       "source_group": "v11-simplification-r4",
       "source": "manifest.json at 7c96be063f8070eb35832ca790a943986cca2112",
       "source_sha256": "d3f11744288348760589f9a765e1b7d0c8e56d5c88f9a675451629067b37e727",
-      "sha256": "31e99e6d1eab26604660b3b7a34a4ce2601564a2cb5ac8a86474fad85c6c2298",
-      "bytes": 17651,
-      "adaptation": "R4-2: regenerate manifest for rc_state.py (2026-12-19)",
+      "sha256": "c8c58b20aac4153c47780f126ffd1340297d85c1637237cf97c7d3ad59c5012a",
+      "bytes": 17850,
+      "adaptation": "R4-2: regenerate manifest for rc_state.py (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
       "previous_record": {
         "path": "manifest.json",
         "source_group": "v11-simplification-r3",
@@ -710,9 +710,9 @@
       "source_group": "v11-simplification-r4",
       "source": "tools/check.py at 7c96be063f8070eb35832ca790a943986cca2112",
       "source_sha256": "873d39a09dabfffe0f816874af74791ac6c58abfec3e53462a61f8ea687cd098",
-      "sha256": "393cf0096fb7f92cdacb7c272009e38c4cfac06dca205213eda58c382c658dab",
+      "sha256": "2525f39e58756f0124a03ed6a875d4112b71ed733351e779cba094180b8349f5",
       "bytes": 29646,
-      "adaptation": "R4-2: EXPECTED state 330 -> 338 for tests/state/test_rc_state_v11_perf.py (2026-12-19); R4-3: --jobs (DEFAULT_JOBS 1), one TMPDIR/TMP/TEMP folder per step, runner errors recorded as failed steps, duration_sec, EXPECTED package 52 -> 57 (2026-12-19); R4-v2: fail step on missing log in normal paths (A1-01), clarify LPT_ORDER docstring (N1-02), trim redundant comments (A1-03)",
+      "adaptation": "R4-2: EXPECTED state 330 -> 338 for tests/state/test_rc_state_v11_perf.py (2026-12-19); R4-3: --jobs (DEFAULT_JOBS 1), one TMPDIR/TMP/TEMP folder per step, runner errors recorded as failed steps, duration_sec, EXPECTED package 52 -> 57 (2026-12-19); R4-v2: fail step on missing log in normal paths (A1-01), clarify LPT_ORDER docstring (N1-02), trim redundant comments (A1-03); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
       "previous_record": {
         "path": "tools/check.py",
         "source_group": "v11-simplification-r3",
@@ -784,9 +784,9 @@
       "source_group": "v11-simplification-r5",
       "source": "tests/package/test_package_v8.py at 69beb854a56af3dbc30024231807804ebca56ae4",
       "source_sha256": "2228774bdc4db58866280886cd51a258dc53a87ecddd360a0e9f6bb09b517e75",
-      "sha256": "192409ba1d9f5cc5ce8b93ef08dac49dbbb4811f060c6ae52cb059090f8daf58",
-      "bytes": 77914,
-      "adaptation": "R5-1: N2-01 follow-up, log path and stdout assertions in CheckJobsTests.test_jobs_errors 4f, docstring per case (2026-12-19)",
+      "sha256": "76dc2b3da8430ffaf0f2128dbbcead9d8217d1190ba81138972c607b1fecf9b5",
+      "bytes": 81659,
+      "adaptation": "R5-1: N2-01 follow-up, log path and stdout assertions in CheckJobsTests.test_jobs_errors 4f, docstring per case (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
       "previous_record": {
         "path": "tests/package/test_package_v8.py",
         "source_group": "v11-simplification-r4",
@@ -1279,10 +1279,10 @@
       "source": "%USERPROFILE%\\.codex\\skills\\claude-opus-prompt-optimizer\\agents\\openai.yaml",
       "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/claude-opus-prompt-optimizer/agents/openai.yaml",
       "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 453,
+      "bytes": 449,
       "source_sha256": "39c6093eae26d59935fe13db55117f01712a9e3d28d730ccabd0243534773a3e",
-      "sha256": "39c6093eae26d59935fe13db55117f01712a9e3d28d730ccabd0243534773a3e",
-      "adaptation": "byte-identical"
+      "sha256": "5d8df15ecc6ef849d0a7b214922ddcbb99903eff66615f271527c2a41add3cb8",
+      "adaptation": "Opus 5.6 prompting, compatibility and checks (2026-12-22)"
     },
     {
       "path": "package/claude-opus-prompt-optimizer/assets/icon.svg",
@@ -1301,10 +1301,10 @@
       "source": "%USERPROFILE%\\.codex\\skills\\claude-opus-prompt-optimizer\\references\\behavior-fixes.md",
       "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/claude-opus-prompt-optimizer/references/behavior-fixes.md",
       "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 39103,
+      "bytes": 39274,
       "source_sha256": "03690b5f78a7f385feab9af24a17a8c785f0efd83d3cf6b2b4ef6e86b5dc177c",
-      "sha256": "03690b5f78a7f385feab9af24a17a8c785f0efd83d3cf6b2b4ef6e86b5dc177c",
-      "adaptation": "byte-identical"
+      "sha256": "0a175f3c0e40fd4b35e624a55834f9eba0fb68e3851c37a7f58d1a4ce10aab53",
+      "adaptation": "Opus 5.6 prompting, compatibility and checks (2026-12-22)"
     },
     {
       "path": "package/claude-opus-prompt-optimizer/references/claude-code-and-apps.md",
@@ -1312,10 +1312,10 @@
       "source": "%USERPROFILE%\\.codex\\skills\\claude-opus-prompt-optimizer\\references\\claude-code-and-apps.md",
       "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/claude-opus-prompt-optimizer/references/claude-code-and-apps.md",
       "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 10156,
+      "bytes": 11897,
       "source_sha256": "7a0ffee2990582f25381c09fa844d8e1e969b621b44fdeabf284a277289697eb",
-      "sha256": "7a0ffee2990582f25381c09fa844d8e1e969b621b44fdeabf284a277289697eb",
-      "adaptation": "byte-identical"
+      "sha256": "1a72493a214c7212f004c253ce7680c8f3f325acf3d2a0db783f84675b60c60a",
+      "adaptation": "Opus 5.6 prompting, compatibility and checks (2026-12-22)"
     },
     {
       "path": "package/claude-opus-prompt-optimizer/references/cost-and-latency.md",
@@ -1356,10 +1356,10 @@
       "source": "%USERPROFILE%\\.codex\\skills\\claude-opus-prompt-optimizer\\references\\official-sources.md",
       "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/claude-opus-prompt-optimizer/references/official-sources.md",
       "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 9000,
+      "bytes": 9741,
       "source_sha256": "8c72efec89baccdfdeab4502777e0ab46206396559437d41a10678a1de59df9c",
-      "sha256": "8c72efec89baccdfdeab4502777e0ab46206396559437d41a10678a1de59df9c",
-      "adaptation": "byte-identical"
+      "sha256": "8a695c37dea4afd95442ebb8ce5fe8921531a57a97c1323f2c21abb1633f55d2",
+      "adaptation": "Opus 5.6 prompting, compatibility and checks (2026-12-22)"
     },
     {
       "path": "package/claude-opus-prompt-optimizer/references/opus-5-5-configuration.md",
@@ -1367,10 +1367,10 @@
       "source": "%USERPROFILE%\\.codex\\skills\\claude-opus-prompt-optimizer\\references\\opus-5-5-configuration.md",
       "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/claude-opus-prompt-optimizer/references/opus-5-5-configuration.md",
       "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 16475,
+      "bytes": 16267,
       "source_sha256": "d105d5ded1a0e8bfc3bcc31da5b08e1393141c4370bc7d8c64d9fb22444674a4",
-      "sha256": "d105d5ded1a0e8bfc3bcc31da5b08e1393141c4370bc7d8c64d9fb22444674a4",
-      "adaptation": "byte-identical"
+      "sha256": "c8153a619763bb85c137b492783faa19858de1c159ac768296b95e53d217033a",
+      "adaptation": "Opus 5.6 prompting, compatibility and checks (2026-12-22)"
     },
     {
       "path": "package/claude-opus-prompt-optimizer/references/opus-5-configuration.md",
@@ -1400,10 +1400,10 @@
       "source": "%USERPROFILE%\\.codex\\skills\\claude-opus-prompt-optimizer\\scripts\\opus_api_check.py",
       "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/claude-opus-prompt-optimizer/scripts/opus_api_check.py",
       "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 19508,
+      "bytes": 19748,
       "source_sha256": "b606fd0a7c7f449d5ec7bda2b6dc4601f2753e97b6b6f1dcb0b7a7a2d82c8159",
-      "sha256": "b606fd0a7c7f449d5ec7bda2b6dc4601f2753e97b6b6f1dcb0b7a7a2d82c8159",
-      "adaptation": "byte-identical"
+      "sha256": "5480e237246bad46a54c9cacca14e9ddbecb1c0508592a55506dc642da8b622d",
+      "adaptation": "Opus 5.6 prompting, compatibility and checks (2026-12-22)"
     },
     {
       "path": "package/claude-opus-prompt-optimizer/scripts/profile_eval_dataset.py",
@@ -1421,8 +1421,8 @@
       "source_group": "rc-stack-v10-20261116",
       "source": "package/claude-opus-prompt-optimizer/scripts/prompt_lint.py (v9.1.2, commit 929c5db4c8b12636ec71f101f6293fb9eb49a7ed) edited for v10",
       "source_sha256": "4ddc3e6e25ec274215711885c63b00298a95534f6cdd635e42fe72dacc121158",
-      "sha256": "b0b838fb57db99158f615e5179114fc6b7b8c0002d461ed5712e732fc78964e1",
-      "adaptation": "v10 edit",
+      "sha256": "2f6711a3f56555df0fbf3d1fa91104cbdcd4242152e147f685b5b175d4ea3477",
+      "adaptation": "v10 edit; Opus 5.6 prompting, compatibility and checks (2026-12-22)",
       "previous_record": {
         "path": "package/claude-opus-prompt-optimizer/scripts/prompt_lint.py",
         "source_group": "upstream-snapshot-20261109",
@@ -1434,7 +1434,7 @@
         "sha256": "4ddc3e6e25ec274215711885c63b00298a95534f6cdd635e42fe72dacc121158",
         "adaptation": "byte-identical"
       },
-      "bytes": 24077
+      "bytes": 23908
     },
     {
       "path": "package/claude-opus-prompt-optimizer/SKILL.md",
@@ -1442,10 +1442,10 @@
       "source": "%USERPROFILE%\\.codex\\skills\\claude-opus-prompt-optimizer\\SKILL.md",
       "snapshot": "evidence/stack-update-review-flow-20261109/upstream-snapshot/claude-opus-prompt-optimizer/SKILL.md",
       "collected_at_utc": "2026-11-09T09:29:06.423728+00:00",
-      "bytes": 26331,
+      "bytes": 6848,
       "source_sha256": "cbc9c5548b43cb8c113368ad1de2df63aed3c0d7b4df86d61fc7cb9c488f5f07",
-      "sha256": "cbc9c5548b43cb8c113368ad1de2df63aed3c0d7b4df86d61fc7cb9c488f5f07",
-      "adaptation": "byte-identical"
+      "sha256": "bb0dd8992f794032a50cff393d94a239cdf593afd6ff92dad9ab570c395e7106",
+      "adaptation": "Opus 5.6 prompting, compatibility and checks (2026-12-22)"
     },
     {
       "path": "package/unslop/agents/openai.yaml",
@@ -1985,9 +1985,9 @@
       "source_group": "v11-simplification-r5",
       "source": "README.md at 69beb854a56af3dbc30024231807804ebca56ae4",
       "source_sha256": "154aead049ef3f8d34b6e112f4a3511f0a8b1f2e6076b47104d6fd143e74a608",
-      "sha256": "821cec6c7ae1fd0cdb5f776fe61dc17cacefac52e3adb2719b0fa42d944d5283",
-      "bytes": 13661,
-      "adaptation": "R5-1: v11 simplification and performance status, measured tools/check.py --jobs durations on f69c33e4 (2026-12-19)",
+      "sha256": "38b09427974393a9f95bea46899acefd50b24222b0d4f8068830cbb54dcba7bb",
+      "bytes": 13728,
+      "adaptation": "R5-1: v11 simplification and performance status, measured tools/check.py --jobs durations on f69c33e4 (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
       "previous_record": {
         "path": "README.md",
         "source_group": "launch-guard-and-start-project-20261202",
@@ -2144,9 +2144,9 @@
       "source_group": "v11-simplification-r5",
       "source": "docs/dependencies.md at 69beb854a56af3dbc30024231807804ebca56ae4",
       "source_sha256": "67466eee04d574cad246336582106855c91c2ebb0255f8d1cb6688c71ee6afc7",
-      "sha256": "6f8481242d7e66fbc81f32032762482924a9992589ea2419ff9fe7c1f40b1c61",
-      "bytes": 5392,
-      "adaptation": "R5-1: fifth dependency gemini-neon-prompt-optimizer, distribution rc-core-with-dependencies-4 (2026-12-19)",
+      "sha256": "de06dc10007a723d6f0dd9900d9f21e13c948c77e8661e7220c940371fa7a746",
+      "bytes": 6295,
+      "adaptation": "R5-1: fifth dependency gemini-neon-prompt-optimizer, distribution rc-core-with-dependencies-4 (2026-12-19); Opus 5.6 prompting, compatibility and checks (2026-12-22)",
       "previous_record": {
         "path": "docs/dependencies.md",
         "source_group": "gpt62-optimizer-20261201",
@@ -2778,6 +2778,78 @@
       "sha256": "39ae687a1b9076153f0d6a5873281cb46aa37498c5c0fc3051acdb32f0610d02",
       "bytes": 1028,
       "adaptation": "new"
+    },
+    {
+      "path": "package/claude-opus-prompt-optimizer/references/opus-5-6-configuration.md",
+      "source_group": "opus-5-6-20261222",
+      "source": "Written for this stack from Anthropic documentation linked in the guide",
+      "source_sha256": null,
+      "sha256": "d3b706db28c9830c0fb8d2f614a5cbf2676b4c23c27f18867a991aa0b961f767",
+      "bytes": 5086,
+      "adaptation": "new guide"
+    },
+    {
+      "path": "tests/fixtures/v8/package/claude-opus-prompt-optimizer/SKILL.md",
+      "source_group": "opus-5-6-20261222",
+      "source": "v8 dependency bytes from 9febeac, preserved for migration tests",
+      "source_sha256": "cbc9c5548b43cb8c113368ad1de2df63aed3c0d7b4df86d61fc7cb9c488f5f07",
+      "sha256": "cbc9c5548b43cb8c113368ad1de2df63aed3c0d7b4df86d61fc7cb9c488f5f07",
+      "bytes": 26331,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/claude-opus-prompt-optimizer/agents/openai.yaml",
+      "source_group": "opus-5-6-20261222",
+      "source": "v8 dependency bytes from 9febeac, preserved for migration tests",
+      "source_sha256": "39c6093eae26d59935fe13db55117f01712a9e3d28d730ccabd0243534773a3e",
+      "sha256": "39c6093eae26d59935fe13db55117f01712a9e3d28d730ccabd0243534773a3e",
+      "bytes": 453,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/claude-opus-prompt-optimizer/references/behavior-fixes.md",
+      "source_group": "opus-5-6-20261222",
+      "source": "v8 dependency bytes from 9febeac, preserved for migration tests",
+      "source_sha256": "03690b5f78a7f385feab9af24a17a8c785f0efd83d3cf6b2b4ef6e86b5dc177c",
+      "sha256": "03690b5f78a7f385feab9af24a17a8c785f0efd83d3cf6b2b4ef6e86b5dc177c",
+      "bytes": 39103,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/claude-opus-prompt-optimizer/references/claude-code-and-apps.md",
+      "source_group": "opus-5-6-20261222",
+      "source": "v8 dependency bytes from 9febeac, preserved for migration tests",
+      "source_sha256": "7a0ffee2990582f25381c09fa844d8e1e969b621b44fdeabf284a277289697eb",
+      "sha256": "7a0ffee2990582f25381c09fa844d8e1e969b621b44fdeabf284a277289697eb",
+      "bytes": 10156,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/claude-opus-prompt-optimizer/references/official-sources.md",
+      "source_group": "opus-5-6-20261222",
+      "source": "v8 dependency bytes from 9febeac, preserved for migration tests",
+      "source_sha256": "8c72efec89baccdfdeab4502777e0ab46206396559437d41a10678a1de59df9c",
+      "sha256": "8c72efec89baccdfdeab4502777e0ab46206396559437d41a10678a1de59df9c",
+      "bytes": 9000,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/claude-opus-prompt-optimizer/references/opus-5-5-configuration.md",
+      "source_group": "opus-5-6-20261222",
+      "source": "v8 dependency bytes from 9febeac, preserved for migration tests",
+      "source_sha256": "d105d5ded1a0e8bfc3bcc31da5b08e1393141c4370bc7d8c64d9fb22444674a4",
+      "sha256": "d105d5ded1a0e8bfc3bcc31da5b08e1393141c4370bc7d8c64d9fb22444674a4",
+      "bytes": 16475,
+      "adaptation": "byte-identical historical fixture"
+    },
+    {
+      "path": "tests/fixtures/v8/package/claude-opus-prompt-optimizer/scripts/opus_api_check.py",
+      "source_group": "opus-5-6-20261222",
+      "source": "v8 dependency bytes from 9febeac, preserved for migration tests",
+      "source_sha256": "b606fd0a7c7f449d5ec7bda2b6dc4601f2753e97b6b6f1dcb0b7a7a2d82c8159",
+      "sha256": "b606fd0a7c7f449d5ec7bda2b6dc4601f2753e97b6b6f1dcb0b7a7a2d82c8159",
+      "bytes": 19508,
+      "adaptation": "byte-identical historical fixture"
     }
   ],
   "v9_reference": {

@@ -58,6 +58,11 @@ MAINTAINED_HERE = {'gemini-neon-prompt-optimizer', 'claude-fable-prompt-optimize
 # Copies dont prompt_lint.py reconnaît aussi les rubriques d'un mandat français.
 ADAPTED_HERE = {'package/gpt-prompt-optimizer/scripts/prompt_lint.py',
                 'package/claude-opus-prompt-optimizer/scripts/prompt_lint.py'}
+OPUS_REVISIONS_SINCE_V8 = {
+    'SKILL.md', 'agents/openai.yaml', 'scripts/opus_api_check.py', 'scripts/prompt_lint.py',
+    'references/behavior-fixes.md', 'references/claude-code-and-apps.md',
+    'references/opus-5-5-configuration.md', 'references/official-sources.md',
+}
 GPT_REVISIONS_SINCE_V8 = {
     'SKILL.md', 'references/codex-usage-efficiency.md', 'references/current-model.md',
     'references/evaluation-playbook.md', 'references/model-configuration.md',
@@ -410,7 +415,7 @@ class PackageTests(Base):
         checks = {c['check']: c for c in result['checks']}
         opus = checks['claude-opus-prompt-optimizer:ui_short_description']
         self.assertTrue(opus['passed'])
-        self.assertGreater(int(opus['detail'].split()[0]), 64)  # accepté tel que livré
+        self.assertLessEqual(int(opus['detail'].split()[0]), 64)
         self.assertTrue(checks['unslop:ui_invocation_policy']['passed'])
         self.assertEqual(checks['unslop:ui_invocation_policy']['detail'], 'allow_implicit_invocation=False')
 
@@ -435,11 +440,14 @@ class DependencyRecordTests(Base):
         provenance = json.loads(PROVENANCE.read_text(encoding='utf-8'))
         records = [f for f in provenance['files'] if f['path'].split('/')[1:2] and f['path'].split('/')[1] in DEPS]
         counts = {d: sum(1 for f in records if f['path'].split('/')[1] == d) for d in DEPS}
-        self.assertEqual(counts, {'gpt-prompt-optimizer': 15, 'claude-opus-prompt-optimizer': 15,
+        self.assertEqual(counts, {'gpt-prompt-optimizer': 15, 'claude-opus-prompt-optimizer': 16,
                                   'claude-fable-prompt-optimizer': 14, 'unslop': 4, 'gemini-neon-prompt-optimizer': 3})
         for f in records:
             _, skill, relative = f['path'].split('/', 2)
-            if skill == 'gpt-prompt-optimizer' and relative in GPT_REVISIONS_SINCE_V8:
+            if skill == 'claude-opus-prompt-optimizer' and relative == 'references/opus-5-6-configuration.md':
+                self.assertIsNone(f['source_sha256'])
+            elif ((skill == 'gpt-prompt-optimizer' and relative in GPT_REVISIONS_SINCE_V8)
+                  or (skill == 'claude-opus-prompt-optimizer' and relative in OPUS_REVISIONS_SINCE_V8)):
                 original = ROOT / 'tests' / 'fixtures' / 'v8' / f['path']
                 self.assertEqual(f['source_sha256'], hashlib.sha256(original.read_bytes()).hexdigest())
                 self.assertNotEqual(f['sha256'], f['source_sha256'], f['path'])
@@ -545,6 +553,52 @@ class VendoredScriptTests(Base):
             for text in ([prose[rubric]] if rubric in prose else []) + decoys.get(rubric, []):
                 with self.subTest(script=script, code=code, text=text):
                     self.assertIn(code, codes(script, rubric, text))
+
+    def test_opus_versioned_checks(self):
+        scripts = PACKAGE / 'claude-opus-prompt-optimizer' / 'scripts'
+        scan = _load('opus_api', scripts / 'opus_api_check.py').scan_text
+        lint = _load('opus_prompt', scripts / 'prompt_lint.py').lint_prompt
+
+        def findings(model, choice='any', tool='computer_20251124', **fields):
+            request = dict(model=model, tool_choice={'type': choice}, tools=[{'type': tool}], **fields)
+            return {f['code']: f['severity'] for f in scan(json.dumps(request, indent=2), 'test')}
+
+        for model in ('claude-opus-5-6', 'global.anthropic.claude-opus-5-6', 'claude-opus-5-5'):
+            for choice in ('any', 'tool'):
+                errors = findings(model, choice)
+                self.assertEqual(errors['forced_tool_choice'], 'error')
+                self.assertEqual(errors['legacy_computer_tool'], 'error')
+            for choice in ('auto', 'none'):
+                self.assertNotIn('error', findings(model, choice, 'computer_toolset_20260801').values())
+        self.assertNotIn('forced_tool_choice', findings('claude-opus-5'))
+        bedrock = 'global.anthropic.claude-opus-5-5'
+        beta = ['computer-use-2025-11-24']
+        self.assertNotIn('legacy_computer_tool', findings(bedrock, 'auto', anthropic_beta=beta))
+        self.assertEqual(findings(bedrock, 'auto', 'computer_20250124')['legacy_computer_tool'], 'error')
+        providers = findings(bedrock, fallback='claude-opus-5-5', anthropic_beta=beta)
+        self.assertEqual(providers['mixed_model_ids'], 'info')
+        self.assertEqual(providers['legacy_computer_tool'], 'info')
+        self.assertEqual(providers['forced_tool_choice'], 'error')
+        mixed = findings('claude-opus-5-6', fallback='claude-opus-5')
+        self.assertEqual(mixed['mixed_model_ids'], 'info')
+        self.assertEqual(mixed['forced_tool_choice'], 'info')
+        both = findings('claude-opus-5-6', fallback='claude-opus-5-5', thinking={'type': 'disabled'})
+        self.assertEqual(both['forced_tool_choice'], 'error')
+        self.assertEqual(both['thinking_disabled'], 'error')
+        self.assertEqual(findings('claude-opus-5-6', plugin={'type': 'disabled'})['thinking_disabled'], 'info')
+        for model in ('claude-opus-5-5', 'claude-opus-5-6'):
+            for prefix in ('', f'model = "{model}" '):
+                code = prefix + f'# Model {model}.\n' + 'run(tool_choice={"type": "any"})'
+                self.assertEqual({f['code']: f['severity'] for f in scan(code, 'test')}['forced_tool_choice'],
+                                 'error')
+        self.assertEqual(findings('claude-opus-5-6', display='titles')['missing_beta_header'], 'info')
+        for version in ('5', '5.5', '5.6'):
+            report = lint('Write a report for the reader. Sacrifice grammar. Run pytest once.', version)
+            codes = {w['code'] for w in report['warnings']}
+            self.assertEqual('opus_missing_length_calibration' in codes, version != '5.6')
+            self.assertEqual('opus_missing_deliverable_calibration' in codes, version != '5.6')
+            self.assertEqual('opus_telegraphic_style' in codes, version == '5.6')
+            self.assertNotIn('amplifier_verification', codes)
 
     def test_scripts_synthetic_inputs(self):
         (self.dir / 'p.txt').write_text('You are a helpful assistant. Think step by step.\n', encoding='utf-8')

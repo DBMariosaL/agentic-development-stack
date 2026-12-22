@@ -1,10 +1,10 @@
 # Official Anthropic Sources
 
-Use official Anthropic properties only for current Opus 5.5 and Opus 5 research unless the user explicitly asks for broader sources.
+Use official Anthropic properties only for Opus 5.6, 5.5 and 5 research unless the user explicitly asks for broader sources.
 
 ## Preferred source order
 
-1. The prompting page for the target model (Opus 5.5 or Opus 5).
+1. The prompting page for the target model (Opus 5.6, 5.5 or 5).
 2. That model's what's-new and migration pages, for parameters, breaking changes, and pricing.
 3. Feature guides on `platform.claude.com/docs` (effort, thinking, task budgets, fast mode, tool use, structured outputs, caching, refusals).
 4. The cross-model prompting best-practices page, for techniques that are not model-specific.
@@ -17,6 +17,17 @@ The `claude.dev` playbooks are the best source for how people use a model inside
 A model-specific page overrides the cross-model page. The cross-model page carries guidance measured on Opus 4.5 and 4.6 — overeagerness, subagent overuse, parallel tool calling, thinking constraints. Treat each as a measurement on that model, not a universal rule, and re-check on Opus 5 before applying. Several of those blocks are amplifiers here.
 
 ## Core pages
+
+Opus 5.6, checked 2026-12-22. Verify current beta headers separately for the selected feature and provider.
+
+- [Prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6)
+- [Model overview](https://platform.claude.com/docs/en/models/opus-5-6/overview)
+- [Changes from 5.5](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)
+- [Migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
+- [Claude Code playbook](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+- [Thinking titles](https://platform.claude.com/docs/en/build-with-claude/thinking/titles)
+
+The following version notes and beta list are historical references.
 
 Opus 5.5 pages verified on 2026-09-25; Opus 5 pages on 2026-09-04.
 
@@ -104,7 +115,7 @@ Beta strings and availability change. Confirm each against the beta headers page
 
 ## Research procedure
 
-1. Open the target model's prompting page first (Opus 5.5 by default).
+1. Open the target model's prompting page first (Opus 5.6 when unspecified).
 2. Open its what's-new and migration pages for parameters, breaking changes, and pricing.
 3. Open the feature guide for anything you are about to configure.
 4. Verify exact identifiers: model IDs, parameter names, accepted values, defaults, beta header strings, minimums, prices, restrictions.

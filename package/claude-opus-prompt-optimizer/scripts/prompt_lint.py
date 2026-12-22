@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic prompt linter for Claude Opus 5.5 and Opus 5 prompts.
+"""Deterministic prompt linter for Claude Opus 5.6, 5.5 and 5 prompts.
 
 This script does not judge prompt quality. It flags instructions that amplify a
 behavior the model already has (thinking, verification, self-correction,
@@ -43,9 +43,8 @@ AMPLIFIER_PATTERNS: list[tuple[re.Pattern[str], str, str]] = [
             re.I,
         ),
         "amplifier_verification",
-        "Verification instruction. Opus 5.5 and Opus 5 verify their own work unprompted; this causes "
-        "over-verification and wasted tokens with no quality gain. Delete it - do not soften it. "
-        "Running named tests or linters is external validation and is fine to keep.",
+        "Check whether this repeats a built-in check. Preserve mandatory reviews, named tests "
+        "and evidence required by the task.",
     ),
     (
         re.compile(
@@ -333,7 +332,7 @@ def normalize_instruction(line: str) -> str:
     return line.strip(" .;:")
 
 
-def lint_prompt(text: str) -> dict[str, Any]:
+def lint_prompt(text: str, model: str = "5.6") -> dict[str, Any]:
     lines = [line.rstrip() for line in text.splitlines()]
     nonempty = [line for line in lines if line.strip()]
     words = re.findall(r"\b\w+\b", text, flags=re.UNICODE)
@@ -370,6 +369,8 @@ def lint_prompt(text: str) -> dict[str, Any]:
     def add(code: str, message: str, severity: str = "generic") -> None:
         warnings.append({"code": code, "message": message, "severity": severity, "hits": []})
 
+    if model == "5.6" and re.search(r"\b(?:sacrifice|drop|omit)\s+grammar\b", text, re.I):
+        add("opus_telegraphic_style", "Keep grammatical sentences when asking for brevity.", "opus")
     if not sections["task"]:
         add("generic_missing_task", "No explicit task or objective marker detected.")
     if not sections["output"]:
@@ -380,14 +381,14 @@ def lint_prompt(text: str) -> dict[str, Any]:
             "No stated reason behind the request. The model connects a task to relevant context "
             "better when it knows what the output enables and for whom.",
         )
-    if USER_FACING_MARKER.search(text) and not sections["length"]:
+    if model != "5.6" and USER_FACING_MARKER.search(text) and not sections["length"]:
         add(
             "opus_missing_length_calibration",
             "User-facing prompt with no length calibration. Opus 5's default replies run longer "
             "than prior Opus models' (re-measure on Opus 5.5), and effort will not shorten them.",
             "opus",
         )
-    if WRITES_FILES_MARKER.search(text) and not re.search(
+    if model != "5.6" and WRITES_FILES_MARKER.search(text) and not re.search(
         r"\b(match the length|do not pad|filler|boilerplate)\b", text, re.I
     ):
         add(
@@ -399,24 +400,20 @@ def lint_prompt(text: str) -> dict[str, Any]:
     if len(words) > 200 and not sections["scope"]:
         add(
             "opus_missing_scope_boundary",
-            "No scope boundary. Opus 5 can expand a task, adding steps that were not requested.",
+            "No scope marker detected. Check the intended limits of the task.",
             "opus",
         )
     agentic = bool(AGENTIC_MARKER.search(text))
     if agentic and not DONE_CRITERION.search(text):
         add(
             "opus_missing_done_criterion",
-            "Agentic or multi-step prompt with no observable done criterion. Opus 5.5 works longer "
-            "on its own; a concrete finish line ('done means: ... and the test suite passes') is "
-            "how it knows it has arrived.",
+            "No observable finish line detected. Check the task against its acceptance criteria.",
             "opus",
         )
     if agentic and not STOP_RULE.search(text):
         add(
             "opus_missing_stop_rule",
-            "Agentic prompt with no rule on when to stop and ask versus keep going. Opus 5.5 "
-            "sometimes stops to report mid-task; name the stops you want (blocked on the user, "
-            "before destructive actions) and the ones you don't.",
+            "Check what requires approval and when the agent should continue independently.",
             "opus",
         )
     if RESEARCH_MARKER.search(text) and not UNCONFIRMED_RULE.search(text):
@@ -449,6 +446,7 @@ def lint_prompt(text: str) -> dict[str, Any]:
     counts = Counter(w["severity"] for w in warnings)
 
     return {
+        "model": model,
         "metrics": {
             "characters": len(text),
             "words": len(words),
@@ -463,13 +461,13 @@ def lint_prompt(text: str) -> dict[str, Any]:
         "warnings": warnings,
         "note": (
             "Warnings are heuristic. Review each against the actual task and measured failures. "
-            "Amplifier warnings call for deleting text, not rewording it."
+            "Keep mandatory tests, reviews and evidence."
         ),
     }
 
 
 def render_text(report: dict[str, Any]) -> str:
-    out = ["Opus 5.5 / Opus 5 prompt lint report", "===================================="]
+    out = [f"Opus {report['model']} prompt lint report", "===================================="]
     m = report["metrics"]
     out.append(f"Words: {m['words']} | Lines: {m['lines']} | Characters: {m['characters']}")
     out.append(
@@ -480,8 +478,8 @@ def render_text(report: dict[str, Any]) -> str:
     out.append("Detected sections: " + (detected or "none"))
 
     groups = [
-        ("amplifier", "AMPLIFIERS - delete these; the model already does this"),
-        ("opus", "OPUS 5.5 / 5-SPECIFIC - misconfiguration, refusal risk, or missing calibration"),
+        ("amplifier", "POSSIBLE REDUNDANCIES"),
+        ("opus", "OPUS - misconfiguration, refusal risk, or missing calibration"),
         ("generic", "CONTRACT AND STRUCTURE"),
     ]
     for severity, label in groups:
@@ -506,8 +504,9 @@ def render_text(report: dict[str, Any]) -> str:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Lint a prompt file or stdin for Opus 5.5 / Opus 5 amplifiers and contract gaps."
+        description="Lint a prompt file or stdin for Opus 5.6, 5.5 or 5 amplifiers and contract gaps."
     )
+    parser.add_argument("--model", choices=("5", "5.5", "5.6"), default="5.6")
     parser.add_argument("path", nargs="?", help="Prompt text file. Reads stdin when omitted or '-'.")
     parser.add_argument("--format", choices=("text", "json"), default="text")
     return parser.parse_args()
@@ -528,7 +527,7 @@ def main() -> int:
         print("error: prompt is empty", file=sys.stderr)
         return 2
 
-    report = lint_prompt(text)
+    report = lint_prompt(text, args.model)
     if args.format == "json":
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

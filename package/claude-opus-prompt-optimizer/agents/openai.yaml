@@ -1,9 +1,9 @@
 interface:
   display_name: "Claude Opus Prompt Optimizer"
-  short_description: "Optimise prompts, CLAUDE.md et scaffolding d'agents pour Claude Opus 5.5 / Opus 5"
+  short_description: "Prompts et instructions pour Claude Opus 5.6, 5.5 et 5"
   icon_small: "assets/icon.svg"
   icon_large: "assets/icon.svg"
-  default_prompt: "Utilise $claude-opus-prompt-optimizer pour auditer ou réécrire ce prompt pour Claude Opus 5.5."
+  default_prompt: "Utilise $claude-opus-prompt-optimizer pour auditer ou réécrire ce prompt pour Claude Opus 5.6, sauf version imposée."
 policy:
   products:
     - "chatgpt"
